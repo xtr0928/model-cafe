@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S3 修订单（mustFix 闭环入口）",
+  "type": "object",
+  "required": [
+    "winner",
+    "ranking",
+    "verdict",
+    "mustFix"
+  ],
+  "properties": {
+    "winner": {
+      "type": "string"
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "needs_revision",
+        "reject"
+      ]
+    },
+    "mustFix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "location",
+          "problem",
+          "requirement",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "winner": "route_A",
+    "ranking": [
+      "route_A",
+      "route_B"
+    ],
+    "verdict": "needs_revision",
+    "mustFix": [
+      {
+        "id": "MF-MATH-001",
+        "location": "paper/sections/q2",
+        "problem": "Q2 缺少 holdout 验证与可复现证据",
+        "requirement": "补齐 Q2 holdout 结果并在注册表登记证据",
+        "severity": "major"
+      }
+    ]
+  }
+}

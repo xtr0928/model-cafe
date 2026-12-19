@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-11T22:54:38+0800",
+  "python": "3.13.5",
+  "platform_version": "M2",
+  "steps": [
+    {
+      "step": 1,
+      "name": "init-project 基线",
+      "ok": true,
+      "details": {
+        "project": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/p1",
+        "baseline_commit": "1aeaafef4f30b188c010854a2dd74949d228b6ae",
+        "branch": "main",
+        "created_repo": true,
+        "gitignore_entries_checked": [
+          ".env",
+          "*.key"
+        ],
+        "dirty_paths": []
+      }
+    },
+    {
+      "step": 2,
+      "name": "脏工作区拒绝与放行",
+      "ok": true,
+      "details": {
+        "rejected_without_allow_dirty": true,
+        "rejected_category": "precondition_failed",
+        "accepted_with_allow_dirty": true,
+        "dirty_paths": [
+          "untracked.txt"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "Kimi 真实一轮",
+      "ok": true,
+      "skipped": true,
+      "details": {
+        "note": "--skip-kimi：本次没跑真实 Kimi"
+      }
+    },
+    {
+      "step": 4,
+      "name": "事件库体检",
+      "ok": true,
+      "details": {
+        "verify": {
+          "ok": true,
+          "count": 22,
+          "seq_monotonic": true,
+          "duplicate_ids": [],
+          "mirror_count": 22,
+          "mirror_mismatch": []
+        },
+        "event_count": 22,
+        "seq_monotonic": true,
+        "event_types_present": [
+          "acp.initialize.completed",
+          "acp.session.created",
+          "acp.session.update",
+          "agent.text",
+          "agent.thought",
+          "permission.requested",
+          "permission.resolved",
+          "process.exited",
+          "process.started",
+          "project.baseline_committed",
+          "project.detected",
+          "project.dirty_recorded",
+          "project.initialized",
+          "tool.call.completed",
+          "tool.call.started",
+          "turn.completed",
+          "turn.started"
+        ],
+        "missing_required_types": [],
+        "first_seq": 1,
+        "last_seq": 22
+      }
+    },
+    {
+      "step": 5,
+      "name": "原始帧与密钥扫描",
+      "ok": true,
+      "details": {
+        "frames_files": [
+          "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/data/runs/run_01M9JSJQBMPAANJAN0DXMS0000/attempts/att_01M9JSJQBM7QDR3BX24Y0ZW001/frames.jsonl"
+        ],
+        "frame_sizes": {
+          "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/data/runs/run_01M9JSJQBMPAANJAN0DXMS0000/attempts/att_01M9JSJQBM7QDR3BX24Y0ZW001/frames.jsonl": 5133
+        },
+        "event_mirrors": [
+          "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/data/runs/_platform/events.jsonl",
+          "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/data/runs/run_01M9JSJQBMPAANJAN0DXMS0000/events.jsonl"
+        ],
+        "sk_offenders": [],
+        "local_fake_frames_jsonl": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/data/runs/run_01M9JSJQBMPAANJAN0DXMS0000/attempts/att_01M9JSJQBM7QDR3BX24Y0ZW001/frames.jsonl"
+      }
+    }
+  ],
+  "local_fake_session": {
+    "run_id": "run_01M9JSJQBMPAANJAN0DXMS0000",
+    "attempt_id": "att_01M9JSJQBM7QDR3BX24Y0ZW001",
+    "turn_status": "completed",
+    "turn_text": "Hello world",
+    "error": null,
+    "frames_jsonl": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz/data/runs/run_01M9JSJQBMPAANJAN0DXMS0000/attempts/att_01M9JSJQBM7QDR3BX24Y0ZW001/frames.jsonl"
+  },
+  "kimi_skipped": true,
+  "tmp_root": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/cafe-m2-selfcheck-wu8rhctz",
+  "ok": true
+}

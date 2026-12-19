@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S1 参谋候选方案",
+  "type": "object",
+  "required": [
+    "advisor",
+    "data_shape_profile",
+    "modeling_granularity_argument",
+    "data_dictionary_mapping",
+    "proposal",
+    "assumptions",
+    "risks",
+    "verification_products"
+  ],
+  "properties": {
+    "advisor": {
+      "type": "string"
+    },
+    "data_shape_profile": {
+      "type": "object"
+    },
+    "modeling_granularity_argument": {
+      "type": "string",
+      "minLength": 20
+    },
+    "data_dictionary_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "clause",
+          "model_caliber"
+        ],
+        "properties": {
+          "clause": {
+            "type": "string"
+          },
+          "model_caliber": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "rounding": {
+            "type": "string"
+          },
+          "timing": {
+            "type": "string"
+          },
+          "bias": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "required": [
+        "method",
+        "parameters",
+        "verification_plan",
+        "fallback_clauses"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "formulas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "verification_plan": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fallback_clauses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification_products": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "advisor": "demo-advisor",
+    "data_shape_profile": {
+      "zero_ratio": 0.12,
+      "periodicity": "weak",
+      "sparsity": "medium",
+      "heterogeneity": "low"
+    },
+    "modeling_granularity_argument": "样本稀疏且周期弱，优先采用跨序列合并建模，降低参数方差。",
+    "data_dictionary_mapping": [
+      {
+        "clause": "数据字典 §2 日期口径",
+        "model_caliber": "按交易日对齐",
+        "unit": "day",
+        "rounding": "不取整",
+        "timing": "T 日收盘后",
+        "bias": "无"
+      }
+    ],
+    "proposal": {
+      "method": "层次贝叶斯 + 滚动回测",
+      "formulas": [
+        "y_t = alpha + beta*x_t + eps_t"
+      ],
+      "parameters": [
+        {
+          "name": "alpha",
+          "value": 0.1,
+          "reason": "先验中心"
+        }
+      ],
+      "verification_plan": [
+        "时间序列 holdout",
+        "残差诊断"
+      ],
+      "fallback_clauses": [
+        "D11"
+      ]
+    },
+    "assumptions": [
+      {
+        "id": "H01",
+        "statement": "误差近似同方差",
+        "level": "critical"
+      }
+    ],
+    "risks": [
+      "稀疏序列下方差估计不稳"
+    ],
+    "verification_products": [
+      {
+        "name": "holdout_report",
+        "type": "replay"
+      }
+    ]
+  }
+}

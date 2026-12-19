@@ -1,0 +1,13 @@
+{
+  "id": "plan-review-fix",
+  "category": "通用",
+  "tags": [
+    "多智能体",
+    "评审",
+    "修复闭环",
+    "M4 示例"
+  ],
+  "status": "published",
+  "order": 30,
+  "featured": false
+}

@@ -1,0 +1,30 @@
+{
+  "artifact": {
+    "revision_before": "sha256:1cba10d4c69eb39150f9817f10ac457bda569dad87c20625c040986c06547da8",
+    "revision_after": "sha256:08116d53e116f165f8fa4c27dc60518a5219a6f56fd7f3ef4f6246d82c977bd8",
+    "code": "conflict",
+    "state": "conflict",
+    "calls": 0,
+    "conflict_events": 1,
+    "ok": true
+  },
+  "binding": {
+    "revision_before": "sha256:af607a521b1140cee97ee5fc32f3bdd2739c4a6f4bec7be4ade04e8b8421242e",
+    "revision_after": "sha256:61d54052a9e05b6dc10ff2c236849cca9878b99d2722e497afc55ff56f264f07",
+    "code": "conflict",
+    "state": "conflict",
+    "calls": 0,
+    "conflict_events": 1,
+    "ok": true
+  },
+  "workflow": {
+    "revision_before": "sha256:06b972c569e12ef690b7822251c888a5fbacc28c7ee46240fdd5897753a627b3",
+    "revision_after": "sha256:d2e20fc7a461afed5d5e3a4a72dbd9f43a668ffdaadad59df372a885a744301c",
+    "code": "conflict",
+    "state": "conflict",
+    "calls": 0,
+    "conflict_events": 1,
+    "ok": true
+  },
+  "ok": true
+}

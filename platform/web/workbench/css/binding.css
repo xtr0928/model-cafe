@@ -1,0 +1,150 @@
+/* 绑定矩阵样式 */
+.bind-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  font-size: var(--fs-base);
+  color: var(--ink-2);
+}
+.bind-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.bind-target-field { flex: 1 1 260px; max-width: 420px; }
+.bind-top-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.bind-coverage {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bind-coverage-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bind-unbound-chip { cursor: pointer; }
+.bind-block {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.bind-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bind-block-head h4 { margin: 2px 0 0; font-size: var(--fs-md); color: var(--ink); }
+.bind-harness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.bind-harness-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--fs-sm);
+  min-width: 0;
+}
+.bind-harness-item.is-selected { border-color: var(--brand-line); background: var(--brand-soft); }
+.bind-mono { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-3); }
+.bind-note {
+  padding: 6px 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  line-height: 1.5;
+  word-break: break-word;
+}
+.bind-prov-meta {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.bind-model-chips { max-height: 86px; overflow-y: auto; padding: 2px 0; }
+.bind-model-chip { font-family: var(--font-mono); font-size: var(--fs-xs); cursor: pointer; }
+.bind-probe {
+  padding: 10px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bind-gates { padding: 4px 0; }
+.bind-gates-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}
+.bind-gate {
+  font-size: var(--fs-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.bind-gate-ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+  background: var(--ok-soft);
+}
+.bind-gate-miss {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 30%, transparent);
+  background: var(--bad-soft);
+}
+.bind-matrix-wrap { border-radius: var(--radius-sm); }
+.bind-matrix-table td { vertical-align: top; }
+.bind-matrix-table th:nth-child(1) { min-width: 140px; }
+.bind-matrix-table th:nth-child(2) { min-width: 120px; }
+.bind-row-unbound td { background: color-mix(in srgb, var(--warn) 7%, transparent); }
+.bind-row-focus td:first-child { box-shadow: inset 3px 0 0 var(--brand); }
+.bind-row-editing td { background: var(--surface-active); }
+.bind-needs .badge { margin: 1px 2px 1px 0; }
+.bind-cur { display: flex; flex-direction: column; gap: 3px; }
+.bind-cur .faint { font-size: var(--fs-xs); }
+.bind-rec .cell-sub, .bind-row .cell-sub { margin-top: 2px; }
+.bind-row-actions { white-space: nowrap; }
+.bind-edit-row td { background: var(--surface-2); padding: 10px 12px; }
+.bind-edit-panel {
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bind-edit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bind-edit-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bind-edit-gates { flex: 1; min-width: 220px; }
+@media (max-width: 720px) {
+  .bind-top-actions { align-items: flex-start; }
+  .bind-harness-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

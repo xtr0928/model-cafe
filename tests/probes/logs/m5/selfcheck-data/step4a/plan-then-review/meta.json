@@ -1,0 +1,12 @@
+{
+  "id": "plan-then-review",
+  "category": "通用",
+  "tags": [
+    "多智能体",
+    "评审",
+    "M3 示例"
+  ],
+  "status": "published",
+  "order": 20,
+  "featured": false
+}

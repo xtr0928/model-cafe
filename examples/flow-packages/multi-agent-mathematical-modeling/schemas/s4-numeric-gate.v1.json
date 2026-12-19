@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S4 数值验证门禁（0 LLM）",
+  "type": "object",
+  "required": [
+    "passed",
+    "findings",
+    "failed"
+  ],
+  "properties": {
+    "passed": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check",
+          "verdict"
+        ],
+        "properties": {
+          "check": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "skip"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "failed": {
+      "type": "array",
+      "enum": [
+        []
+      ]
+    }
+  },
+  "x-cafe-demo": {
+    "passed": true,
+    "findings": [
+      {
+        "check": "sampling",
+        "verdict": "pass",
+        "detail": "10 组随机采样代入一致"
+      },
+      {
+        "check": "dimension",
+        "verdict": "pass",
+        "detail": "量纲链可约分"
+      },
+      {
+        "check": "boundary",
+        "verdict": "pass",
+        "detail": "3 组边界条件通过"
+      },
+      {
+        "check": "symbolic",
+        "verdict": "pass",
+        "detail": "推导式与实现一致"
+      },
+      {
+        "check": "reproducibility",
+        "verdict": "pass",
+        "detail": "3 次重跑哈希一致"
+      },
+      {
+        "check": "build_hook",
+        "verdict": "pass",
+        "detail": "门禁以纯脚本执行"
+      }
+    ],
+    "failed": []
+  }
+}

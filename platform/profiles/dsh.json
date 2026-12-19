@@ -1,0 +1,60 @@
+{
+  "name": "dsh",
+  "version": "0.2.2-rc.5",
+  "headless": "one-shot",
+  "command": [
+    "dsh",
+    "--profile",
+    "headless"
+  ],
+  "modes": {
+    "plan": null,
+    "readonly": null,
+    "edit": null
+  },
+  "native_readonly": false,
+  "permission_channel": "cli_flags",
+  "question_channel": "none",
+  "plan_review": false,
+  "resume": false,
+  "fork": false,
+  "steer": "none",
+  "usage": false,
+  "mcp": true,
+  "skills": false,
+  "extensions": {},
+  "providers": [],
+  "probed_at": "2026-12-15T11:35+08:00",
+  "probe_status": "contract_tested",
+  "capability_status": {
+    "prompt": "contract_tested",
+    "forms": "contract_tested",
+    "usage": "unverified",
+    "readonly": "unverified",
+    "edit": "unverified",
+    "plan": "unverified",
+    "resume": "unverified"
+  },
+  "capability_evidence": {
+    "prompt": [
+      "tests/probes/logs/m9/dsh-key-smoke.json",
+      "tests/probes/logs/m9/dsh-real-smoke.json",
+      "tests/probes/logs/m9/dsh-round.json"
+    ],
+    "forms": [
+      "tests/probes/logs/dsh/submitted-review.json",
+      "tests/probes/logs/dsh/mcp-server.log",
+      "tests/probes/logs/m9/dsh-round.json"
+    ]
+  },
+  "readonly_compensation": {
+    "supported": true,
+    "status": "contract_tested",
+    "evidence": [
+      "tests/probes/logs/m9/dsh-round.json"
+    ],
+    "note": "2026-12-15 真实一轮（DshSession，密钥由 core.secrets 从 MiniMax Code 配置解析，值不落盘）：dsh --profile headless --patch <overlay> --json --permission-mode read-only <prompt> 一轮 completed，通过 --patch 注入的 MCP 提交工具提交产物成功（56 字节，MCP tools/call 1 次）。实测坑：--patch 是启动器选项，必须排在 --json 之前，否则 dsh 0.2.2-rc.5 报 unknown option '--patch'（驱动已修）。已知限制：只验过只读一轮；workspace-write/edit 未真实跑；无原生只读档、无 resume。只读等级仍是 audit-readonly：尽力阻止、事后检测，不是安全边界。"
+  },
+  "evidence": "prompt 来自 M9 headless 真实一轮（dsh-round.json：带 --patch MCP 提交，一轮 completed）；forms 来自 M1 MCP 提交实测与 M9 真实一轮；一次性阶段，无流式会话与 resume。历史记录：dsh-key-smoke.json、dsh-real-smoke.json。",
+  "note": "一次性阶段，无流式会话与 resume；无原生只读实测；真实一轮的 --patch 注入已验证（参数顺序有坑，已在 build_argv 修）。"
+}

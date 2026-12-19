@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "103feeb72732264204afcbf26fa7dd78de33164eeb2623e91da3ec544a763ca7",
+      "size": 57
+    },
+    {
+      "path": "README.md",
+      "sha256": "06c7b00d824247814bf92670e24a7df5aabd08bd15d50f29f0b40f7ab68fa534",
+      "size": 891
+    },
+    {
+      "path": "flow.json",
+      "sha256": "3fe81f10e014f7932f3ea8404e1d002a2e98e06568fe49641d4eeca07c226dcc",
+      "size": 7908
+    },
+    {
+      "path": "meta.json",
+      "sha256": "f9b57aefdb39ed39a4250ce2ac55c368a430b5c178e11b6b4314eae6c373ddf2",
+      "size": 193
+    },
+    {
+      "path": "prompts/planner.system.md",
+      "sha256": "ee5322eef3da87dd9d5352a89c20998ca9939b1e4dd5a15e36d6407bf9351209",
+      "size": 231
+    },
+    {
+      "path": "prompts/reviewer.system.md",
+      "sha256": "82d9934f96a1d7a7ea906f22517b109e197d2090e8ec7f5ebd462636c569a939",
+      "size": 202
+    },
+    {
+      "path": "schemas/discussion-consensus.v1.json",
+      "sha256": "1a9509f8615bfa9b2cbd43587b926e3ce6a728cbff3e54054468977fcb926873",
+      "size": 797
+    },
+    {
+      "path": "schemas/mustfix-fix-report.v1.json",
+      "sha256": "8836bc98be178c66f6e73e490aecfa28ac2ba0d23ce322eaf0b08da2931a08bd",
+      "size": 689
+    },
+    {
+      "path": "schemas/mustfix-review.v1.json",
+      "sha256": "f6d3ec1bd92e058797e1b55919921737c3a705f13f824aa0b549d9b211c88757",
+      "size": 955
+    }
+  ],
+  "generated_at": "2026-12-11T12:38:42+08:00",
+  "hash_algo": "sha256",
+  "manifest_version": "1.0.0",
+  "tool_version": "flowpkg/1.0.0",
+  "workflow_hash": "sha256:6a1c6b4c50d941940e814f0db6b69bfd8a818d0dbf57de64f68beb31304a36f8"
+}

@@ -1,0 +1,48 @@
+/* Provider 与四道闸 */
+.prov-page { max-width: 1180px; }
+.prov-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+@media (max-width: 980px) { .prov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .prov-stats { grid-template-columns: minmax(0, 1fr); } }
+.prov-page .card-foot .spacer, .prov-page .card-head .spacer { flex: 1; min-width: 0; }
+.prov-groups { display: flex; flex-direction: column; gap: var(--sp-4); }
+.prov-group-head { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 8px; flex-wrap: wrap; }
+.prov-group-title { display: flex; align-items: center; gap: 7px; font-size: var(--fs-md); font-weight: 620; color: var(--ink); min-width: 0; }
+.prov-group-head .hint { margin-left: auto; }
+.prov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--sp-3); }
+@media (max-width: 560px) { .prov-grid { grid-template-columns: minmax(0, 1fr); } }
+.prov-card { display: flex; flex-direction: column; }
+.prov-card .card-body { flex: 1; }
+.prov-card.is-unverified { border-color: color-mix(in srgb, var(--warn) 38%, var(--line)); }
+.prov-card.is-unverified .card-head { background: color-mix(in srgb, var(--warn-soft) 55%, var(--surface)); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.prov-card-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.prov-card .card-head { align-items: flex-start; }
+.prov-gates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.prov-gate { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); min-width: 0; }
+.prov-gate.is-miss { border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: var(--warn-soft); }
+.prov-gate-label { display: flex; align-items: center; gap: 5px; font-size: var(--fs-sm); color: var(--ink-2); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prov-gate.is-ok .prov-gate-label .ico { color: var(--ok); }
+.prov-gate.is-miss .prov-gate-label .ico { color: var(--warn); }
+.prov-gate-note { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--ink-3); }
+.prov-card .kv dt { white-space: nowrap; }
+.prov-card .kv dd { min-width: 0; word-break: break-word; }
+.prov-card .kv dd .copyable { flex-wrap: wrap; max-width: 100%; }
+.prov-card .kv dd .copyable > span { min-width: 0; overflow-wrap: anywhere; word-break: break-all; }
+.prov-model-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; line-height: 22px; }
+.prov-card .card-foot { flex-wrap: wrap; }
+.prov-detect .card-body .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .prov-detect .card-body .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .prov-detect .form-grid .span-2 { grid-column: auto; }
+}
+.prov-result { min-width: 0; }
+.prov-attempts { font-size: var(--fs-sm); color: var(--bad); display: flex; flex-direction: column; gap: 3px; }
+.prov-attempt { word-break: break-all; }
+.prov-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+@media (max-width: 560px) { .prov-summary { grid-template-columns: minmax(0, 1fr); } }
+.prov-local-list { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+.prov-local-item { align-items: flex-start; }
+.prov-local-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prov-local-item .list-sub { white-space: normal; word-break: break-all; line-height: 1.5; }
+.prov-plan { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prov-plan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prov-ops .card { min-width: 0; }

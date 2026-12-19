@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S-1 反投毒摄入门禁 · ingest_manifest.json",
+  "type": "object",
+  "required": [
+    "status",
+    "blocked",
+    "severity_counts",
+    "findings",
+    "hashes"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "pass_with_warnings"
+      ]
+    },
+    "blocked": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "severity_counts": {
+      "type": "object"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "severity",
+          "file",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "per_file": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "required": [
+        "files_sha512",
+        "clean_sha512",
+        "findings_sha512",
+        "report_sha512"
+      ],
+      "properties": {
+        "files_sha512": {
+          "type": "string",
+          "minLength": 16
+        },
+        "clean_sha512": {
+          "type": "string",
+          "minLength": 16
+        },
+        "findings_sha512": {
+          "type": "string",
+          "minLength": 16
+        },
+        "report_sha512": {
+          "type": "string",
+          "minLength": 16
+        }
+      }
+    },
+    "detector_version": {
+      "type": "string"
+    },
+    "thresholds": {
+      "type": "object"
+    }
+  },
+  "x-cafe-demo": {
+    "status": "pass",
+    "blocked": false,
+    "severity_counts": {},
+    "findings": [],
+    "per_file": [
+      {
+        "file": "problem.pdf",
+        "class": "pdf",
+        "findings": 0
+      }
+    ],
+    "hashes": {
+      "files_sha512": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "clean_sha512": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "findings_sha512": "22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "report_sha512": "33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "detector_version": "v0.3",
+    "thresholds": {
+      "contrast_min": 3.0,
+      "size_min_pt": 4.0,
+      "image_purity_min": 0.8
+    }
+  }
+}

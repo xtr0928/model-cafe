@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S5 视觉官排版检查",
+  "type": "object",
+  "required": [
+    "visual_verdict",
+    "layout_findings",
+    "template_gate",
+    "length_gate",
+    "density",
+    "page_count"
+  ],
+  "properties": {
+    "visual_verdict": {
+      "type": "string",
+      "enum": [
+        "pass"
+      ]
+    },
+    "layout_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check",
+          "verdict"
+        ]
+      }
+    },
+    "template_gate": {
+      "type": "object"
+    },
+    "length_gate": {
+      "type": "object"
+    },
+    "density": {
+      "type": "object"
+    },
+    "page_count": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "x-cafe-demo": {
+    "visual_verdict": "pass",
+    "layout_findings": [
+      {
+        "check": "axis_label",
+        "verdict": "pass"
+      },
+      {
+        "check": "legend",
+        "verdict": "pass"
+      }
+    ],
+    "template_gate": {
+      "competition": "MCM",
+      "passed": true
+    },
+    "length_gate": {
+      "pages": 16,
+      "limit": 25,
+      "passed": true
+    },
+    "density": {
+      "figures": 14,
+      "tables": 5,
+      "formulas": 22,
+      "passed": true
+    },
+    "page_count": 16
+  }
+}

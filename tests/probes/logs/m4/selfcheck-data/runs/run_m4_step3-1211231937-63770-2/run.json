@@ -1,0 +1,51 @@
+{
+  "allow_dirty": false,
+  "allow_unverified": false,
+  "binding": "/Users/apple/Desktop/model cafe/examples/platform.toml",
+  "binding_roles": {
+    "fixer": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    },
+    "reviewer": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    },
+    "verifier": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    },
+    "writer": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    }
+  },
+  "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data",
+  "ended_at": null,
+  "flow_pkg": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/pkgs/ro-probe",
+  "max_stages": null,
+  "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step3",
+  "run_id": "run_m4_step3-1211231937-63770-2",
+  "stages": [],
+  "started_at": "2026-12-11T23:19:37.550+08:00",
+  "status": "bound",
+  "sync": {
+    "enabled": false,
+    "enqueued": 0,
+    "flush": null,
+    "ops": [],
+    "reason": "没有给 sync_url 与 sync_token_env：本次运行不启用 outbox",
+    "task_id": null,
+    "token_env": null,
+    "url": null
+  },
+  "truncated": false,
+  "workflow_hash": "sha256:a35a1c2bf7643faafbbe79a2be3df67eb657d5dfd50caecb5906326ec612d6b4",
+  "workflow_id": "ro-probe",
+  "workflow_name": "M4 自验探针包 ro-probe",
+  "workflow_version": "1.0.0"
+}

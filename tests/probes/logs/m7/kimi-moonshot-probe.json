@@ -1,0 +1,183 @@
+{
+  "harness": "kimi",
+  "provider": "moonshot",
+  "model": "kimi-k2",
+  "generated_at": "2026-12-11T20:45:12.922+08:00",
+  "error": null,
+  "evidence": {
+    "tool_calls": {
+      "status": "succeeded",
+      "tool_call_events": [
+        {
+          "toolCallId": "0:tool_v4WnlOkIE80sPbsHHutODQJ6",
+          "title": "Read",
+          "kind": "read",
+          "status": "pending"
+        },
+        {
+          "toolCallId": "0:tool_yD3aYjfXRZX40jzKpy30siun",
+          "title": "select_tools",
+          "kind": "other",
+          "status": "pending"
+        },
+        {
+          "toolCallId": "0:tool_prU0HCKtcwO2j2WSr2md53tw",
+          "title": "Bash",
+          "kind": "execute",
+          "status": "pending"
+        },
+        {
+          "toolCallId": "0:tool_5LFfkEZJiumZKdg91skbLXmy",
+          "title": "mcp__cafe-submit__submit_artifact",
+          "kind": "other",
+          "status": "pending"
+        }
+      ]
+    },
+    "streaming": {
+      "status": "succeeded",
+      "chunks": 2,
+      "final_text_complete": true,
+      "seq": [
+        1,
+        2
+      ],
+      "seq_source": "arrival",
+      "text_len": 11,
+      "turn_text_len": 11
+    },
+    "context_params": {
+      "status": "succeeded",
+      "accepted": true,
+      "accepted_basis": "session/new 返回 sessionId 且 configOptions 非空（只证明 configOptions 存在，没证明上下文参数被接受）",
+      "config_options": [
+        {
+          "type": "select",
+          "id": "model",
+          "name": "Model",
+          "category": "model",
+          "currentValue": "kimi-code/k3.1-pro",
+          "options": [
+            {
+              "value": "kimi-code/kimi-for-coding",
+              "name": "K2.8 Preview"
+            },
+            {
+              "value": "kimi-code/kimi-for-coding-highspeed",
+              "name": "K2.7 Code Highspeed"
+            },
+            {
+              "value": "kimi-code/k3-256k",
+              "name": "K3-256k (Retiring Dec 18)"
+            },
+            {
+              "value": "kimi-code/k3.1-pro-highspeed",
+              "name": "K3.1 Pro Highspeed 2x Usage Cost"
+            },
+            {
+              "value": "kimi-code/k3",
+              "name": "K3 (Retiring Dec 18)"
+            },
+            {
+              "value": "kimi-code/k3.1-pro",
+              "name": "K3.1 Pro"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "thinking",
+          "name": "Thinking",
+          "category": "thought_level",
+          "currentValue": "high",
+          "options": [
+            {
+              "value": "low",
+              "name": "Thinking Low"
+            },
+            {
+              "value": "high",
+              "name": "Thinking High"
+            },
+            {
+              "value": "max",
+              "name": "Thinking Max"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "mode",
+          "name": "Mode",
+          "category": "mode",
+          "currentValue": "default",
+          "options": [
+            {
+              "value": "default",
+              "name": "Default",
+              "description": "Manual approvals; tools execute normally."
+            },
+            {
+              "value": "plan",
+              "name": "Plan",
+              "description": "Read-only planning; no tool execution."
+            },
+            {
+              "value": "auto",
+              "name": "Auto",
+              "description": "Run unattended, including sensitive operations, while honoring explicit deny rules."
+            },
+            {
+              "value": "yolo",
+              "name": "YOLO",
+              "description": "Approve routine operations automatically. Sensitive actions can still require confirmation."
+            }
+          ]
+        }
+      ],
+      "config_options_count": 3,
+      "models": [
+        "kimi-code/k3",
+        "kimi-code/k3-256k",
+        "kimi-code/k3.1-pro",
+        "kimi-code/k3.1-pro-highspeed",
+        "kimi-code/kimi-for-coding",
+        "kimi-code/kimi-for-coding-highspeed"
+      ],
+      "models_source": "config_options",
+      "model": "kimi-k2",
+      "model_listed": false,
+      "session_id": "session_a38b3b34-f920-42b8-90c1-5bbbfb44231a"
+    },
+    "min_e2e": {
+      "status": "succeeded",
+      "artifact_sha256": "ffd1c28319c37238af38820e4cf3997bae9c4c674bbdf3032690a7263b281db0",
+      "artifact_bytes": 56,
+      "artifact_path": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m7-probe-data-dc5c2l7q/probe/kimi/moonshot/out/probe-artifact.json"
+    }
+  },
+  "verdict": {
+    "passed": false,
+    "gates": {
+      "tool_calls": {
+        "ok": true,
+        "reason": "工具调用事件 4 条，字段齐全"
+      },
+      "streaming": {
+        "ok": true,
+        "reason": "分片 2 块，最终文本完整，seq 递增"
+      },
+      "context_params": {
+        "ok": false,
+        "reason": "模型不在清单里（model_listed=False）"
+      },
+      "min_e2e": {
+        "ok": true,
+        "reason": "一轮跑完，产物 sha256 与字节数齐全"
+      }
+    },
+    "missing": [
+      "context_params"
+    ]
+  }
+}

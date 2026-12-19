@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S5 装配规则与模板核对",
+  "type": "object",
+  "required": [
+    "status",
+    "rules",
+    "template_checks",
+    "numbers_policy"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass"
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "result"
+        ]
+      }
+    },
+    "template_checks": {
+      "type": "object"
+    },
+    "numbers_policy": {
+      "type": "object"
+    },
+    "length": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "status": "pass",
+    "rules": [
+      {
+        "id": "R1",
+        "result": "pass"
+      },
+      {
+        "id": "R2",
+        "result": "pass"
+      },
+      {
+        "id": "R3",
+        "result": "pass"
+      },
+      {
+        "id": "R4",
+        "result": "pass"
+      },
+      {
+        "id": "R5",
+        "result": "pass"
+      },
+      {
+        "id": "R6",
+        "result": "pass"
+      }
+    ],
+    "template_checks": {
+      "official_template": true,
+      "section_order": true
+    },
+    "numbers_policy": {
+      "only_registry": true,
+      "source": "claims_registry.json"
+    },
+    "length": {
+      "pages": 16,
+      "limit": 25,
+      "passed": true
+    },
+    "notes": [
+      "离线演练：模板与装配规则占位通过"
+    ]
+  }
+}

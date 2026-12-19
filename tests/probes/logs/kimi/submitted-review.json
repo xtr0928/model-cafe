@@ -1,0 +1,11 @@
+{
+  "verdict": "fail",
+  "summary": "加法函数实现错误：add(a, b) 当前返回 a - b，计算的是差而非和，导致函数核心行为不符合预期。必须改为 return a + b。",
+  "must_fix": [
+    {
+      "id": "add-001",
+      "severity": "blocker",
+      "title": "将 add(a, b) 的返回值从 a - b 修正为 a + b"
+    }
+  ]
+}

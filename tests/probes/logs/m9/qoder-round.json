@@ -1,0 +1,287 @@
+{
+  "harness": "qoder",
+  "binary": "/Users/apple/.local/bin/qoderclicn",
+  "started_at": "2026-12-15T11:35:00+0800",
+  "login_state": {
+    "logged_in": true,
+    "config_dir": "/Users/apple/.qoder-cn",
+    "reason": "配置目录 /Users/apple/.qoder-cn 下有 .auth，命令行已登录",
+    "source": "config_dir_auth"
+  },
+  "unauthenticated_hint": {
+    "raised": true,
+    "category": "ErrorCategory.AUTH_FAILED",
+    "next_step": "qoderclicn login",
+    "message": "Qoder CN 未登录：配置目录 /var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-nologin-kv98cwbe 下没有 .auth，命令行未登录。请先在终端跑 `qoderclicn login`（桌面版已登录不算命令行登录），再重试。"
+  },
+  "scratch": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em",
+  "initialize": {
+    "protocolVersion": 1,
+    "agentInfo": {
+      "name": "qoder-cli-cn",
+      "title": "Qoder CLI CN",
+      "version": "1.1.110"
+    }
+  },
+  "session_new": {
+    "sessionId": "9d3b58d7-9da6-499c-8b19-91007341b578",
+    "modes": [
+      "default",
+      "acceptEdits",
+      "auto",
+      "dontAsk",
+      "yolo"
+    ],
+    "config_options": [
+      {
+        "id": "mode",
+        "category": "mode",
+        "currentValue": "default"
+      },
+      {
+        "id": "model",
+        "category": "model",
+        "currentValue": "auto"
+      }
+    ]
+  },
+  "turn": {
+    "status": "completed",
+    "stop_reason": "end_turn",
+    "text_tail": "该文件共有 3 行（每行内容分别为 “probe input line 1/2/3”），我已将正文原样提交。",
+    "usage": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "totalTokens": 0,
+      "cachedReadTokens": 0,
+      "cachedWriteTokens": 0
+    },
+    "error": null
+  },
+  "event_types": {
+    "process.started": 1,
+    "acp.initialize.completed": 1,
+    "acp.session.created": 1,
+    "turn.started": 1,
+    "acp.session.update": 1,
+    "agent.thought": 379,
+    "tool.call.started": 4,
+    "tool.call.completed": 8,
+    "permission.requested": 2,
+    "permission.resolved": 2,
+    "agent.text": 32,
+    "turn.completed": 1,
+    "process.exited": 1
+  },
+  "permissions": [
+    {
+      "type": "permission.requested",
+      "payload": {
+        "session_id": "9d3b58d7-9da6-499c-8b19-91007341b578",
+        "tool_call": {
+          "toolCallId": "call_00_BCQvGmShFehAFNIYIY2L8918",
+          "status": "pending",
+          "title": "od -c \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em/workspace/probe-input.txt\"",
+          "content": [
+            {
+              "type": "content",
+              "content": {
+                "type": "text",
+                "text": "od -c \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em/workspace/probe-input.txt\""
+              }
+            }
+          ],
+          "kind": "execute",
+          "rawInput": {
+            "command": "od -c \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em/workspace/probe-input.txt\"",
+            "description": "Inspect exact bytes of probe input file"
+          },
+          "_meta": {
+            "qoder": {
+              "toolName": "Bash"
+            }
+          }
+        },
+        "options": [
+          {
+            "option_id": "proceed_always_and_save",
+            "name": "Always allow \"od\"",
+            "kind": "allow_always"
+          },
+          {
+            "option_id": "proceed_once",
+            "name": "Allow",
+            "kind": "allow_once"
+          },
+          {
+            "option_id": "cancel",
+            "name": "Reject",
+            "kind": "reject_once"
+          }
+        ],
+        "decided_by": "deny_all",
+        "outcome": "cancelled"
+      }
+    },
+    {
+      "type": "permission.resolved",
+      "payload": {
+        "session_id": "9d3b58d7-9da6-499c-8b19-91007341b578",
+        "tool_call": {
+          "toolCallId": "call_00_BCQvGmShFehAFNIYIY2L8918",
+          "status": "pending",
+          "title": "od -c \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em/workspace/probe-input.txt\"",
+          "content": [
+            {
+              "type": "content",
+              "content": {
+                "type": "text",
+                "text": "od -c \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em/workspace/probe-input.txt\""
+              }
+            }
+          ],
+          "kind": "execute",
+          "rawInput": {
+            "command": "od -c \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-round-01duj9em/workspace/probe-input.txt\"",
+            "description": "Inspect exact bytes of probe input file"
+          },
+          "_meta": {
+            "qoder": {
+              "toolName": "Bash"
+            }
+          }
+        },
+        "options": [
+          {
+            "option_id": "proceed_always_and_save",
+            "name": "Always allow \"od\"",
+            "kind": "allow_always"
+          },
+          {
+            "option_id": "proceed_once",
+            "name": "Allow",
+            "kind": "allow_once"
+          },
+          {
+            "option_id": "cancel",
+            "name": "Reject",
+            "kind": "reject_once"
+          }
+        ],
+        "decided_by": "deny_all",
+        "outcome": "cancelled"
+      }
+    },
+    {
+      "type": "permission.requested",
+      "payload": {
+        "session_id": "9d3b58d7-9da6-499c-8b19-91007341b578",
+        "tool_call": {
+          "toolCallId": "call_00_3nJfgDhtslrpSkiuVN1t6159",
+          "status": "pending",
+          "title": "Allow MCP tool cafe-submit/submit_artifact?",
+          "content": [
+            {
+              "type": "content",
+              "content": {
+                "type": "text",
+                "text": "Allow MCP tool cafe-submit/submit_artifact?"
+              }
+            }
+          ],
+          "kind": "other",
+          "rawInput": {
+            "arguments": {
+              "artifact": "probe input line 1\nprobe input line 2\nprobe input line 3\n"
+            },
+            "toolName": "mcp__cafe-submit__submit_artifact"
+          },
+          "_meta": {
+            "qoder": {
+              "toolName": "mcp_call"
+            }
+          }
+        },
+        "options": [
+          {
+            "option_id": "proceed_always",
+            "name": "Allow for this session",
+            "kind": "allow_always"
+          },
+          {
+            "option_id": "proceed_once",
+            "name": "Allow",
+            "kind": "allow_once"
+          },
+          {
+            "option_id": "cancel",
+            "name": "Reject",
+            "kind": "reject_once"
+          }
+        ],
+        "decided_by": "policy",
+        "outcome": "selected"
+      }
+    },
+    {
+      "type": "permission.resolved",
+      "payload": {
+        "session_id": "9d3b58d7-9da6-499c-8b19-91007341b578",
+        "tool_call": {
+          "toolCallId": "call_00_3nJfgDhtslrpSkiuVN1t6159",
+          "status": "pending",
+          "title": "Allow MCP tool cafe-submit/submit_artifact?",
+          "content": [
+            {
+              "type": "content",
+              "content": {
+                "type": "text",
+                "text": "Allow MCP tool cafe-submit/submit_artifact?"
+              }
+            }
+          ],
+          "kind": "other",
+          "rawInput": {
+            "arguments": {
+              "artifact": "probe input line 1\nprobe input line 2\nprobe input line 3\n"
+            },
+            "toolName": "mcp__cafe-submit__submit_artifact"
+          },
+          "_meta": {
+            "qoder": {
+              "toolName": "mcp_call"
+            }
+          }
+        },
+        "options": [
+          {
+            "option_id": "proceed_always",
+            "name": "Allow for this session",
+            "kind": "allow_always"
+          },
+          {
+            "option_id": "proceed_once",
+            "name": "Allow",
+            "kind": "allow_once"
+          },
+          {
+            "option_id": "cancel",
+            "name": "Reject",
+            "kind": "reject_once"
+          }
+        ],
+        "decided_by": "policy",
+        "outcome": "selected"
+      }
+    }
+  ],
+  "artifact": {
+    "exists": true,
+    "bytes": 57,
+    "sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223"
+  },
+  "mcp_log": {
+    "tools_call_count": 1,
+    "tools_list_count": 1
+  }
+}

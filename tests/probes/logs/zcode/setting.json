@@ -1,0 +1,31 @@
+{
+  "features": {
+    "mcp": true
+  },
+  "mcp": {
+    "servers": {
+      "cafe-submit": {
+        "type": "stdio",
+        "command": "python3",
+        "args": [
+          "/Users/apple/Desktop/model cafe/platform/mcp/submit_server.py"
+        ],
+        "env": {
+          "CAFE_MCP_LOG_DIR": "/Users/apple/Desktop/model cafe/tests/probes/logs/zcode"
+        },
+        "timeoutMs": 30000
+      }
+    }
+  },
+  "permission": {
+    "mode": "yolo",
+    "allowedTools": [],
+    "disallowedTools": [],
+    "autoApproveHighRisk": false,
+    "allowMediumRiskInAuto": false
+  },
+  "storage": {
+    "dir": "~/.zcode",
+    "sessionDbPath": "~/.zcode/cli/db/db.sqlite"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "propose_code": "proposed",
+  "proposed_state": "proposed",
+  "denied_execute": {
+    "ok": false,
+    "code": "approval_required"
+  },
+  "state_after_denied": "proposed",
+  "calls_after_denied": 0,
+  "approve_ok": true,
+  "executed": {
+    "ok": true,
+    "code": "executed"
+  },
+  "calls_after_execute": 1,
+  "final_state": "executed",
+  "event_seq": [
+    "command.proposed",
+    "approval.granted",
+    "command.approved",
+    "command.executing",
+    "command.executed"
+  ],
+  "ok": true
+}

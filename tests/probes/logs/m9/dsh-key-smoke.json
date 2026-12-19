@@ -1,0 +1,43 @@
+{
+  "milestone": "M9",
+  "what": "DSH headless 一轮冒烟（新 key 连通性）",
+  "generated_at": "2026-12-11T20:16+08:00",
+  "recorded_by": "主会话（依据用户从终端卡 Send result 回来的脱敏输出）",
+  "command_shape": "dsh --profile headless --json --permission-mode read-only <提示词>",
+  "cwd": "/Users/apple/Desktop/model cafe",
+  "exit_code": 0,
+  "observed": {
+    "model_listing": "从 https://api.deepseek.com/models 载入 2 个模型，跳过 0 行",
+    "event_stream": [
+      "status turn_start",
+      "status step_start",
+      "thinking",
+      "text",
+      "status step_end（带 usage）",
+      "status turn_end（reason.kind=completed）",
+      "final"
+    ],
+    "final_text": "就绪",
+    "usage": {
+      "inputTokens": 6518,
+      "outputTokens": 24,
+      "cacheReadTokens": 384,
+      "cacheWriteTokens": 0,
+      "totalTokens": 6926
+    },
+    "turn_reason": "completed"
+  },
+  "conclusions": {
+    "headless_json_round": "实测通过：一轮问答能跑完并正常结束",
+    "event_stream_is_line_delimited_json": "实测通过：逐行 JSON 事件，含 thinking/text/status/final",
+    "usage_reported": "实测通过：厂商返回了用量，可用于 M7 的归因统计",
+    "readonly_permission_mode": "已带上 --permission-mode read-only，但本轮模型没有发起写请求，权限裁决未触发"
+  },
+  "not_verified": [
+    "--patch 注入官方 MCP client 的结构化提交（mcp__<server>__<tool>）",
+    "只读阶段的写请求被拒",
+    "可写模式 workspace-write + --approval-policy ask",
+    "多轮与 resume（DSH 本就不支持，体检必须拒绝）"
+  ],
+  "note": "密钥由终端卡的私密字段注入，只存在于那个终端里；未写入任何文件、命令行参数或报告。本文件不含任何密钥值。"
+}

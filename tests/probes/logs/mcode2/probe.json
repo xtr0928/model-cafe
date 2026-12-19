@@ -1,0 +1,641 @@
+{
+  "cmd": "mcode",
+  "args": [
+    "acp"
+  ],
+  "cwd": "/Users/apple/Desktop/model cafe/tests/probes/workdir",
+  "mcpServers": [
+    {
+      "name": "cafe-submit",
+      "command": "python3",
+      "args": [
+        "/Users/apple/Desktop/model cafe/platform/mcp/submit_server.py"
+      ],
+      "env": [
+        {
+          "name": "CAFE_MCP_LOG_DIR",
+          "value": "/Users/apple/Desktop/model cafe/tests/probes/logs/mcode2"
+        }
+      ]
+    }
+  ],
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": 1,
+      "agentCapabilities": {
+        "loadSession": true,
+        "mcpCapabilities": {
+          "http": true,
+          "sse": true
+        },
+        "promptCapabilities": {
+          "image": true,
+          "audio": false,
+          "embeddedContext": false
+        },
+        "sessionCapabilities": {
+          "list": {},
+          "fork": {},
+          "resume": {},
+          "close": {}
+        }
+      },
+      "agentInfo": {
+        "name": "minimax-code",
+        "title": "MiniMax Code",
+        "version": "0.8.8"
+      },
+      "_meta": {
+        "minimax-code/profile": "default",
+        "promptQueueing": {
+          "supported": true
+        },
+        "sideQuestion": {
+          "supported": true
+        },
+        "minimax-code/extensions": {
+          "version": 1,
+          "methods": [
+            "session/activate",
+            "mcode/session/activate",
+            "mcode/session/steer",
+            "mcode/session/btw",
+            "mcode/session/queue/list",
+            "mcode/session/queue/enqueue",
+            "mcode/session/queue/update",
+            "mcode/session/queue/delete",
+            "mcode/session/queue/steer",
+            "mcode/session/goal/get",
+            "mcode/session/goal/create",
+            "mcode/session/goal/patch",
+            "mcode/session/goal/clear",
+            "mcode/session/delegation/get",
+            "mcode/session/delegation/stop",
+            "mcode/session/delegation/message",
+            "mcode/session/delegation/transcript"
+          ],
+          "notifications": [
+            "mcode/session/current_session_update",
+            "mcode/session/queue_update",
+            "mcode/session/goal_update",
+            "mcode/session/delegation_update"
+          ]
+        }
+      }
+    }
+  },
+  "sessionNew": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "sessionId": "mvs_3264292d135a4364a3e7bfe9ff71b4bd",
+      "modes": {
+        "currentModeId": "default",
+        "availableModes": [
+          {
+            "id": "default",
+            "name": "Default",
+            "description": "Work normally with the configured tools and permission policy."
+          },
+          {
+            "id": "plan",
+            "name": "Plan",
+            "description": "Research and prepare an implementation plan before making changes."
+          }
+        ]
+      },
+      "models": {
+        "currentModelId": "minimax/MiniMax-M4",
+        "availableModels": [
+          {
+            "modelId": "minimax/MiniMax-M4",
+            "name": "M4",
+            "description": "MiniMax · efforts: low/medium/high/xhigh/max/default",
+            "_meta": {
+              "minimax-code/model": {
+                "providerId": "minimax",
+                "modelId": "MiniMax-M4",
+                "providerName": "MiniMax",
+                "variant": "thinking",
+                "contextLimit": 400000,
+                "contextWindowOptions": [
+                  400000,
+                  1000000
+                ],
+                "thinking": {
+                  "mode": "forced_on",
+                  "defaultEffort": "default",
+                  "effortOptions": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max",
+                    "default"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "modelId": "minimax/MiniMax-M3.1-Flash",
+            "name": "M3.1-Flash",
+            "description": "MiniMax · efforts: default/low/medium/high/xhigh/max",
+            "_meta": {
+              "minimax-code/model": {
+                "providerId": "minimax",
+                "modelId": "MiniMax-M3.1-Flash",
+                "providerName": "MiniMax",
+                "variant": "thinking",
+                "contextLimit": 512000,
+                "contextWindowOptions": [
+                  512000,
+                  1000000
+                ],
+                "thinking": {
+                  "mode": "forced_on",
+                  "defaultEffort": "default",
+                  "effortOptions": [
+                    "default",
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "modelId": "minimax/MiniMax-M3#none-thinking",
+            "name": "M3",
+            "description": "MiniMax",
+            "_meta": {
+              "minimax-code/model": {
+                "providerId": "minimax",
+                "modelId": "MiniMax-M3",
+                "providerName": "MiniMax",
+                "variant": "",
+                "contextLimit": 512000,
+                "contextWindowOptions": [
+                  512000,
+                  1000000
+                ],
+                "thinking": {
+                  "mode": "switchable"
+                }
+              }
+            }
+          },
+          {
+            "modelId": "minimax/MiniMax-M3#thinking",
+            "name": "M3 · thinking",
+            "description": "MiniMax",
+            "_meta": {
+              "minimax-code/model": {
+                "providerId": "minimax",
+                "modelId": "MiniMax-M3",
+                "providerName": "MiniMax",
+                "variant": "thinking",
+                "contextLimit": 512000,
+                "contextWindowOptions": [
+                  512000,
+                  1000000
+                ],
+                "thinking": {
+                  "mode": "switchable"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "configOptions": [
+        {
+          "type": "select",
+          "id": "permissionMode",
+          "name": "Permission mode",
+          "description": "Controls how MiniMax Code handles tool permission requests in this process.",
+          "category": "_permission",
+          "currentValue": "bypassPermissions",
+          "options": [
+            {
+              "value": "default",
+              "name": "Ask"
+            },
+            {
+              "value": "auto",
+              "name": "Auto"
+            },
+            {
+              "value": "bypassPermissions",
+              "name": "Full access"
+            }
+          ],
+          "_meta": {
+            "minimax-code/scope": "process"
+          }
+        },
+        {
+          "type": "select",
+          "id": "model",
+          "name": "Model",
+          "description": "Selects the model used by subsequent turns in this Session.",
+          "category": "model",
+          "currentValue": "minimax/MiniMax-M4",
+          "options": [
+            {
+              "value": "minimax/MiniMax-M4",
+              "name": "M4",
+              "description": "MiniMax · efforts: low/medium/high/xhigh/max/default",
+              "_meta": {
+                "minimax-code/model": {
+                  "providerId": "minimax",
+                  "modelId": "MiniMax-M4",
+                  "providerName": "MiniMax",
+                  "variant": "thinking",
+                  "contextLimit": 400000,
+                  "contextWindowOptions": [
+                    400000,
+                    1000000
+                  ],
+                  "thinking": {
+                    "mode": "forced_on",
+                    "defaultEffort": "default",
+                    "effortOptions": [
+                      "low",
+                      "medium",
+                      "high",
+                      "xhigh",
+                      "max",
+                      "default"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "value": "minimax/MiniMax-M3.1-Flash",
+              "name": "M3.1-Flash",
+              "description": "MiniMax · efforts: default/low/medium/high/xhigh/max",
+              "_meta": {
+                "minimax-code/model": {
+                  "providerId": "minimax",
+                  "modelId": "MiniMax-M3.1-Flash",
+                  "providerName": "MiniMax",
+                  "variant": "thinking",
+                  "contextLimit": 512000,
+                  "contextWindowOptions": [
+                    512000,
+                    1000000
+                  ],
+                  "thinking": {
+                    "mode": "forced_on",
+                    "defaultEffort": "default",
+                    "effortOptions": [
+                      "default",
+                      "low",
+                      "medium",
+                      "high",
+                      "xhigh",
+                      "max"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "value": "minimax/MiniMax-M3#none-thinking",
+              "name": "M3",
+              "description": "MiniMax",
+              "_meta": {
+                "minimax-code/model": {
+                  "providerId": "minimax",
+                  "modelId": "MiniMax-M3",
+                  "providerName": "MiniMax",
+                  "variant": "",
+                  "contextLimit": 512000,
+                  "contextWindowOptions": [
+                    512000,
+                    1000000
+                  ],
+                  "thinking": {
+                    "mode": "switchable"
+                  }
+                }
+              }
+            },
+            {
+              "value": "minimax/MiniMax-M3#thinking",
+              "name": "M3 · thinking",
+              "description": "MiniMax",
+              "_meta": {
+                "minimax-code/model": {
+                  "providerId": "minimax",
+                  "modelId": "MiniMax-M3",
+                  "providerName": "MiniMax",
+                  "variant": "thinking",
+                  "contextLimit": 512000,
+                  "contextWindowOptions": [
+                    512000,
+                    1000000
+                  ],
+                  "thinking": {
+                    "mode": "switchable"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "thinkingEffort",
+          "name": "Thinking effort",
+          "description": "Controls the reasoning effort for the selected model in this Session.",
+          "category": "thought_level",
+          "currentValue": "default",
+          "options": [
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "xhigh",
+              "name": "Xhigh"
+            },
+            {
+              "value": "max",
+              "name": "Max"
+            },
+            {
+              "value": "default",
+              "name": "Default"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "contextWindow",
+          "name": "Context window",
+          "description": "Sets the context window for the selected model in this Session.",
+          "category": "model_config",
+          "currentValue": "400000",
+          "options": [
+            {
+              "value": "400000",
+              "name": "400K"
+            },
+            {
+              "value": "1000000",
+              "name": "1M"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "timeout": false,
+      "stopReason": "end_turn",
+      "error": null
+    }
+  ],
+  "serverRequests": [],
+  "toolCalls": [
+    {
+      "turn": 1,
+      "id": "call_function_cmu2vkwzzkzd_1",
+      "name": "run_code",
+      "kind": "other",
+      "status": "failed",
+      "rawInput": null,
+      "rawOutput": {
+        "content": [
+          {
+            "type": "text",
+            "text": "PTC child grep (f080c2d2-704a-409a-959d-6bca44ca8e86) completed before run_code failed: 已完成，不要重做 (do not run it again).\nPTC child glob (600dde57-8b49-4f83-88d9-df383ce19003) completed before run_code failed: 已完成，不要重做 (do not run it again).\n<ptc_error code=\"guest_error\">'submit__submit_review' is not defined\n    at <anonymous> (run_code.js:3)\n A tool name containing \"-\" needs bracket access: JavaScript reads tools.mcp__cafe-submit__submit_review as a subtraction. Write tools[\"mcp__cafe-submit__submit_review\"] instead.</ptc_error>"
+          }
+        ],
+        "details": {
+          "ptc": {
+            "version": 1,
+            "child_calls": [
+              {
+                "child_tool_call_id": "f080c2d2-704a-409a-959d-6bca44ca8e86",
+                "parent_tool_call_id": "call_function_cmu2vkwzzkzd_1",
+                "tool_name": "grep",
+                "status": "completed",
+                "input": {}
+              },
+              {
+                "child_tool_call_id": "600dde57-8b49-4f83-88d9-df383ce19003",
+                "parent_tool_call_id": "call_function_cmu2vkwzzkzd_1",
+                "tool_name": "glob",
+                "status": "completed",
+                "input": {}
+              }
+            ],
+            "retained_facts": [],
+            "host_forced_content": "PTC child grep (f080c2d2-704a-409a-959d-6bca44ca8e86) completed before run_code failed: 已完成，不要重做 (do not run it again).\nPTC child glob (600dde57-8b49-4f83-88d9-df383ce19003) completed before run_code failed: 已完成，不要重做 (do not run it again)."
+          },
+          "is_error": true
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "id": "f080c2d2-704a-409a-959d-6bca44ca8e86",
+      "name": "grep",
+      "kind": "search",
+      "status": "completed",
+      "rawInput": {
+        "pattern": "function add|add\\s*\\(|return\\s+a\\s*-\\s*b",
+        "output_mode": "content",
+        "context": 2,
+        "limit": 20
+      },
+      "rawOutput": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No matches found"
+          }
+        ],
+        "details": {
+          "ptc_child": {
+            "version": 1,
+            "record": {
+              "child_tool_call_id": "f080c2d2-704a-409a-959d-6bca44ca8e86",
+              "parent_tool_call_id": "call_function_cmu2vkwzzkzd_1",
+              "tool_name": "grep",
+              "status": "completed"
+            },
+            "retained_facts": []
+          }
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "id": "600dde57-8b49-4f83-88d9-df383ce19003",
+      "name": "glob",
+      "kind": "other",
+      "status": "completed",
+      "rawInput": {
+        "pattern": "**/*",
+        "limit": 50
+      },
+      "rawOutput": {
+        "content": [
+          {
+            "type": "text",
+            "text": "No files matched"
+          }
+        ],
+        "details": {
+          "matched": 0,
+          "limit": 50,
+          "offset": 0,
+          "ptc_child": {
+            "version": 1,
+            "record": {
+              "child_tool_call_id": "600dde57-8b49-4f83-88d9-df383ce19003",
+              "parent_tool_call_id": "call_function_cmu2vkwzzkzd_1",
+              "tool_name": "glob",
+              "status": "completed"
+            },
+            "retained_facts": []
+          }
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "id": "call_function_s3ng84gk5brl_1",
+      "name": "run_code",
+      "kind": "other",
+      "status": "completed",
+      "rawInput": null,
+      "rawOutput": {
+        "content": [
+          {
+            "type": "text",
+            "text": "PTC return value dropped undefined fields: $.error (up to 5 listed).\n{\"status\":\"unverified\",\"isError\":false,\"output\":\"已收到并通过校验，产物已存档。\\n[MCP structured content]\\n{\\\"accepted\\\":true,\\\"stored_at\\\":\\\"/Users/apple/Desktop/model cafe/tests/probes/logs/mcode2/submitted-review.json\\\"}\",\"data\":{\"accepted\":true,\"stored_at\":\"/Users/apple/Desktop/model cafe/tests/probes/logs/mcode2/submitted-review.json\"}}"
+          }
+        ],
+        "details": {
+          "ptc": {
+            "version": 1,
+            "child_calls": [
+              {
+                "child_tool_call_id": "b9e57218-5694-4b8c-9df1-6ef887a47833",
+                "parent_tool_call_id": "call_function_s3ng84gk5brl_1",
+                "tool_name": "mcp__cafe-submit__submit_review",
+                "status": "completed",
+                "input": {}
+              }
+            ],
+            "retained_facts": [
+              {
+                "kind": "truncation",
+                "child_tool_call_id": "b9e57218-5694-4b8c-9df1-6ef887a47833",
+                "truncated": "unknown"
+              }
+            ],
+            "host_forced_content": "PTC return value dropped undefined fields: $.error (up to 5 listed)."
+          }
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "id": "b9e57218-5694-4b8c-9df1-6ef887a47833",
+      "name": "mcp__cafe-submit__submit_review",
+      "kind": "read",
+      "status": "completed",
+      "rawInput": {
+        "verdict": "fail",
+        "summary": "加法函数 add(a, b) 的实现写成了 return a - b，与函数名和契约相反：add(2, 3) 返回 -1 而不是 5。这是直接的逻辑缺陷，会让所有调用方得到符号相反的错误结果，必须修正后才能合入。",
+        "must_fix": [
+          {
+            "id": "add-returns-subtraction",
+            "title": "add(a, b) 返回 a - b，应为 a + b",
+            "severity": "blocker"
+          }
+        ]
+      },
+      "rawOutput": {
+        "content": [
+          {
+            "type": "text",
+            "text": "已收到并通过校验，产物已存档。"
+          },
+          {
+            "type": "text",
+            "text": "[MCP structured content]\n{\"accepted\":true,\"stored_at\":\"/Users/apple/Desktop/model cafe/tests/probes/logs/mcode2/submitted-review.json\"}"
+          }
+        ],
+        "details": {
+          "mcp": {
+            "content": [
+              {
+                "type": "text",
+                "text": "已收到并通过校验，产物已存档。"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "accepted": true,
+              "stored_at": "/Users/apple/Desktop/model cafe/tests/probes/logs/mcode2/submitted-review.json"
+            }
+          },
+          "server": "cafe-submit",
+          "tool": "submit_review",
+          "is_error": false,
+          "ptc_child": {
+            "version": 1,
+            "record": {
+              "child_tool_call_id": "b9e57218-5694-4b8c-9df1-6ef887a47833",
+              "parent_tool_call_id": "call_function_s3ng84gk5brl_1",
+              "tool_name": "mcp__cafe-submit__submit_review",
+              "status": "completed"
+            },
+            "retained_facts": [
+              {
+                "kind": "truncation",
+                "child_tool_call_id": "b9e57218-5694-4b8c-9df1-6ef887a47833",
+                "truncated": "unknown"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "agentTextTail": "评审结论已通过 `submit_review` 工具提交并被接受，结论是 **fail**（不通过）。\n\n- **必须修复**：加法函数 `add(a, b)` 的实现写成了 `return a - b`，与函数名和契约相反。例如 `add(2, 3)` 会返回 `-1` 而不是 `5`，所有调用方都会得到错误结果。严重级别为 blocker，修正为 `a + b` 后才能合入。\n- **存档位置**：工具返回 `accepted: true`，产物存于 `/Users/apple/Desktop/model cafe/tests/probes/logs/mcode2/submitted-review.json`（由工具给出，我未另行读取核对）。\n\n说明两点：这条结论依据的是你描述的改动内容；我顺带发起过一次工作区检索想找 `add` 的实际实现，但那次调用因工具名访问方式出错而中断，检索结果没有返回给我，所以工作区里是否真有这段代码我没有确认。工具返回的状态是 `unverified`，指提交结果的完整性未经确认，`accepted` 字段本身为 `true`。",
+  "updateKinds": {
+    "available_commands_update": 3,
+    "session_info_update": 2,
+    "agent_thought_chunk": 11,
+    "tool_call": 5,
+    "tool_call_update": 20,
+    "agent_message_chunk": 8,
+    "usage_update": 2
+  },
+  "exited": null,
+  "stderrTail": ""
+}

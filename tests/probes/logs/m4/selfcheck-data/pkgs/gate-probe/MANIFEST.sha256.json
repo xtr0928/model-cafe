@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "flow.json",
+      "sha256": "72348aa2823df078c2279dcc8c794d80623ea48600a4e1f69028c79909ce2405",
+      "size": 4022
+    },
+    {
+      "path": "meta.json",
+      "sha256": "bc8bdb4697346e70555fb130a37526c8aea9c1e066ccff7b7c07ebb4e1764594",
+      "size": 238
+    }
+  ],
+  "generated_at": "2026-12-11T23:19:43+08:00",
+  "hash_algo": "sha256",
+  "manifest_version": "1.0.0",
+  "tool_version": "flowpkg/1.0.0",
+  "workflow_hash": "sha256:9ddaa7976dfce55a114ba8724f131c2e3373c3c604809ae32f1efcc48c684ef8"
+}

@@ -1,0 +1,30 @@
+{
+  "event_types": [
+    "approval.granted",
+    "command.approved",
+    "command.conflict",
+    "command.denied",
+    "command.executed",
+    "command.executing",
+    "command.expired",
+    "command.proposed"
+  ],
+  "unknown_types": [],
+  "secret_hits": [],
+  "serve": {
+    "port": 61121,
+    "loopback_ok": true,
+    "other_ip": "192.168.3.3",
+    "other_ip_blocked": true,
+    "refuses_0_0_0_0": true,
+    "ok": true
+  },
+  "real_run": {
+    "executed_code": "executed",
+    "run_id": "run_01M9TNEWCR6WV154YB7R41Y01N",
+    "run_state": "succeeded",
+    "command_state": "executed",
+    "ok": true
+  },
+  "ok": true
+}

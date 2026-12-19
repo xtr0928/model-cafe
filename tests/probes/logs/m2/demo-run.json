@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "baseline": {
+    "created_repo": true,
+    "baseline_commit": "588ac1a2c6d5954f45d30e9b0064271a0e37d3ea",
+    "branch": "main",
+    "dirty_paths": [],
+    "identity": {
+      "name": "model-cafe",
+      "email": "model-cafe@localhost",
+      "source": "platform_default"
+    },
+    "gitignore_written": true,
+    "gitignore_appended": [],
+    "gitignore_missing": []
+  },
+  "turn": {
+    "status": "completed",
+    "text": "CAFE-DEMO-OK",
+    "session_id": "session_a5d1d2de-490c-4663-bb31-b7570dfe03bb",
+    "event_refs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "usage": {
+      "used": 13181,
+      "size": 262144
+    },
+    "error": null
+  },
+  "last_seq": 27,
+  "events_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m2/demo-data/runs/run_01M9J13880GXMRCXHRXS2AM000/events.jsonl",
+  "frames_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m2/demo-data/runs/run_01M9J13880GXMRCXHRXS2AM000/attempts/att_01M9J13880J8TC0PG4CBBPW001/frames.jsonl",
+  "run_id": "run_01M9J13880GXMRCXHRXS2AM000",
+  "attempt_id": "att_01M9J13880J8TC0PG4CBBPW001"
+}

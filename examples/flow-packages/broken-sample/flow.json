@@ -1,0 +1,135 @@
+{
+  "format": "cafe.flow",
+  "format_version": "1.0.0",
+  "identity": {
+    "id": "broken-sample",
+    "name": "故意写错的样例",
+    "version": "0.1.0"
+  },
+  "roles": {
+    "writer": {
+      "needs": [
+        "edit"
+      ]
+    },
+    "reader": {
+      "needs": [
+        "readonly"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "n_a",
+      "type": "agent_stage",
+      "role": "writer",
+      "mode": "edit",
+      "must_fix": true,
+      "prompt": {
+        "template": "写：{{ input.in }}",
+        "variables": [
+          "input.nope"
+        ]
+      },
+      "inputs": [
+        {
+          "id": "in",
+          "type": "text",
+          "from": null
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "json",
+          "path": "a.json",
+          "schema": "schemas/missing.v1.json"
+        }
+      ]
+    },
+    {
+      "id": "n_a",
+      "type": "agent_stage",
+      "role": "ghost",
+      "mode": "readonly",
+      "outputs": [
+        {
+          "id": "out",
+          "type": "json",
+          "path": "dup.json"
+        }
+      ]
+    },
+    {
+      "id": "n_b",
+      "type": "agent_stage",
+      "role": "reader",
+      "mode": "readonly",
+      "inputs": [
+        {
+          "id": "in",
+          "type": "json",
+          "from": "n_zzz.out"
+        },
+        {
+          "id": "back",
+          "type": "json",
+          "from": "n_d.out"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "json",
+          "path": "b.json"
+        }
+      ]
+    },
+    {
+      "id": "n_c",
+      "type": "agent_stage",
+      "role": "reader",
+      "mode": "readonly",
+      "inputs": [
+        {
+          "id": "in",
+          "type": "json",
+          "from": "n_b.out"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "json",
+          "path": "c.json"
+        }
+      ]
+    },
+    {
+      "id": "n_d",
+      "type": "agent_stage",
+      "role": "reader",
+      "mode": "readonly",
+      "inputs": [
+        {
+          "id": "in",
+          "type": "json",
+          "from": "n_c.out"
+        }
+      ],
+      "gate": {
+        "kind": "all-mustfix-closed",
+        "inputs": [
+          "n_zzz.out"
+        ]
+      },
+      "outputs": [
+        {
+          "id": "out",
+          "type": "json",
+          "path": "d.json"
+        }
+      ]
+    }
+  ]
+}

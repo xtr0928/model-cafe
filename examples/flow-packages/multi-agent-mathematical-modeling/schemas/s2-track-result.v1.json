@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S2 双轨迹求解结果与实现声明",
+  "type": "object",
+  "required": [
+    "track_id",
+    "method",
+    "impl_manifest",
+    "claims",
+    "verification_products",
+    "baseline",
+    "constraints"
+  ],
+  "properties": {
+    "track_id": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "impl_manifest": {
+      "type": "object"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "value",
+          "unit",
+          "scope",
+          "provenance",
+          "strength",
+          "evidence_type"
+        ]
+      }
+    },
+    "verification_products": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "baseline": {
+      "type": "object"
+    },
+    "constraints": {
+      "type": "object"
+    }
+  },
+  "x-cafe-demo": {
+    "track_id": "route_A",
+    "method": "离线演练：合并层次模型",
+    "impl_manifest": {
+      "D1": {
+        "plan": "合并层次模型",
+        "impl": "合并层次模型",
+        "note": "完全一致"
+      }
+    },
+    "claims": [
+      {
+        "id": "C1",
+        "name": "MAPE",
+        "value": 0.083,
+        "unit": "ratio",
+        "scope": {
+          "population": "all",
+          "period": "holdout",
+          "rule": "按日"
+        },
+        "provenance": {
+          "path": "results/result_a.json",
+          "field": "mape"
+        },
+        "strength": "validated",
+        "evidence_type": "holdout"
+      }
+    ],
+    "verification_products": [
+      {
+        "name": "holdout_report",
+        "path": "results/holdout_a.json",
+        "status": "passed"
+      }
+    ],
+    "baseline": {
+      "name": "naive",
+      "value": 0.12
+    },
+    "constraints": {
+      "checked": true,
+      "violations": []
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "zcode",
+  "version": "0.18.3",
+  "headless": "app-server",
+  "command": [
+    "zcode",
+    "app-server",
+    "--stdio"
+  ],
+  "modes": {
+    "plan": null,
+    "readonly": null,
+    "edit": null
+  },
+  "native_readonly": false,
+  "permission_channel": "zcode_interaction",
+  "question_channel": "unknown",
+  "plan_review": false,
+  "resume": false,
+  "fork": false,
+  "steer": "none",
+  "usage": false,
+  "mcp": true,
+  "skills": false,
+  "extensions": {},
+  "providers": [],
+  "probed_at": "2026-12-14T22:00+08:00",
+  "probe_status": "contract_tested",
+  "capability_status": {
+    "prompt": "contract_tested",
+    "forms": "contract_tested",
+    "usage": "unverified",
+    "readonly": "unverified",
+    "edit": "unverified",
+    "plan": "unverified",
+    "resume": "unverified"
+  },
+  "capability_evidence": {
+    "prompt": [
+      "tests/probes/logs/m9/zcode-round.json",
+      "tests/probes/logs/m9/zcode-model-round.json"
+    ],
+    "forms": [
+      "tests/probes/logs/m9/zcode-round.json",
+      "tests/probes/logs/zcode/mcp-server.log"
+    ]
+  },
+  "readonly_compensation": {
+    "supported": false,
+    "status": "unverified",
+    "evidence": [],
+    "note": "未实测：zcode 的只读补偿档还没在真实进程上验过"
+  },
+  "evidence": "prompt 与 forms 来自 2026-12-11 真实 ZCode 一轮（zcode-round.json：turn completedSuccess，平台 submit_artifact 调用 1 次并落盘）；用法与上下文参数未测。",
+  "note": "私有 v4 协议；无原生只读实测；分片本轮未触发。"
+}

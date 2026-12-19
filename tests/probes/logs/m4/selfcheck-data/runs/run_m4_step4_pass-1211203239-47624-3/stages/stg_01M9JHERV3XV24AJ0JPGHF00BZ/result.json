@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "art_att_01M9JHERV324HTC2SFJK2Y40C0_0",
+      "bytes": 2,
+      "kind": "json",
+      "name": "report",
+      "path": "fix-report.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "attempt_id": "att_01M9JHERV324HTC2SFJK2Y40C0",
+  "ended_at": "2026-12-11T20:32:41.318+08:00",
+  "mode_lock": {
+    "compensation": false,
+    "enabled": true,
+    "mode_id": "default",
+    "node_mode": "edit",
+    "reason": "模式 default 的说明没有禁止工具执行",
+    "supported": true
+  },
+  "model": {
+    "harness": "kimi",
+    "model": "kimi-k2",
+    "provider": "moonshot"
+  },
+  "must_fix_required": false,
+  "mustfix": [],
+  "node_id": "n_fix",
+  "readonly_level": null,
+  "readonly_limitation": null,
+  "role": "fixer",
+  "stage_id": "stg_01M9JHERV3XV24AJ0JPGHF00BZ",
+  "status": "succeeded",
+  "summary": "桩会话",
+  "turn_status": "completed",
+  "usage": {
+    "size": 10,
+    "used": 1
+  }
+}

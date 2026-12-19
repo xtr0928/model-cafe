@@ -1,0 +1,166 @@
+{
+  "milestone": "M8",
+  "generated_at": "2026-12-15T11:37:11+0800",
+  "ok": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "导出：十项校验全过、无绝对路径/密钥、harness 全为 null、gitignore 挡凭据",
+      "ok": true,
+      "details": {
+        "exported": "/Users/apple/Desktop/model cafe/tests/probes/logs/m8/data/step1/exported",
+        "validation_errors": [],
+        "harness_values": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "has_abs_path": false,
+        "has_secret": false,
+        "gitignore_blocks_env": true,
+        "gitignore_blocks_key": true
+      },
+      "elapsed_seconds": 0.01
+    },
+    {
+      "step": 2,
+      "name": "导入报告（本机满足）：角色通过或补偿通过，补偿写明方式",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "roles": [
+          {
+            "role": "fixer",
+            "status": "pass",
+            "compensation": null
+          },
+          {
+            "role": "reviewer",
+            "status": "pass",
+            "compensation": null
+          },
+          {
+            "role": "verifier",
+            "status": "pass",
+            "compensation": null
+          },
+          {
+            "role": "writer",
+            "status": "pass",
+            "compensation": null
+          }
+        ]
+      },
+      "elapsed_seconds": 0.19
+    },
+    {
+      "step": 3,
+      "name": "导入报告（缺能力）：forms 缺失与 min_version 过高都必须拒绝",
+      "ok": true,
+      "details": {
+        "forms_missing_rejected": 4,
+        "forms_detail": "角色 fixer 的 need forms 不满足：capability_status.forms 是 'unverified'，不是 contract_tested",
+        "min_version_rejected": 4,
+        "min_version_detail": "本机版本 2.10.0 低于能力档案 min_version 99.0.0（来源：kimi --version），请升级后重试"
+      },
+      "elapsed_seconds": 3.44
+    },
+    {
+      "step": 4,
+      "name": "推荐 provider：只来自已过闸档案；没有就明说",
+      "ok": true,
+      "details": {
+        "recommended": {
+          "fixer": {
+            "harness": "kimi",
+            "provider": "moonshot",
+            "model": "kimi-code/k3.1-pro"
+          },
+          "reviewer": {
+            "harness": "kimi",
+            "provider": "moonshot",
+            "model": "kimi-code/k3.1-pro"
+          },
+          "verifier": {
+            "harness": "kimi",
+            "provider": "moonshot",
+            "model": "kimi-code/k3.1-pro"
+          },
+          "writer": {
+            "harness": "kimi",
+            "provider": "moonshot",
+            "model": "kimi-code/k3.1-pro"
+          }
+        },
+        "note_without_provider": "本机没有可用 provider",
+        "unpassed_gate_ok": true
+      },
+      "elapsed_seconds": 1.73
+    },
+    {
+      "step": 5,
+      "name": "绑定 diff 不落盘：导入前后 platform.toml 的 sha256 不变",
+      "ok": true,
+      "details": {
+        "before": "ec78dec939cf3a91ac8407542aca1b932c2e354ab1783206e697837eea7a7548",
+        "after": "ec78dec939cf3a91ac8407542aca1b932c2e354ab1783206e697837eea7a7548",
+        "diff_present": false
+      },
+      "elapsed_seconds": 0.18
+    },
+    {
+      "step": 6,
+      "name": "试跑：只读阶段成功并落 share.trial_finished（Kimi 月额度耗尽时改用 Qoder 真实试跑）",
+      "ok": true,
+      "details": {
+        "kimi": {
+          "ok": false,
+          "stage_id": null,
+          "artifact_ids": [],
+          "failure": "usage_limit",
+          "next_step": "stop",
+          "failure_message": "阶段 n_review 的一轮没有正常结束：failed",
+          "work_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m8/data/step6/kimi/m8-trial-7s50p912"
+        },
+        "qoder": {
+          "ok": true,
+          "stage_id": "stg_01M9VWCXST80HQXH5D9HQ2A01H",
+          "artifact_ids": [
+            "art_01M9VWD3XBQYAWP3RWP9M10000"
+          ],
+          "failure": null,
+          "next_step": null,
+          "failure_message": null,
+          "work_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m8/data/step6/qoder/m8-trial-a4tkiwmx"
+        },
+        "qoder_trial_finished_event": true,
+        "note": "仓库绑定是 Kimi，月度额度已耗尽（usage_limit）导致真实试跑失败；改用临时绑定（四个角色都绑 qoder）做真实只读阶段试跑，qoder 的 prompt 与 forms 在 platform/profiles/qoder.json 里是 contract_tested（证据 tests/probes/logs/m9/qoder-round.json）。"
+      },
+      "elapsed_seconds": 11.14
+    },
+    {
+      "step": 7,
+      "name": "跨机器模拟：只有 DSH 档案时报告必须与档案一致；缺 forms 的变体必须拒绝",
+      "ok": true,
+      "details": {
+        "dsh_only_statuses": {
+          "fixer": "pass",
+          "reviewer": "pass",
+          "verifier": "pass",
+          "writer": "pass"
+        },
+        "dsh_only_ok": true,
+        "dsh_without_forms_rejected": 4,
+        "rejected_detail": "角色 fixer 的 need forms 不满足：capability_status.forms 是 'unverified'，不是 contract_tested",
+        "note": "原任务书第 7 步假设 DSH 档案缺能力；M9-T4 后 dsh.json 已有 prompt/forms 的实测证据，所以单 DSH 档案下通过是诚实结论。真正要防的『缺能力时假装通过』由 forms 变体这一半覆盖。"
+      },
+      "elapsed_seconds": 0.38
+    }
+  ],
+  "secret_scan": {
+    "hits": [],
+    "count": 0
+  },
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m8/data"
+}

@@ -1,0 +1,343 @@
+{
+  "format": "cafe.flow",
+  "format_version": "1.0.0",
+  "identity": {
+    "id": "review-then-fix",
+    "name": "先方案、再讨论、再交叉评审、再改、再验证",
+    "version": "1.0.0",
+    "author": "xtr",
+    "created": "2026-12-11",
+    "based_on": null
+  },
+  "about": {
+    "summary": "方案 → 讨论池收敛 → 交叉评审出 mustFix → 修复 → 验证门禁 → 人类拍板",
+    "requires": [
+      "项目已由平台初始化 git 基线",
+      "本机绑定 platform.toml"
+    ],
+    "produces": [
+      "plan.md",
+      "discussion/*.json",
+      "review.json",
+      "fix-report.json",
+      "verify.json"
+    ]
+  },
+  "globals": {
+    "settings": {
+      "hash_algo": "sha256",
+      "output_dir": "runs"
+    },
+    "prompts": [
+      {
+        "id": "gp_no_fabricate",
+        "label": "不许编造",
+        "as": "system",
+        "text": "禁止编造任何数字、文献或结论；没有依据就写未知。"
+      }
+    ],
+    "apply_to": "all"
+  },
+  "runtime": {
+    "timeout_s": 900,
+    "max_steps": 60
+  },
+  "roles": {
+    "planner": {
+      "needs": [
+        "plan"
+      ]
+    },
+    "reviewer": {
+      "needs": [
+        "readonly",
+        "forms"
+      ]
+    },
+    "fixer": {
+      "needs": [
+        "edit"
+      ]
+    },
+    "verifier": {
+      "needs": [
+        "readonly",
+        "command_evidence"
+      ]
+    },
+    "chair": {
+      "needs": [
+        "readonly",
+        "forms"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "n_plan",
+      "type": "agent_stage",
+      "title": "出方案",
+      "role": "planner",
+      "mode": "plan",
+      "harness": null,
+      "provider": {
+        "id": "moonshot",
+        "label": "Moonshot",
+        "channel": "builtin",
+        "base_url": "https://api.moonshot.cn/v1",
+        "api_key_env": "MOONSHOT_API_KEY"
+      },
+      "model": "kimi-k2",
+      "prompt": {
+        "template": "基于需求给出方案：\n{{ input.brief }}",
+        "variables": [
+          "input.brief"
+        ],
+        "system_file": "prompts/planner.system.md"
+      },
+      "inputs": [
+        {
+          "id": "brief",
+          "type": "text",
+          "label": "需求",
+          "from": null
+        }
+      ],
+      "outputs": [
+        {
+          "id": "plan",
+          "type": "file",
+          "label": "方案",
+          "path": "plan.md",
+          "required": true
+        }
+      ],
+      "timeout_s": 900,
+      "budget_tokens": 200000
+    },
+    {
+      "id": "n_discuss",
+      "type": "discussion_pool",
+      "title": "方案讨论池",
+      "participants": [
+        "planner",
+        "reviewer",
+        "chair"
+      ],
+      "chair": "chair",
+      "rounds": 3,
+      "first_round": "parallel_independent",
+      "sync": "round_robin",
+      "stale_after_seq": 20,
+      "stale_after_s": 180,
+      "budget_tokens_per_turn": 60000,
+      "stop": {
+        "max_rounds": 3,
+        "converge": "no_new_disagreement"
+      },
+      "inputs": [
+        {
+          "id": "plan",
+          "type": "file",
+          "label": "方案",
+          "from": "n_plan.plan"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "consensus",
+          "type": "json",
+          "label": "共识点",
+          "path": "discussion/consensus.json",
+          "schema": "schemas/discussion-consensus.v1.json",
+          "required": true
+        },
+        {
+          "id": "disagreements",
+          "type": "json",
+          "label": "分歧点",
+          "path": "discussion/disagreements.json",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "n_review",
+      "type": "agent_stage",
+      "title": "交叉评审",
+      "role": "reviewer",
+      "mode": "readonly",
+      "harness": null,
+      "provider": {
+        "id": "token8341",
+        "label": "Token8341 中转",
+        "channel": "custom",
+        "base_url": "https://api.token8341.com/v1",
+        "api_key_env": "TOKEN8341_API_KEY"
+      },
+      "model": "deepseek-v4.1-flash",
+      "must_fix": true,
+      "prompt": {
+        "template": "共识：\n{{ input.consensus }}\n\n分歧：\n{{ input.disagreements }}",
+        "variables": [
+          "input.consensus",
+          "input.disagreements"
+        ],
+        "system_file": "prompts/reviewer.system.md"
+      },
+      "inputs": [
+        {
+          "id": "consensus",
+          "type": "json",
+          "label": "共识点",
+          "from": "n_discuss.consensus"
+        },
+        {
+          "id": "disagreements",
+          "type": "json",
+          "label": "分歧点",
+          "from": "n_discuss.disagreements"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "review",
+          "type": "json",
+          "label": "评审结论",
+          "path": "review.json",
+          "schema": "schemas/mustfix-review.v1.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 900
+    },
+    {
+      "id": "n_fix",
+      "type": "agent_stage",
+      "title": "修复",
+      "role": "fixer",
+      "mode": "edit",
+      "worktree": true,
+      "harness": null,
+      "provider": {
+        "id": "minimax",
+        "label": "MiniMax",
+        "channel": "builtin",
+        "base_url": null,
+        "api_key_env": "MINIMAX_API_KEY"
+      },
+      "model": "MiniMax-M4",
+      "responds_to": [
+        "n_review.review"
+      ],
+      "prompt": {
+        "template": "按评审逐条修复：\n{{ input.review }}\n\n方案：\n{{ input.plan }}",
+        "variables": [
+          "input.review",
+          "input.plan"
+        ]
+      },
+      "inputs": [
+        {
+          "id": "review",
+          "type": "json",
+          "label": "评审结论",
+          "from": "n_review.review"
+        },
+        {
+          "id": "plan",
+          "type": "file",
+          "label": "方案",
+          "from": "n_plan.plan"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "report",
+          "type": "json",
+          "label": "修复报告",
+          "path": "fix-report.json",
+          "schema": "schemas/mustfix-fix-report.v1.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 1800,
+      "budget_tokens": 400000
+    },
+    {
+      "id": "n_verify",
+      "type": "agent_stage",
+      "title": "验证",
+      "role": "verifier",
+      "mode": "readonly",
+      "harness": null,
+      "provider": {
+        "id": "bigmodel-api-3",
+        "label": "智谱 GLM",
+        "channel": "builtin",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4",
+        "api_key_env": "ZHIPU_API_KEY"
+      },
+      "model": "glm-5.4",
+      "verifies": [
+        "n_review.review",
+        "n_fix.report"
+      ],
+      "gate": {
+        "kind": "all-mustfix-closed",
+        "inputs": [
+          "n_review.review",
+          "n_fix.report"
+        ]
+      },
+      "prompt": {
+        "template": "逐条判定：\n{{ input.review }}\n\n修复报告：\n{{ input.report }}",
+        "variables": [
+          "input.review",
+          "input.report"
+        ]
+      },
+      "inputs": [
+        {
+          "id": "review",
+          "type": "json",
+          "label": "评审结论",
+          "from": "n_review.review"
+        },
+        {
+          "id": "report",
+          "type": "json",
+          "label": "修复报告",
+          "from": "n_fix.report"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "verify",
+          "type": "json",
+          "label": "验证结论",
+          "path": "verify.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 900
+    },
+    {
+      "id": "n_approve",
+      "type": "human",
+      "title": "人类拍板",
+      "approval_binds": [
+        "n_verify.verify"
+      ],
+      "outputs": [
+        {
+          "id": "decision",
+          "type": "json",
+          "label": "拍板结论",
+          "path": "decision.json",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

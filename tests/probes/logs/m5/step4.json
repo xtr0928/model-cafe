@@ -1,0 +1,32 @@
+{
+  "used": {
+    "again_code": "terminal",
+    "calls": 1,
+    "check_ok": false,
+    "check_reason": "approval_already_used",
+    "ok": true
+  },
+  "expired": {
+    "code": "expired",
+    "state": "expired",
+    "calls": 0,
+    "expired_events": 1,
+    "reason": "approval_expired",
+    "ok": [
+      "Event(event_id='evt_01M9TNEVTS930SK185TGV18019', seq=4, ts='2026-12-15T00:16:34.137+08:00', type='command.expired', run_id=None, stage_id=None, attempt_id=None, agent_id=None, actor={'type': 'platform', 'id': 'cafe'}, payload={'command_id': 'cmd_test_01', 'to_state': 'expired', 'from': 'approved', 'reason': 'approval_expired'}, schema=1)"
+    ]
+  },
+  "assistant": {
+    "ok": true,
+    "code": "actor_not_human",
+    "state": "proposed",
+    "approval_state": "pending",
+    "denied_events": 1,
+    "denied_reason": "actor_not_human"
+  },
+  "self": {
+    "ok": true,
+    "code": "self_approval"
+  },
+  "ok": true
+}

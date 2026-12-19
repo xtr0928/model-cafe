@@ -1,0 +1,11 @@
+{
+  "artifact_id": "art_01M9JHE40MQZ8PBEJ6TVBBP000",
+  "attempt_id": "att_01M9JHDKYMTFQRCDQY3DTVY009",
+  "bytes": 220,
+  "kind": "file",
+  "name": "report",
+  "path": "artifacts/art_01M9JHE40MQZ8PBEJ6TVBBP000/report.md",
+  "sha256": "098679bfb8b21d44ad44256a605a3765183eea437f08eb030614857edf59e474",
+  "stage_id": "stg_01M9JHDKYK1JQ058PQ5NDTP008",
+  "upstream": []
+}

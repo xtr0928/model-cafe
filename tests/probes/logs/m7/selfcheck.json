@@ -1,0 +1,141 @@
+{
+  "milestone": "M7",
+  "generated_at": "2026-12-15T00:16:36+0800",
+  "ok": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "未过闸不可用",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "blocked": [
+          "gate:writer:context_params",
+          "gate:writer:min_e2e",
+          "readonly"
+        ],
+        "gate_detail_mentions": [
+          "context_params",
+          "min_e2e"
+        ],
+        "allow_unverified_ok": false,
+        "allow_unverified_blocked": [
+          "gate:writer:context_params",
+          "gate:writer:min_e2e"
+        ]
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "step": 2,
+      "name": "过闸判定",
+      "ok": true,
+      "details": {
+        "full_missing": [],
+        "full_passed": true,
+        "missing_tool_calls": [
+          "tool_calls"
+        ],
+        "missing_streaming": [
+          "streaming"
+        ],
+        "missing_min_e2e": [
+          "min_e2e"
+        ],
+        "missing_section": [
+          "tool_calls"
+        ],
+        "ok": true
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "step": 3,
+      "name": "耗尽留痕",
+      "ok": true,
+      "details": {
+        "raised": true,
+        "exhausted_events": 1,
+        "payload_keys": [
+          "attempt_id",
+          "harness",
+          "model",
+          "provider",
+          "reason",
+          "run_id",
+          "stage_id"
+        ],
+        "identity_present": true,
+        "binding_sha_before": "ec78dec939cf3a91ac8407542aca1b932c2e354ab1783206e697837eea7a7548",
+        "binding_sha_after": "ec78dec939cf3a91ac8407542aca1b932c2e354ab1783206e697837eea7a7548",
+        "switched_events": 0,
+        "ok": true
+      },
+      "elapsed_seconds": 0.04
+    },
+    {
+      "step": 4,
+      "name": "切换留痕与人工确认",
+      "ok": true,
+      "details": {
+        "propose_code": "executed",
+        "after_propose_unchanged": true,
+        "apply_proposed_state": "proposed",
+        "unapproved_unchanged": true,
+        "approved_ok": true,
+        "apply_code": "executed",
+        "file_changed": true,
+        "switched_events": 1,
+        "six_fields": true,
+        "confirmed_true": true,
+        "ok": true
+      },
+      "elapsed_seconds": 0.01
+    },
+    {
+      "step": 5,
+      "name": "归因与统计",
+      "ok": true,
+      "details": {
+        "groups": [
+          {
+            "harness": "kimi",
+            "provider": "moonshot",
+            "model": "m1"
+          },
+          {
+            "harness": "kimi",
+            "provider": "moonshot",
+            "model": "m2"
+          },
+          {
+            "harness": "zcode",
+            "provider": "bigmodel",
+            "model": "m3"
+          }
+        ],
+        "count": 3,
+        "missing_usage_is_unknown": "unknown",
+        "m1_usage": {
+          "input_tokens": 3,
+          "output_tokens": 4
+        },
+        "ok": true
+      },
+      "elapsed_seconds": 0.0
+    },
+    {
+      "step": 6,
+      "name": "密钥扫描",
+      "ok": true,
+      "details": {
+        "secret_hits": [],
+        "bad_api_key_env": [],
+        "ok": true
+      },
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "known_gaps": "本机没有第二个可用且已过闸的 provider：真实换 provider 后跑一个阶段做不了；完成标志 1 只验到机制层（耗尽留痕→提议→批准→改绑）。",
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m7/data"
+}

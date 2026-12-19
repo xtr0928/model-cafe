@@ -1,0 +1,178 @@
+{
+  "milestone": "M5",
+  "generated_at": "2026-12-15T00:16:36+0800",
+  "ok": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "未经批准不能执行 L2",
+      "ok": true,
+      "details": {
+        "propose_code": "proposed",
+        "proposed_state": "proposed",
+        "denied_execute": {
+          "ok": false,
+          "code": "approval_required"
+        },
+        "state_after_denied": "proposed",
+        "calls_after_denied": 0,
+        "approve_ok": true,
+        "executed": {
+          "ok": true,
+          "code": "executed"
+        },
+        "calls_after_execute": 1,
+        "final_state": "executed",
+        "event_seq": [
+          "command.proposed",
+          "approval.granted",
+          "command.approved",
+          "command.executing",
+          "command.executed"
+        ],
+        "ok": true
+      },
+      "evidence": "/Users/apple/Desktop/model cafe/tests/probes/logs/m5/step1.json",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "step": 2,
+      "name": "目标变了旧批准失效",
+      "ok": true,
+      "details": {
+        "artifact": {
+          "revision_before": "sha256:1cba10d4c69eb39150f9817f10ac457bda569dad87c20625c040986c06547da8",
+          "revision_after": "sha256:08116d53e116f165f8fa4c27dc60518a5219a6f56fd7f3ef4f6246d82c977bd8",
+          "code": "conflict",
+          "state": "conflict",
+          "calls": 0,
+          "conflict_events": 1,
+          "ok": true
+        },
+        "binding": {
+          "revision_before": "sha256:af607a521b1140cee97ee5fc32f3bdd2739c4a6f4bec7be4ade04e8b8421242e",
+          "revision_after": "sha256:61d54052a9e05b6dc10ff2c236849cca9878b99d2722e497afc55ff56f264f07",
+          "code": "conflict",
+          "state": "conflict",
+          "calls": 0,
+          "conflict_events": 1,
+          "ok": true
+        },
+        "workflow": {
+          "revision_before": "sha256:06b972c569e12ef690b7822251c888a5fbacc28c7ee46240fdd5897753a627b3",
+          "revision_after": "sha256:d2e20fc7a461afed5d5e3a4a72dbd9f43a668ffdaadad59df372a885a744301c",
+          "code": "conflict",
+          "state": "conflict",
+          "calls": 0,
+          "conflict_events": 1,
+          "ok": true
+        },
+        "ok": true
+      },
+      "evidence": "/Users/apple/Desktop/model cafe/tests/probes/logs/m5/step2.json",
+      "elapsed_seconds": 0.02
+    },
+    {
+      "step": 3,
+      "name": "重复命令不产生第二次执行",
+      "ok": true,
+      "details": {
+        "first": {
+          "code": "executed",
+          "calls": 1
+        },
+        "duplicate": {
+          "code": "duplicate",
+          "calls": 1
+        },
+        "changed": {
+          "code": "conflict",
+          "calls": 1,
+          "conflict_events": 1
+        },
+        "final_state": "executed",
+        "total_calls": 1,
+        "ok": true
+      },
+      "evidence": "/Users/apple/Desktop/model cafe/tests/probes/logs/m5/step3.json",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "step": 4,
+      "name": "审批一次性、过期与身份",
+      "ok": true,
+      "details": {
+        "used": {
+          "again_code": "terminal",
+          "calls": 1,
+          "check_ok": false,
+          "check_reason": "approval_already_used",
+          "ok": true
+        },
+        "expired": {
+          "code": "expired",
+          "state": "expired",
+          "calls": 0,
+          "expired_events": 1,
+          "reason": "approval_expired",
+          "ok": [
+            "Event(event_id='evt_01M9TNEVTS930SK185TGV18019', seq=4, ts='2026-12-15T00:16:34.137+08:00', type='command.expired', run_id=None, stage_id=None, attempt_id=None, agent_id=None, actor={'type': 'platform', 'id': 'cafe'}, payload={'command_id': 'cmd_test_01', 'to_state': 'expired', 'from': 'approved', 'reason': 'approval_expired'}, schema=1)"
+          ]
+        },
+        "assistant": {
+          "ok": true,
+          "code": "actor_not_human",
+          "state": "proposed",
+          "approval_state": "pending",
+          "denied_events": 1,
+          "denied_reason": "actor_not_human"
+        },
+        "self": {
+          "ok": true,
+          "code": "self_approval"
+        },
+        "ok": true
+      },
+      "evidence": "/Users/apple/Desktop/model cafe/tests/probes/logs/m5/step4.json",
+      "elapsed_seconds": 0.02
+    },
+    {
+      "step": 5,
+      "name": "审计与边界",
+      "ok": true,
+      "details": {
+        "event_types": [
+          "approval.granted",
+          "command.approved",
+          "command.conflict",
+          "command.denied",
+          "command.executed",
+          "command.executing",
+          "command.expired",
+          "command.proposed"
+        ],
+        "unknown_types": [],
+        "secret_hits": [],
+        "serve": {
+          "port": 61121,
+          "loopback_ok": true,
+          "other_ip": "192.168.3.3",
+          "other_ip_blocked": true,
+          "refuses_0_0_0_0": true,
+          "ok": true
+        },
+        "real_run": {
+          "executed_code": "executed",
+          "run_id": "run_01M9TNEWCR6WV154YB7R41Y01N",
+          "run_state": "succeeded",
+          "command_state": "executed",
+          "ok": true
+        },
+        "ok": true
+      },
+      "evidence": "/Users/apple/Desktop/model cafe/tests/probes/logs/m5/step5.json",
+      "elapsed_seconds": 2.43
+    }
+  ],
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m5/selfcheck-data"
+}

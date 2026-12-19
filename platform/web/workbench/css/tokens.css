@@ -1,0 +1,131 @@
+/* 设计令牌：明暗两套主题。所有颜色、字号、圆角、阴影都从这里取。 */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  --rail-w: 236px;
+  --rail-w-collapsed: 60px;
+  --topbar-h: 58px;
+  --dock-w: 380px;
+
+  --bg: #f4f2ec;
+  --bg-2: #ebe8df;
+  --surface: #ffffff;
+  --surface-2: #faf9f6;
+  --surface-3: #f3f1eb;
+  --surface-hover: #f6f4ee;
+  --surface-active: #eef4f1;
+  --ink: #1b231e;
+  --ink-2: #37433c;
+  --ink-3: #5d6962;
+  --ink-4: #8a938c;
+  --line: #e4e0d6;
+  --line-2: #d2ccbd;
+  --line-3: #b9b3a3;
+
+  --brand: #1f6b57;
+  --brand-2: #17806a;
+  --brand-ink: #124a3c;
+  --brand-soft: #e6f2ee;
+  --brand-line: #b9d8cc;
+
+  --ok: #1f7a55;
+  --ok-soft: #e7f4ee;
+  --warn: #9a5f12;
+  --warn-soft: #fbf0dc;
+  --bad: #a63a32;
+  --bad-soft: #f9e9e6;
+  --info: #2f5f8c;
+  --info-soft: #e8f0f8;
+  --violet: #63508f;
+  --violet-soft: #efebf8;
+
+  --rail-bg: #151d19;
+  --rail-bg-2: #1c2722;
+  --rail-ink: #e9efeb;
+  --rail-ink-2: #a3b3aa;
+  --rail-ink-3: #6f8077;
+  --rail-line: rgba(255, 255, 255, .08);
+  --rail-hover: rgba(255, 255, 255, .06);
+  --rail-active: rgba(104, 201, 167, .16);
+  --rail-accent: #6fc7a9;
+
+  --shadow-1: 0 1px 2px rgba(20, 30, 24, .05);
+  --shadow-2: 0 2px 6px rgba(20, 30, 24, .06), 0 12px 28px rgba(20, 30, 24, .07);
+  --shadow-3: 0 8px 20px rgba(20, 30, 24, .10), 0 30px 60px rgba(20, 30, 24, .16);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px rgba(31, 107, 87, .42);
+  --scrim: rgba(18, 26, 22, .42);
+}
+
+[data-theme="dark"] {
+  --bg: #111614;
+  --bg-2: #0c110f;
+  --surface: #18201c;
+  --surface-2: #1c2520;
+  --surface-3: #222c27;
+  --surface-hover: #222c27;
+  --surface-active: #1d3029;
+  --ink: #e8eeea;
+  --ink-2: #c3cdc7;
+  --ink-3: #93a099;
+  --ink-4: #6b7770;
+  --line: #28322d;
+  --line-2: #34403a;
+  --line-3: #46544d;
+
+  --brand: #4fb899;
+  --brand-2: #5cc7a6;
+  --brand-ink: #a8e3cf;
+  --brand-soft: #183028;
+  --brand-line: #2a5446;
+
+  --ok: #5cc79b;
+  --ok-soft: #17302a;
+  --warn: #e0a653;
+  --warn-soft: #33291a;
+  --bad: #e2786d;
+  --bad-soft: #36211f;
+  --info: #7fb0e0;
+  --info-soft: #1b2a38;
+  --violet: #a794dc;
+  --violet-soft: #282238;
+
+  --rail-bg: #0d1311;
+  --rail-bg-2: #121a17;
+  --rail-ink: #e4ebe7;
+  --rail-ink-2: #93a39b;
+  --rail-ink-3: #63726a;
+  --rail-line: rgba(255, 255, 255, .07);
+  --rail-hover: rgba(255, 255, 255, .05);
+  --rail-active: rgba(104, 201, 167, .14);
+  --rail-accent: #6fc7a9;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, .35), 0 12px 28px rgba(0, 0, 0, .35);
+  --shadow-3: 0 8px 20px rgba(0, 0, 0, .45), 0 30px 60px rgba(0, 0, 0, .5);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px rgba(79, 184, 153, .45);
+  --scrim: rgba(4, 8, 6, .6);
+}

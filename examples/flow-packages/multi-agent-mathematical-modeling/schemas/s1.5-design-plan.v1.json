@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S1.5 总设计定稿（定稿即法律）",
+  "type": "object",
+  "required": [
+    "owner_instance",
+    "mode",
+    "decisions",
+    "calibers",
+    "fallbacks",
+    "verification_protocol",
+    "plan_hash"
+  ],
+  "properties": {
+    "owner_instance": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "semi"
+      ]
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "conclusion",
+          "rationale_refs",
+          "data_fit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "conclusion": {
+            "type": "string"
+          },
+          "rationale_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data_fit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "calibers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "fallbacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "condition",
+          "degraded_to"
+        ]
+      }
+    },
+    "verification_protocol": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "plan_hash": {
+      "type": "string",
+      "minLength": 8
+    }
+  },
+  "x-cafe-demo": {
+    "owner_instance": "owner_fresh_ds",
+    "mode": "auto",
+    "decisions": [
+      {
+        "id": "D1",
+        "conclusion": "采用合并层次模型作为主线",
+        "rationale_refs": [
+          "demo-advisor"
+        ],
+        "data_fit": "稀疏弱周期数据支持合并建模"
+      }
+    ],
+    "calibers": [
+      {
+        "clause": "数据字典 §2",
+        "model_caliber": "按交易日对齐",
+        "unit": "day",
+        "rounding": "不取整",
+        "timing": "T 日收盘后"
+      }
+    ],
+    "fallbacks": [
+      {
+        "id": "D11",
+        "condition": "大规模分组建模计算不可行",
+        "degraded_to": "合并建模"
+      }
+    ],
+    "verification_protocol": [
+      {
+        "requirement": "R1",
+        "artifact": "holdout_report.json",
+        "validator": "scripts/verify.py"
+      }
+    ],
+    "plan_hash": "sha256:offline-demo-plan"
+  }
+}

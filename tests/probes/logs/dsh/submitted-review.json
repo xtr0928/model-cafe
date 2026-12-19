@@ -1,0 +1,11 @@
+{
+  "verdict": "fail",
+  "summary": "加法函数实现错误",
+  "must_fix": [
+    {
+      "id": "add-001",
+      "title": "把 a - b 改成 a + b",
+      "severity": "blocker"
+    }
+  ]
+}

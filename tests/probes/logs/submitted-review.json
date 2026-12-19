@@ -1,0 +1,11 @@
+{
+  "verdict": "fail",
+  "summary": "x",
+  "must_fix": [
+    {
+      "id": "a",
+      "title": "t",
+      "severity": "blocker"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S5b 四模型抽取并集",
+  "type": "object",
+  "required": [
+    "union",
+    "extraction_counts",
+    "author_avoidance_ok",
+    "seed_regression"
+  ],
+  "properties": {
+    "union": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "extraction_counts": {
+      "type": "object"
+    },
+    "author_avoidance_ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "seed_regression": {
+      "type": "object"
+    }
+  },
+  "x-cafe-demo": {
+    "union": [
+      {
+        "id": "U1",
+        "section": "§2",
+        "text": "MAPE=0.083",
+        "sources": [
+          "deepseek",
+          "glm",
+          "kimi",
+          "qwen"
+        ],
+        "evidence": "C1"
+      }
+    ],
+    "extraction_counts": {
+      "deepseek": 1,
+      "glm": 1,
+      "kimi": 1,
+      "qwen": 1
+    },
+    "author_avoidance_ok": true,
+    "seed_regression": {
+      "recall": 1.0,
+      "missed": []
+    }
+  }
+}

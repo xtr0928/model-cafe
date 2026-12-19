@@ -1,0 +1,54 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "art_att_01M9JV0N5QGA3C7EP5KW90M05D_0",
+      "bytes": 2,
+      "kind": "json",
+      "name": "report",
+      "path": "fix-report.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "attempt_id": "att_01M9JV0N5QGA3C7EP5KW90M05D",
+  "ended_at": "2026-12-11T23:19:44.570+08:00",
+  "mode_lock": {
+    "compensation": false,
+    "enabled": true,
+    "mode_id": "default",
+    "node_mode": "edit",
+    "reason": "模式 default 的说明没有禁止工具执行",
+    "supported": true
+  },
+  "model": {
+    "harness": "kimi",
+    "model": "kimi-k2",
+    "provider": "moonshot"
+  },
+  "must_fix_required": false,
+  "mustfix": [],
+  "node_id": "n_fix",
+  "readonly_level": null,
+  "readonly_limitation": null,
+  "role": "fixer",
+  "stage_id": "stg_01M9JV0N5QXM1T0DJNTHZ8605C",
+  "status": "succeeded",
+  "summary": "桩会话",
+  "turn_status": "completed",
+  "usage": {
+    "size": 10,
+    "used": 1
+  },
+  "worktree_info": {
+    "active": false,
+    "branch": null,
+    "cleanup_error": null,
+    "execution_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step4",
+    "level": "git-worktree",
+    "limitation": "版本与工作副本隔离；不是安全边界",
+    "path": null,
+    "preserved": false,
+    "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step4",
+    "requested": false,
+    "status": "not_requested"
+  }
+}

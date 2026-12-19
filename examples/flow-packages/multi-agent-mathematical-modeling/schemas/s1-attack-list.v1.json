@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S1 Devil's Advocate 攻击清单",
+  "type": "object",
+  "required": [
+    "attacker_instance",
+    "attacks",
+    "n_substantive",
+    "critical_covered",
+    "passed"
+  ],
+  "properties": {
+    "attacker_instance": {
+      "type": "string"
+    },
+    "attacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "target",
+          "counterfactual",
+          "experiment_design",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "counterfactual": {
+            "type": "string",
+            "minLength": 10
+          },
+          "experiment_design": {
+            "type": "string",
+            "minLength": 10
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          }
+        }
+      }
+    },
+    "n_substantive": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "critical_covered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "passed": {
+      "type": "boolean"
+    }
+  },
+  "x-cafe-demo": {
+    "attacker_instance": "da_kimi",
+    "attacks": [
+      {
+        "id": "ATK1",
+        "target": "H01",
+        "counterfactual": "如果误差异方差，则默认标准误会被低估",
+        "experiment_design": "使用 White 检验并对标准误做稳健修正后重跑",
+        "severity": "critical"
+      }
+    ],
+    "n_substantive": 1,
+    "critical_covered": [
+      "H01"
+    ],
+    "passed": true
+  }
+}

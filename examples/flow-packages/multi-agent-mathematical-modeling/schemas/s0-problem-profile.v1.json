@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S0 题意解析 · problem_profile.json",
+  "type": "object",
+  "required": [
+    "problem_title",
+    "problem_type",
+    "questions",
+    "hard_constraints",
+    "data_dictionary",
+    "ambiguities",
+    "deliverables",
+    "code_task_list"
+  ],
+  "properties": {
+    "problem_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "problem_type": {
+      "type": "string",
+      "enum": [
+        "prediction",
+        "optimization",
+        "evaluation",
+        "classification",
+        "other"
+      ]
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "decision_variables",
+          "constraints",
+          "metrics"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "decision_variables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "data_mapping": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "hard_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_dictionary": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "code_task_list": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "problem_title": "离线演练赛题",
+    "problem_type": "prediction",
+    "questions": [
+      {
+        "id": "Q1",
+        "statement": "预测目标变量并给出可复现验证",
+        "decision_variables": [
+          "模型参数"
+        ],
+        "constraints": [
+          "训练/验证时间顺序"
+        ],
+        "metrics": [
+          "RMSE",
+          "MAPE"
+        ],
+        "data_mapping": [
+          "data.csv"
+        ]
+      }
+    ],
+    "hard_constraints": [
+      "不得使用未来信息",
+      "必须报告 holdout 误差"
+    ],
+    "data_dictionary": [
+      {
+        "field": "date",
+        "meaning": "观测日期",
+        "unit": "day",
+        "caliber": "按日聚合"
+      }
+    ],
+    "ambiguities": [
+      {
+        "statement": "缺失值处理",
+        "interpretations": [
+          "删除",
+          "前向填充"
+        ],
+        "adopted": "前向填充",
+        "rationale": "避免样本量进一步下降"
+      }
+    ],
+    "deliverables": [
+      {
+        "requirement_id": "R1",
+        "answer": "Q1 预测",
+        "evidence": "result.json"
+      }
+    ],
+    "code_task_list": [
+      {
+        "task": "Q1 求解",
+        "input": "data.csv",
+        "output": "result.json",
+        "method": "baseline + model",
+        "validation": "holdout"
+      }
+    ]
+  }
+}

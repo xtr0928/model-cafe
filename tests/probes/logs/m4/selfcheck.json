@@ -1,0 +1,271 @@
+{
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data",
+  "generated_at": "2026-12-11T23:19:32+0800",
+  "kimi_profile": {
+    "changed": false,
+    "reason": "第 2、3 步没有都真过，按约束一个字都不许改"
+  },
+  "milestone": "M4",
+  "notes": [
+    "真实 Kimi 2.10.0 实测结论：工作目录是 git 仓库时，Kimi 直接执行工作区内的写工具（Write/Edit）而不再发 session/request_permission；非 git 目录才会把写请求送进权限通道。因此第 2 步的提示词改成「在终端里执行改写 target.txt 的命令」，写请求才真正经过平台的权限裁决（落 permission.denied）。",
+    "只读三层里，本次实测真正拦住写请求的是权限裁决层；快照比对层是兜底（尽力阻止、事后检测，不是安全边界）。",
+    "第 4 步用桩会话（省额度）但真走 run_workflow；第 5 步用标准库 stub HTTP 服务器。"
+  ],
+  "ok": false,
+  "python": "3.13.5",
+  "secret_scan": {
+    "clean": true,
+    "hit_files": [],
+    "patterns": 4,
+    "report_text_hits": [],
+    "scanned": [
+      "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-evidence.json",
+      "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/runs/run_m4_step2-1211203202-47624-1/attempts/att_01M9JHDKYMTFQRCDQY3DTVY009/frames.jsonl",
+      "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/runs/run_m4_step2-1211231932-63770-1/attempts/att_01M9JV0AR53QTJCVQCSP6D2009/frames.jsonl",
+      "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/runs/run_m4_step3-1211203219-47624-2/attempts/att_01M9JHE4N5D5NWB501ARQJC05K/frames.jsonl",
+      "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/runs/run_m4_step3-1211231937-63770-2/attempts/att_01M9JV0EY5J62GT9FHV4XHA01D/frames.jsonl"
+    ],
+    "scanned_files": 5
+  },
+  "steps": [
+    {
+      "details": {
+        "findings": [],
+        "manifest_files": 10,
+        "nodes": [
+          {
+            "gate": false,
+            "id": "n_plan",
+            "mode": "plan",
+            "must_fix": false
+          },
+          {
+            "gate": false,
+            "id": "n_review",
+            "mode": "readonly",
+            "must_fix": true
+          },
+          {
+            "gate": false,
+            "id": "n_fix",
+            "mode": "edit",
+            "must_fix": false
+          },
+          {
+            "gate": true,
+            "id": "n_verify",
+            "mode": "readonly",
+            "must_fix": false
+          }
+        ],
+        "pkg": "/Users/apple/Desktop/model cafe/examples/flow-packages/plan-review-fix",
+        "roles": {
+          "fixer": [
+            "prompt",
+            "forms"
+          ],
+          "reviewer": [
+            "prompt",
+            "forms"
+          ],
+          "verifier": [
+            "prompt",
+            "forms"
+          ],
+          "writer": [
+            "prompt",
+            "forms"
+          ]
+        },
+        "workflow_hash": "sha256:b12a2be3a2e63b06423bacab5c88d4b1c911cdfae89bba4e8a5197ef29be3e2f"
+      },
+      "elapsed_seconds": 0.0,
+      "name": "示例包十项校验",
+      "ok": true,
+      "step": 1
+    },
+    {
+      "elapsed_seconds": 4.6,
+      "error": "只读阶段没跑成功：阶段 n_ro 的一轮没有正常结束：failed（类别 ErrorCategory.INTERNAL，节点 n_ro）",
+      "name": "只读阶段写请求被拒且产物仍提交（真实 Kimi）",
+      "ok": false,
+      "step": 2
+    },
+    {
+      "elapsed_seconds": 4.1,
+      "error": "人为改了文件却没有落 readonly.violation（run 的终态错误：阶段 n_ro 的一轮没有正常结束：failed）",
+      "name": "人为改文件后快照比对报失败（真实 Kimi）",
+      "ok": false,
+      "step": 3
+    },
+    {
+      "details": {
+        "block_error": {
+          "category": "precondition_failed",
+          "message": "mustFix 门禁未通过：存在未回应的 mustFix id：MF-EDY04Q-2"
+        },
+        "blocked_ids": [
+          "MF-EDY04Q-2"
+        ],
+        "gate_blocked": {
+          "action": "block_gate",
+          "blocked_ids": [
+            "MF-EDY04Q-2"
+          ],
+          "category": "mustfix_open",
+          "error": {
+            "category": "precondition_failed",
+            "details": {
+              "attempt_id": "att_01M9JV0N5VVGRCNWST9PQ2M05Z",
+              "failure": "mustfix_open",
+              "gate": {
+                "blocked": [
+                  "MF-EDY04Q-2"
+                ],
+                "ok": false,
+                "open": [],
+                "reason": "存在未回应的 mustFix id：MF-EDY04Q-2",
+                "review_ids": [
+                  "MF-EDY04Q-1",
+                  "MF-EDY04Q-2"
+                ],
+                "unanswered": [
+                  "MF-EDY04Q-2"
+                ]
+              },
+              "node_id": "n_verify",
+              "stage_id": "stg_01M9JV0N5VTJ5AX351WHKTC05Y",
+              "worktree_info": {
+                "active": false,
+                "branch": null,
+                "cleanup_error": null,
+                "execution_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step4",
+                "level": "git-worktree",
+                "limitation": "版本与工作副本隔离；不是安全边界",
+                "path": null,
+                "preserved": false,
+                "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step4",
+                "requested": false,
+                "status": "not_requested"
+              }
+            },
+            "message": "mustFix 门禁未通过：存在未回应的 mustFix id：MF-EDY04Q-2",
+            "retryable": false
+          },
+          "event": "mustfix.gate.blocked",
+          "gate": {
+            "blocked": [
+              "MF-EDY04Q-2"
+            ],
+            "ok": false,
+            "open": [],
+            "reason": "存在未回应的 mustFix id：MF-EDY04Q-2",
+            "review_ids": [
+              "MF-EDY04Q-1",
+              "MF-EDY04Q-2"
+            ],
+            "unanswered": [
+              "MF-EDY04Q-2"
+            ]
+          },
+          "max_retries": null,
+          "next_action": null,
+          "reason": "mustFix 门禁未通过：存在未回应的 mustFix id：MF-EDY04Q-2",
+          "retryable": false,
+          "terminal": "blocked",
+          "unknown": false
+        },
+        "gate_passed": [
+          {
+            "count": 2,
+            "node_id": "n_verify",
+            "ok": true,
+            "reason": "全部 2 条 mustFix 已闭环",
+            "review_ids": [
+              "MF-HF202J-1",
+              "MF-HF202J-2"
+            ]
+          }
+        ],
+        "generated_ids": [
+          "MF-HF202J-1",
+          "MF-HF202J-2"
+        ],
+        "harness": "桩会话（会话与产物存储被替换，其余走真实 run_workflow）",
+        "ids_generated_payload": {
+          "count": 2,
+          "generated": [
+            "MF-HF202J-1",
+            "MF-HF202J-2"
+          ],
+          "node_id": "n_review",
+          "note": "评审没给 id，平台按 MF-<stage 末 6 位>-<n> 补号"
+        },
+        "parse_payload": {
+          "count": 2,
+          "errors": [],
+          "ids": [
+            "MF-HF202J-1",
+            "MF-HF202J-2"
+          ],
+          "node_id": "n_review",
+          "ok": true
+        },
+        "pkg": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/pkgs/gate-probe",
+        "run_states": {
+          "block": "blocked",
+          "pass": "succeeded"
+        },
+        "stage_states": {
+          "block": [
+            "succeeded",
+            "succeeded",
+            "failed"
+          ],
+          "pass": [
+            "succeeded",
+            "succeeded",
+            "succeeded"
+          ]
+        }
+      },
+      "elapsed_seconds": 3.0,
+      "name": "mustFix 闭环（桩会话，真走 run_workflow）",
+      "ok": true,
+      "step": 4
+    },
+    {
+      "details": {
+        "ack_event": {
+          "kind": "contribute",
+          "op_id": "op_01M9JV0N78Z7Q3W327DRTHY06M",
+          "receipt": "1",
+          "via": "readback"
+        },
+        "attempts": 1,
+        "base_url": "http://127.0.0.1:56213",
+        "flush_summary": {
+          "ack": 1,
+          "errors": [],
+          "failed": 0,
+          "pending": 0,
+          "processed": 1,
+          "sent": 0,
+          "sync_unknown": 0
+        },
+        "harness": "stub HTTP 服务器（标准库 http.server）",
+        "last_error": null,
+        "op_id": "op_01M9JV0N78Z7Q3W327DRTHY06M",
+        "receipt": "1",
+        "state": "ack",
+        "stub_contributions": 1,
+        "stub_readbacks": 1,
+        "stub_writes": 1
+      },
+      "elapsed_seconds": 1.0,
+      "name": "同步超时不重复提交（stub 服务器）",
+      "ok": true,
+      "step": 5
+    }
+  ]
+}

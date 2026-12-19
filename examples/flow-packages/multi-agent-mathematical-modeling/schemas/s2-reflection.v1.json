@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S2 反思器完成度检查",
+  "type": "object",
+  "required": [
+    "status",
+    "rounds",
+    "complete",
+    "missing",
+    "hot_loop_recommendations"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "need_fix"
+      ]
+    },
+    "rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hot_loop_recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "error_reflections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "status": "complete",
+    "rounds": 1,
+    "complete": true,
+    "missing": [],
+    "hot_loop_recommendations": [],
+    "error_reflections": []
+  }
+}

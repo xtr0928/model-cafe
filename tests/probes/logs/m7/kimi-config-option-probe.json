@@ -1,0 +1,143 @@
+{
+  "harness": "kimi",
+  "method": "session/set_config_option",
+  "good_value": "kimi-code/k3",
+  "bad_value": "kimi-k2",
+  "attempts": [
+    {
+      "label": "A configId+type=select+value",
+      "params": {
+        "sessionId": "session_ed41a3c2-b838-4140-bd22-4f5135152285",
+        "configId": "model",
+        "type": "select",
+        "value": "kimi-code/k3"
+      },
+      "ok": true,
+      "result": {
+        "keys": [
+          "configOptions"
+        ],
+        "config_options_count": 3,
+        "model_current": "kimi-code/k3",
+        "model_values": [
+          "kimi-code/kimi-for-coding",
+          "kimi-code/kimi-for-coding-highspeed",
+          "kimi-code/k3-256k",
+          "kimi-code/k3.1-pro-highspeed",
+          "kimi-code/k3",
+          "kimi-code/k3.1-pro"
+        ],
+        "raw": "{\"configOptions\": [{\"type\": \"select\", \"id\": \"model\", \"name\": \"Model\", \"category\": \"model\", \"currentValue\": \"kimi-code/k3\", \"options\": [{\"value\": \"kimi-code/kimi-for-coding\", \"name\": \"K2.8 Preview\"}, {\"value\": \"kimi-code/kimi-for-coding-highspeed\", \"name\": \"K2.7 Code Highspeed\"}, {\"value\": \"kimi-code/k3-256k\", \"name\": \"K3-256k (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro-highspeed\", \"name\": \"K3.1 Pro Highspeed 2x Usage Cost\"}, {\"value\": \"kimi-code/k3\", \"name\": \"K3 (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro\", \"name\": \"K3.1 Pro\"}]}, {\"type\": \"select\", \"id\": \"thinking\", \"name\": \"Thinking\", \"category\": \"thought_level\", \"currentValue\": \"high\", \"options\": [{\"value\": \"low\", \"name\": \"Thinking Low\"}, {\"value\": \"high\", \"name\": \"Thinking High\"}, {\"value\": \"max\", \"name\": \"Thinking Max\"}]}, {\"type\": \"select\", \"id\": \"mode\", \"name\": \"Mode\", \"category\": \"mode\", \"currentValue\": \"default\", \"options\": [{\"value\": \"default\", \"name\": \"Default\", \"description\": \"Manual approvals; tools execute normally.\"}, {\"value\": \"plan\", \"name\": \"Plan\", \"description\": \"Read-only planning; no tool execution.\"}, {\"value\": \"auto\", \"name\": \"Auto\", \"description\": \"Run unattended, including sensitive operations, while honoring explicit deny rules.\"}, {\"value\": \"yolo\", \"name\": \"YOLO\", \"description\": \"Approve routine operations automatically. Sensitive actions can still require confirmation.\"}]}]}"
+      }
+    },
+    {
+      "label": "B configId+value",
+      "params": {
+        "sessionId": "session_ed41a3c2-b838-4140-bd22-4f5135152285",
+        "configId": "model",
+        "value": "kimi-code/k3"
+      },
+      "ok": true,
+      "result": {
+        "keys": [
+          "configOptions"
+        ],
+        "config_options_count": 3,
+        "model_current": "kimi-code/k3",
+        "model_values": [
+          "kimi-code/kimi-for-coding",
+          "kimi-code/kimi-for-coding-highspeed",
+          "kimi-code/k3-256k",
+          "kimi-code/k3.1-pro-highspeed",
+          "kimi-code/k3",
+          "kimi-code/k3.1-pro"
+        ],
+        "raw": "{\"configOptions\": [{\"type\": \"select\", \"id\": \"model\", \"name\": \"Model\", \"category\": \"model\", \"currentValue\": \"kimi-code/k3\", \"options\": [{\"value\": \"kimi-code/kimi-for-coding\", \"name\": \"K2.8 Preview\"}, {\"value\": \"kimi-code/kimi-for-coding-highspeed\", \"name\": \"K2.7 Code Highspeed\"}, {\"value\": \"kimi-code/k3-256k\", \"name\": \"K3-256k (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro-highspeed\", \"name\": \"K3.1 Pro Highspeed 2x Usage Cost\"}, {\"value\": \"kimi-code/k3\", \"name\": \"K3 (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro\", \"name\": \"K3.1 Pro\"}]}, {\"type\": \"select\", \"id\": \"thinking\", \"name\": \"Thinking\", \"category\": \"thought_level\", \"currentValue\": \"high\", \"options\": [{\"value\": \"low\", \"name\": \"Thinking Low\"}, {\"value\": \"high\", \"name\": \"Thinking High\"}, {\"value\": \"max\", \"name\": \"Thinking Max\"}]}, {\"type\": \"select\", \"id\": \"mode\", \"name\": \"Mode\", \"category\": \"mode\", \"currentValue\": \"default\", \"options\": [{\"value\": \"default\", \"name\": \"Default\", \"description\": \"Manual approvals; tools execute normally.\"}, {\"value\": \"plan\", \"name\": \"Plan\", \"description\": \"Read-only planning; no tool execution.\"}, {\"value\": \"auto\", \"name\": \"Auto\", \"description\": \"Run unattended, including sensitive operations, while honoring explicit deny rules.\"}, {\"value\": \"yolo\", \"name\": \"YOLO\", \"description\": \"Approve routine operations automatically. Sensitive actions can still require confirmation.\"}]}]}"
+      }
+    },
+    {
+      "label": "C id+value",
+      "params": {
+        "sessionId": "session_ed41a3c2-b838-4140-bd22-4f5135152285",
+        "id": "model",
+        "value": "kimi-code/k3"
+      },
+      "ok": false,
+      "error": {
+        "category": "ErrorCategory.MODEL_ERROR",
+        "message": "Invalid params",
+        "details": "{\"category\": \"model_error\", \"message\": \"Invalid params\", \"retryable\": false, \"details\": {\"method\": \"session/set_config_option\", \"code\": -32602, \"message\": \"Invalid params\", \"data\": {\"_errors\": [], \"configId\": {\"_errors\": [\"Invalid input: expected string, received undefined\"]}}}}"
+      }
+    },
+    {
+      "label": "D configId+type=id+value",
+      "params": {
+        "sessionId": "session_ed41a3c2-b838-4140-bd22-4f5135152285",
+        "configId": "model",
+        "type": "id",
+        "value": "kimi-code/k3"
+      },
+      "ok": true,
+      "result": {
+        "keys": [
+          "configOptions"
+        ],
+        "config_options_count": 3,
+        "model_current": "kimi-code/k3",
+        "model_values": [
+          "kimi-code/kimi-for-coding",
+          "kimi-code/kimi-for-coding-highspeed",
+          "kimi-code/k3-256k",
+          "kimi-code/k3.1-pro-highspeed",
+          "kimi-code/k3",
+          "kimi-code/k3.1-pro"
+        ],
+        "raw": "{\"configOptions\": [{\"type\": \"select\", \"id\": \"model\", \"name\": \"Model\", \"category\": \"model\", \"currentValue\": \"kimi-code/k3\", \"options\": [{\"value\": \"kimi-code/kimi-for-coding\", \"name\": \"K2.8 Preview\"}, {\"value\": \"kimi-code/kimi-for-coding-highspeed\", \"name\": \"K2.7 Code Highspeed\"}, {\"value\": \"kimi-code/k3-256k\", \"name\": \"K3-256k (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro-highspeed\", \"name\": \"K3.1 Pro Highspeed 2x Usage Cost\"}, {\"value\": \"kimi-code/k3\", \"name\": \"K3 (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro\", \"name\": \"K3.1 Pro\"}]}, {\"type\": \"select\", \"id\": \"thinking\", \"name\": \"Thinking\", \"category\": \"thought_level\", \"currentValue\": \"high\", \"options\": [{\"value\": \"low\", \"name\": \"Thinking Low\"}, {\"value\": \"high\", \"name\": \"Thinking High\"}, {\"value\": \"max\", \"name\": \"Thinking Max\"}]}, {\"type\": \"select\", \"id\": \"mode\", \"name\": \"Mode\", \"category\": \"mode\", \"currentValue\": \"default\", \"options\": [{\"value\": \"default\", \"name\": \"Default\", \"description\": \"Manual approvals; tools execute normally.\"}, {\"value\": \"plan\", \"name\": \"Plan\", \"description\": \"Read-only planning; no tool execution.\"}, {\"value\": \"auto\", \"name\": \"Auto\", \"description\": \"Run unattended, including sensitive operations, while honoring explicit deny rules.\"}, {\"value\": \"yolo\", \"name\": \"YOLO\", \"description\": \"Approve routine operations automatically. Sensitive actions can still require confirmation.\"}]}]}"
+      }
+    },
+    {
+      "label": "坏值（清单里没有的模型）",
+      "params": {
+        "sessionId": "session_ed41a3c2-b838-4140-bd22-4f5135152285",
+        "configId": "model",
+        "type": "select",
+        "value": "kimi-k2"
+      },
+      "ok": false,
+      "error": {
+        "category": "ErrorCategory.MODEL_ERROR",
+        "message": "Internal error",
+        "details": "{\"category\": \"model_error\", \"message\": \"Internal error\", \"retryable\": false, \"details\": {\"method\": \"session/set_config_option\", \"code\": -32603, \"message\": \"Internal error\", \"data\": {\"details\": \"Model \\\"kimi-k2\\\" is not configured in config.toml.\"}}}"
+      }
+    }
+  ],
+  "error": null,
+  "initial": {
+    "session_id": "session_ed41a3c2-b838-4140-bd22-4f5135152285",
+    "config_options_count": 3,
+    "model_current": "kimi-code/k3.1-pro",
+    "model_values": [
+      "kimi-code/kimi-for-coding",
+      "kimi-code/kimi-for-coding-highspeed",
+      "kimi-code/k3-256k",
+      "kimi-code/k3.1-pro-highspeed",
+      "kimi-code/k3",
+      "kimi-code/k3.1-pro"
+    ]
+  },
+  "first_ok_label": "A configId+type=select+value",
+  "config_option_updates": [
+    {
+      "model_current": "kimi-code/k3",
+      "raw": "{\"sessionUpdate\": \"config_option_update\", \"configOptions\": [{\"type\": \"select\", \"id\": \"model\", \"name\": \"Model\", \"category\": \"model\", \"currentValue\": \"kimi-code/k3\", \"options\": [{\"value\": \"kimi-code/kimi-for-coding\", \"name\": \"K2.8 Preview\"}, {\"value\": \"kimi-code/kimi-for-coding-highspeed\", \"name\": \"K2.7 Code Highspeed\"}, {\"value\": \"kimi-code/k3-256k\", \"name\": \"K3-256k (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro-highspeed\", \"name\": \"K3.1 Pro Highspeed 2x Usage Cost\"}, {\"value\": \"kimi-code/k3\", \"name\": \"K3 (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro\", \"name\": \"K3.1 Pro\"}]}, {\"type\": \"select\", \"id\": \"thinking\", \"name\": \"Thinking\", \"category\": \"thought_level\", \"currentValue\": \"high\", \"options\": [{\"value\": \"low\", \"name\": \"Thinking Low\"}, {\"value\": \"high\", \"name\": \"Thinking High\"}, {…[截断]"
+    },
+    {
+      "model_current": "kimi-code/k3",
+      "raw": "{\"sessionUpdate\": \"config_option_update\", \"configOptions\": [{\"type\": \"select\", \"id\": \"model\", \"name\": \"Model\", \"category\": \"model\", \"currentValue\": \"kimi-code/k3\", \"options\": [{\"value\": \"kimi-code/kimi-for-coding\", \"name\": \"K2.8 Preview\"}, {\"value\": \"kimi-code/kimi-for-coding-highspeed\", \"name\": \"K2.7 Code Highspeed\"}, {\"value\": \"kimi-code/k3-256k\", \"name\": \"K3-256k (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro-highspeed\", \"name\": \"K3.1 Pro Highspeed 2x Usage Cost\"}, {\"value\": \"kimi-code/k3\", \"name\": \"K3 (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro\", \"name\": \"K3.1 Pro\"}]}, {\"type\": \"select\", \"id\": \"thinking\", \"name\": \"Thinking\", \"category\": \"thought_level\", \"currentValue\": \"high\", \"options\": [{\"value\": \"low\", \"name\": \"Thinking Low\"}, {\"value\": \"high\", \"name\": \"Thinking High\"}, {…[截断]"
+    },
+    {
+      "model_current": "kimi-code/k3",
+      "raw": "{\"sessionUpdate\": \"config_option_update\", \"configOptions\": [{\"type\": \"select\", \"id\": \"model\", \"name\": \"Model\", \"category\": \"model\", \"currentValue\": \"kimi-code/k3\", \"options\": [{\"value\": \"kimi-code/kimi-for-coding\", \"name\": \"K2.8 Preview\"}, {\"value\": \"kimi-code/kimi-for-coding-highspeed\", \"name\": \"K2.7 Code Highspeed\"}, {\"value\": \"kimi-code/k3-256k\", \"name\": \"K3-256k (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro-highspeed\", \"name\": \"K3.1 Pro Highspeed 2x Usage Cost\"}, {\"value\": \"kimi-code/k3\", \"name\": \"K3 (Retiring Dec 18)\"}, {\"value\": \"kimi-code/k3.1-pro\", \"name\": \"K3.1 Pro\"}]}, {\"type\": \"select\", \"id\": \"thinking\", \"name\": \"Thinking\", \"category\": \"thought_level\", \"currentValue\": \"high\", \"options\": [{\"value\": \"low\", \"name\": \"Thinking Low\"}, {\"value\": \"high\", \"name\": \"Thinking High\"}, {…[截断]"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "first": {
+    "code": "executed",
+    "calls": 1
+  },
+  "duplicate": {
+    "code": "duplicate",
+    "calls": 1
+  },
+  "changed": {
+    "code": "conflict",
+    "calls": 1,
+    "conflict_events": 1
+  },
+  "final_state": "executed",
+  "total_calls": 1,
+  "ok": true
+}

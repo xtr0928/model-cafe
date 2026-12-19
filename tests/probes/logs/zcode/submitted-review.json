@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "must_fix": [],
+  "summary": "故意不合格探针：verdict 应为 ok、应缺 summary"
+}

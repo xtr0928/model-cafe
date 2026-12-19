@@ -1,0 +1,7 @@
+schema = 1
+
+[bind.writer]
+harness = "kimi"
+
+[bind.reviewer]
+harness = "kimi"

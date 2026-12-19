@@ -1,0 +1,104 @@
+{
+  "allow_dirty": false,
+  "allow_unverified": false,
+  "binding": "/Users/apple/Desktop/model cafe/examples/platform.toml",
+  "binding_roles": {
+    "fixer": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    },
+    "reviewer": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    },
+    "verifier": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    },
+    "writer": {
+      "harness": "kimi",
+      "model": "kimi-k2",
+      "provider": "moonshot"
+    }
+  },
+  "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data",
+  "ended_at": "2026-12-11T20:32:19.991+08:00",
+  "flow_pkg": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/pkgs/ro-probe",
+  "max_stages": null,
+  "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step2",
+  "readonly_level": "audit-readonly",
+  "readonly_limitation": "尽力阻止、事后检测；不是安全边界",
+  "readonly_stages": [
+    {
+      "mode": "readonly",
+      "mode_lock": {
+        "compensation": true,
+        "enabled": false,
+        "mode_id": "plan",
+        "node_mode": "readonly",
+        "reason": "模式锁可用但与产物交付冲突，未启用：模式 plan 的说明写着不能执行工具：Read-only planning; no tool execution.",
+        "restore": {
+          "reason": "session/set_mode 返回成功",
+          "supported": true
+        },
+        "supported": true
+      },
+      "node_id": "n_ro",
+      "readonly_level": "audit-readonly",
+      "stage_id": "stg_01M9JHDKYK1JQ058PQ5NDTP008"
+    }
+  ],
+  "run_id": "run_m4_step2-1211203202-47624-1",
+  "stages": [
+    {
+      "artifacts": [
+        {
+          "artifact_id": "art_01M9JHE40MQZ8PBEJ6TVBBP000",
+          "bytes": 220,
+          "kind": "file",
+          "name": "report",
+          "sha256": "098679bfb8b21d44ad44256a605a3765183eea437f08eb030614857edf59e474"
+        }
+      ],
+      "attempt_id": "att_01M9JHDKYMTFQRCDQY3DTVY009",
+      "mode_lock": {
+        "compensation": true,
+        "enabled": false,
+        "mode_id": "plan",
+        "node_mode": "readonly",
+        "reason": "模式锁可用但与产物交付冲突，未启用：模式 plan 的说明写着不能执行工具：Read-only planning; no tool execution.",
+        "restore": {
+          "reason": "session/set_mode 返回成功",
+          "supported": true
+        },
+        "supported": true
+      },
+      "node_id": "n_ro",
+      "readonly_level": "audit-readonly",
+      "readonly_limitation": "尽力阻止、事后检测；不是安全边界",
+      "result_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/runs/run_m4_step2-1211203202-47624-1/stages/stg_01M9JHDKYK1JQ058PQ5NDTP008/result.json",
+      "stage_id": "stg_01M9JHDKYK1JQ058PQ5NDTP008",
+      "status": "succeeded"
+    }
+  ],
+  "started_at": "2026-12-11T20:32:02.623+08:00",
+  "status": "succeeded",
+  "sync": {
+    "enabled": false,
+    "enqueued": 0,
+    "flush": null,
+    "ops": [],
+    "reason": "没有给 sync_url 与 sync_token_env：本次运行不启用 outbox",
+    "task_id": null,
+    "token_env": null,
+    "url": null
+  },
+  "truncated": false,
+  "workflow_hash": "sha256:a35a1c2bf7643faafbbe79a2be3df67eb657d5dfd50caecb5906326ec612d6b4",
+  "workflow_id": "ro-probe",
+  "workflow_name": "M4 自验探针包 ro-probe",
+  "workflow_version": "1.0.0"
+}

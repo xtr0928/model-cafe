@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "最终交付清单",
+  "type": "object",
+  "required": [
+    "status",
+    "artifacts",
+    "gates",
+    "ai_statement",
+    "baseline_score",
+    "final_score"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "delivered"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 32
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "mustfix",
+        "numeric",
+        "detection",
+        "regression"
+      ],
+      "properties": {
+        "mustfix": {
+          "type": "string",
+          "enum": [
+            "passed"
+          ]
+        },
+        "numeric": {
+          "type": "string",
+          "enum": [
+            "passed"
+          ]
+        },
+        "detection": {
+          "type": "string",
+          "enum": [
+            "passed"
+          ]
+        },
+        "regression": {
+          "type": "string",
+          "enum": [
+            "passed"
+          ]
+        }
+      }
+    },
+    "ai_statement": {
+      "type": "string",
+      "minLength": 10
+    },
+    "baseline_score": {
+      "type": "number"
+    },
+    "final_score": {
+      "type": "number"
+    }
+  },
+  "x-cafe-demo": {
+    "status": "delivered",
+    "artifacts": [
+      {
+        "path": "paper/main_final.tex",
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "bytes": 2048
+      }
+    ],
+    "gates": {
+      "mustfix": "passed",
+      "numeric": "passed",
+      "detection": "passed",
+      "regression": "passed"
+    },
+    "ai_statement": "本作品使用 AI 工具辅助完成建模、实现与写作，全部过程与证据已登记。",
+    "baseline_score": 50.0,
+    "final_score": 82.0
+  }
+}

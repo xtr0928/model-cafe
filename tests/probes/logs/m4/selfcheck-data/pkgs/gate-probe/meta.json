@@ -1,0 +1,8 @@
+{
+  "id": "gate-probe",
+  "name": "M4 自验探针包 gate-probe",
+  "version": "1.0.0",
+  "exported_at": "2026-12-11T23:19:43+0800",
+  "tool": "flowpkg/1.0.0",
+  "note": "M4 自验现造的探针包，不属于 examples/ 的示例包"
+}

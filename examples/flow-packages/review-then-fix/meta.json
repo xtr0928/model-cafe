@@ -1,0 +1,12 @@
+{
+  "id": "review-then-fix",
+  "category": "编程开发",
+  "tags": [
+    "多智能体",
+    "评审闭环",
+    "讨论池"
+  ],
+  "status": "published",
+  "order": 10,
+  "featured": true
+}

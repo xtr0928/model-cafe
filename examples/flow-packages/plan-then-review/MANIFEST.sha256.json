@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b09697d252779916fd13801ef5d785baf8c7c306cf884df60b9538727a5426c9",
+      "size": 2158
+    },
+    {
+      "path": "flow.json",
+      "sha256": "198a41e0a9877129a81dc2ee6f47d42fcf231cf8bd58ab227c864f8b7745574e",
+      "size": 3653
+    },
+    {
+      "path": "meta.json",
+      "sha256": "32cd0132272ca05b167295a69fb58db1162451710f479a77af5a0bca4faeb6f9",
+      "size": 183
+    },
+    {
+      "path": "prompts/reviewer.system.md",
+      "sha256": "0936060a45779cb965d60ffe74b2b8dad5c1877963dba58b76ec69de4aa373a0",
+      "size": 263
+    },
+    {
+      "path": "prompts/writer.system.md",
+      "sha256": "6c7bd2c225c52e1df680772b9772dfd8675b1c5d7aa93c1f47ca48e74c5f951b",
+      "size": 296
+    },
+    {
+      "path": "schemas/review.v1.json",
+      "sha256": "79e106cb3fadd19620c0f6fb1a9423c5a670fd98f050fb5a762bd1d0427f7fb9",
+      "size": 1007
+    }
+  ],
+  "generated_at": "2026-12-11T16:12:30+08:00",
+  "hash_algo": "sha256",
+  "manifest_version": "1.0.0",
+  "tool_version": "flowpkg/1.0.0",
+  "workflow_hash": "sha256:11772e184a1f6bb50d06e1faa2dceb72938b88659391fdf5176d853525b24305"
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S1 假设官审查",
+  "type": "object",
+  "required": [
+    "assumptions",
+    "implicit_check",
+    "verdict"
+  ],
+  "properties": {
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "author",
+          "level",
+          "status",
+          "necessity_verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "important",
+              "marginal"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "necessity_verdict": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "implicit_check": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "revise"
+      ]
+    }
+  },
+  "x-cafe-demo": {
+    "assumptions": [
+      {
+        "id": "H01",
+        "statement": "误差近似同方差",
+        "author": "demo-advisor",
+        "basis": "模型假设",
+        "level": "critical",
+        "status": "necessity_passed",
+        "necessity_verdict": {
+          "keep": true,
+          "reason": "主结论依赖该假设",
+          "reviewer": "assumption_officer"
+        }
+      }
+    ],
+    "implicit_check": [
+      {
+        "method": "OLS",
+        "implicit_assumption": "误差同方差",
+        "registered": true
+      }
+    ],
+    "verdict": "pass"
+  }
+}

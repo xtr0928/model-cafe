@@ -1,0 +1,53 @@
+{
+  "name": "kimi",
+  "version": "2.10.0",
+  "headless": "acp",
+  "command": ["kimi", "acp"],
+  "modes": {"plan": null, "readonly": null, "edit": null},
+  "native_readonly": false,
+  "permission_channel": "acp_request",
+  "question_channel": "acp_toolcall",
+  "plan_review": false,
+  "resume": true,
+  "fork": true,
+  "steer": "none",
+  "usage": true,
+  "mcp": true,
+  "skills": false,
+  "min_version": "2.10.0",
+  "extensions": {},
+  "providers": [
+    {"id": "moonshot", "base_url": null, "api": null, "api_key_env": null,
+     "models": ["kimi-code/k3.1-pro"], "verified": {"tool_call": true, "stream": true, "context": false, "e2e": true}}
+  ],
+  "probed_at": "2026-12-11T15:45:31+08:00",
+  "probe_status": "contract_tested",
+  "capability_status": {
+    "prompt": "contract_tested",
+    "forms": "contract_tested",
+    "usage": "contract_tested",
+    "readonly": "unverified",
+    "edit": "unverified",
+    "plan": "unverified",
+    "resume": "unverified"
+  },
+  "capability_evidence": {
+    "prompt": ["tests/probes/logs/m2/demo-run.json", "tests/probes/logs/m3/selfcheck.json"],
+    "forms": ["tests/probes/logs/kimi/submitted-review.json", "tests/probes/logs/kimi/mcp-server.log"],
+    "usage": ["tests/probes/logs/m2/demo-run.json"],
+    "readonly": ["tests/probes/logs/m4/kimi-setmode-probe.json", "tests/probes/logs/m4/kimi-setmode-frames.jsonl"],
+    "edit": [],
+    "plan": [],
+    "resume": []
+  },
+  "readonly_compensation": {
+    "supported": true,
+    "status": "contract_tested",
+    "evidence": [
+      "tests/probes/logs/m4/selfcheck.json",
+      "tests/probes/logs/m4/selfcheck-evidence.json"
+    ],
+    "note": "补偿档已在真实 Kimi 2.10.0 上实测通过（M4 自验第 2、3 步；证据：tests/probes/logs/m4/selfcheck.json 与 tests/probes/logs/m4/selfcheck-evidence.json）。第 2 步：只读阶段的写请求被权限裁决拒绝（real_denial，落 permission.denied，写类请求 1 条），阶段前后快照比对无差异，产物仍然成功提交；模式锁结论：enabled=False、supported=True、reason=模式锁可用但与产物交付冲突，未启用：模式 plan 的说明写着不能执行工具：Read-only planning; no tool execution.（plan 模式说明是 no tool execution，与产物交付冲突，按契约第 20 条不启用模式锁，退回补偿档）。第 3 步：阶段进行中人为改了工作区文件，快照比对报出 readonly.violation，阶段置 failed 且不自动还原。只读等级仍是 audit-readonly：尽力阻止、事后检测，不是安全边界。已知限制（2026-12-11 实测）：工作目录是 git 仓库时，Kimi 2.10.0 的 Write/Edit 工具直接执行、不发 session/request_permission，权限裁决层拦不住这类写；这类改动只能由阶段前后的快照比对事后发现（M4 自验第 3 步已实测能报出 readonly.violation 且不自动还原）。本次实测真正拦住写请求的是权限裁决层（写类请求经 Bash 命令改写已存在文件），快照比对层是兜底。"
+  },
+  "evidence": "prompt 与 usage 来自 M2 真实一轮（tests/probes/logs/m2/demo-run.json）；forms 来自 M1 五家 MCP 工具提交实测（tests/probes/logs/kimi/submitted-review.json 与 mcp-server.log）；readonly 的原生档证据是 T1 模式锁探测（tests/probes/logs/m4/kimi-setmode-probe.json 与 kimi-setmode-frames.jsonl），但 plan 模式说明是 no tool execution，与产物交付冲突，原生档按 M3 已验收的裁定仍记 false/unverified；补偿档要等真实 Kimi 只读阶段实测（M4 自验第 2、3 步）通过才写成支持。edit、plan、resume 未实测。模型清单依据（2026-12-11 实测，Kimi 2.10.0 握手与 session/set_config_option）：configOptions 的模型段列出六个 kimi-code/* 可选值（kimi-code/kimi-for-coding、kimi-code/kimi-for-coding-highspeed、kimi-code/k3-256k、kimi-code/k3.1-pro-highspeed、kimi-code/k3、kimi-code/k3.1-pro），握手时的当前默认是 kimi-code/k3.1-pro；kimi-k2 不在清单里，Kimi 明确拒绝（Model \"kimi-k2\" is not configured in config.toml.），所以档案里的模型改成实测存在的 kimi-code/k3.1-pro（证据：tests/probes/logs/m7/kimi-config-option-probe.json）。"
+}

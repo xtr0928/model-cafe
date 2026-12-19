@@ -1,0 +1,7 @@
+{"ts": 1797002378.826, "dir": "meta", "msg": {"event": "start", "pid": 63824, "argv": []}}
+{"ts": 1797002378.826, "dir": "meta", "msg": {"event": "spec_loaded", "tools": ["submit_artifact"], "out_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/staging/att_01M9JV0EY5J62GT9FHV4XHA01D"}}
+{"ts": 1797002378.826, "dir": "in", "msg": {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "kimi-code", "version": "0.0.0"}}, "jsonrpc": "2.0", "id": 0}}
+{"ts": 1797002378.826, "dir": "out", "msg": {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {"listChanged": false}}, "serverInfo": {"name": "cafe-submit", "version": "0.1.0"}}}}
+{"ts": 1797002378.827, "dir": "in", "msg": {"method": "notifications/initialized", "jsonrpc": "2.0"}}
+{"ts": 1797002378.827, "dir": "in", "msg": {"method": "tools/list", "jsonrpc": "2.0", "id": 1}}
+{"ts": 1797002378.827, "dir": "out", "msg": {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "submit_artifact", "description": "把本阶段的产物提交给平台，只有调用这个工具才算交付。", "inputSchema": {"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"report": {"type": "string"}}, "required": ["report"], "type": "object"}}]}}}

@@ -1,0 +1,115 @@
+# Workbench 数学建模管线 V6.1 的本机绑定模板（可直接在 Workbench 绑定编辑器中修改）。
+#
+# 角色按“四模型”拆开，方便把 advisor_deepseek / reviewer_glm / detector_kimi / visual_officer
+# 等分别映射到不同 harness、provider、model。下面先统一绑定到本机 kimi 作为可运行起点；
+# 真实 harness 的 edit/readonly 能力若未实测，请在运行弹窗勾选 allow_unverified 降级留痕。
+#
+# 推荐的四模型绑定示例（按本机实际账号/额度替换 harness/provider/model）：
+#   *_deepseek -> DeepSeek 家族（可绑独立 harness/provider）
+#   *_glm      -> GLM 家族
+#   *_kimi     -> Kimi 家族
+#   *_qwen     -> Qwen 家族（visual_officer 同）
+#   owner_decision -> 新开零上下文 DeepSeek 实例
+#   ingest_officer / fidelity_gate / numeric_gate / regression_gate -> 确定性门禁脚本或本地执行器
+#
+schema = 1
+
+[defaults]
+timeout_s = 1200
+max_steps = 80
+worktree_root = "./workbench_data/worktrees"
+
+[bind.advisor_deepseek]
+harness = "dsh"
+
+[bind.advisor_glm]
+harness = "zcode"
+
+[bind.advisor_kimi]
+harness = "kimi"
+
+[bind.advisor_qwen]
+harness = "qoder"
+
+[bind.assumption_officer]
+harness = "zcode"
+
+[bind.delivery_writer]
+harness = "dsh"
+
+[bind.detection_aggregator]
+harness = "dsh"
+
+[bind.detector_deepseek]
+harness = "dsh"
+
+[bind.detector_glm]
+harness = "zcode"
+
+[bind.detector_kimi]
+harness = "kimi"
+
+[bind.detector_qwen]
+harness = "qoder"
+
+[bind.devils_advocate]
+harness = "kimi"
+
+[bind.divergence_lister]
+harness = "qoder"
+
+[bind.fidelity_gate]
+harness = "dsh"
+
+[bind.ingest_officer]
+harness = "dsh"
+
+[bind.numeric_gate]
+harness = "dsh"
+
+[bind.owner_decision]
+harness = "dsh"
+
+[bind.problem_parser]
+harness = "dsh"
+
+[bind.reflector]
+harness = "dsh"
+
+[bind.regression_gate]
+harness = "dsh"
+
+[bind.repair_engine]
+harness = "dsh"
+
+[bind.reviewer_deepseek]
+harness = "dsh"
+
+[bind.reviewer_glm]
+harness = "zcode"
+
+[bind.reviewer_kimi]
+harness = "kimi"
+
+[bind.reviewer_qwen]
+harness = "qoder"
+
+[bind.tournament_voter]
+harness = "dsh"
+
+[bind.track_a_executor]
+harness = "dsh"
+
+[bind.track_b_executor]
+harness = "dsh"
+
+[bind.visual_officer]
+harness = "qoder"
+
+[bind.writer_assembler]
+harness = "dsh"
+
+[assistant]
+enabled = true
+name = "workbench-helper"
+allow_commands = ["run.validate", "binding.propose_update", "run.start", "run.cancel", "binding.apply_update", "agent.send_guidance"]

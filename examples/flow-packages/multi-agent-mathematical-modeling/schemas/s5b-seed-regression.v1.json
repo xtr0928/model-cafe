@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S5b 种子矛盾库注入式回归",
+  "type": "object",
+  "required": [
+    "seed_total",
+    "detected",
+    "missed",
+    "new_seeds",
+    "recall"
+  ],
+  "properties": {
+    "seed_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "detected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "missed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "new_seeds": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "recall": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "x-cafe-demo": {
+    "seed_total": 17,
+    "detected": 17,
+    "missed": [],
+    "new_seeds": [],
+    "recall": 1.0
+  }
+}

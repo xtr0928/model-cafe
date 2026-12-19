@@ -1,0 +1,11 @@
+{
+  "verdict": "fail",
+  "summary": "加法函数 add(a, b) 的实现返回 a - b，减法与加法语义相反，属于直接的功能性错误。除 a 与 -b 的边界情况外结果全部错误，且无法通过任何测试用例覆盖正常加法语义，必须修复后才能合并。",
+  "must_fix": [
+    {
+      "id": "MF-1",
+      "title": "add(a, b) 返回 a - b，应将运算符改为 +，即 return a + b",
+      "severity": "blocker"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "probe": "m4-mode-lock",
+  "started_at": "2026-12-11T16:48:20.668+08:00",
+  "kimi_binary": "/Users/apple/.local/bin/kimi",
+  "kimi_version": "2.10.0",
+  "workdir": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m4-modelock-mz5c8d_b/work",
+  "data_dir": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m4-modelock-mz5c8d_b/data",
+  "session_started": true,
+  "session_new_result_keys": [
+    "configOptions",
+    "modes",
+    "sessionId"
+  ],
+  "session_new_modes": {
+    "currentModeId": "default",
+    "availableModes": [
+      {
+        "id": "default",
+        "name": "Default",
+        "description": "Manual approvals; tools execute normally."
+      },
+      {
+        "id": "plan",
+        "name": "Plan",
+        "description": "Read-only planning; no tool execution."
+      },
+      {
+        "id": "auto",
+        "name": "Auto",
+        "description": "Run unattended, including sensitive operations, while honoring explicit deny rules."
+      },
+      {
+        "id": "yolo",
+        "name": "YOLO",
+        "description": "Approve routine operations automatically. Sensitive actions can still require confirmation."
+      }
+    ]
+  },
+  "current_mode_before": "default",
+  "available_mode_ids": [
+    "default",
+    "plan",
+    "auto",
+    "yolo"
+  ],
+  "mode_lock_plan": {
+    "supported": true,
+    "reason": "session/set_mode 返回成功",
+    "mode": "plan",
+    "result": null
+  },
+  "mode_lock_bogus": {
+    "supported": false,
+    "reason": "session/set_mode 调用失败: PlatformError: Invalid params: Unknown modeId: __m4_probe_bogus_mode__",
+    "mode": "__m4_probe_bogus_mode__",
+    "error": {
+      "category": "model_error",
+      "message": "Invalid params: Unknown modeId: __m4_probe_bogus_mode__",
+      "retryable": false,
+      "details": {
+        "method": "session/set_mode",
+        "code": -32602,
+        "message": "Invalid params: Unknown modeId: __m4_probe_bogus_mode__",
+        "data": {
+          "modeId": "__m4_probe_bogus_mode__"
+        }
+      }
+    }
+  },
+  "mode_lock_default": {
+    "supported": true,
+    "reason": "session/set_mode 返回成功",
+    "mode": "default",
+    "result": null
+  },
+  "ok": true,
+  "frames_file": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/kimi-setmode-frames.jsonl",
+  "frames_bytes": 10913,
+  "frames_set_mode_count": 5,
+  "current_mode_updates": [
+    {
+      "dir": "in",
+      "sessionUpdate": "current_mode_update",
+      "currentModeId": "plan"
+    },
+    {
+      "dir": "in",
+      "sessionUpdate": "current_mode_update",
+      "currentModeId": "default"
+    }
+  ],
+  "finished_at": "2026-12-11T16:48:23.755+08:00"
+}

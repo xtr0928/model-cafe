@@ -1,0 +1,181 @@
+{
+  "format": "cafe.flow",
+  "format_version": "1.0.0",
+  "identity": {
+    "id": "gate-probe",
+    "name": "M4 自验探针包 gate-probe",
+    "version": "1.0.0",
+    "author": "m4-selfcheck",
+    "created": "2026-12-11"
+  },
+  "about": {
+    "summary": "M4 自验现造的探针包；只在自验数据目录里用，不属于 examples/。",
+    "requires": [
+      "本机绑定里有对应角色"
+    ],
+    "produces": [
+      "评审",
+      "按评审修复",
+      "验证闭环"
+    ]
+  },
+  "globals": {
+    "settings": {
+      "hash_algo": "sha256",
+      "output_dir": "runs"
+    },
+    "prompts": [
+      {
+        "id": "gp_tool_only",
+        "label": "只认工具提交",
+        "as": "system",
+        "text": "产物只能通过 submit_artifact 工具提交；用文字回答不算交付。"
+      },
+      {
+        "id": "gp_no_fabricate",
+        "label": "不许编造",
+        "as": "system",
+        "text": "禁止编造任何数字、文献或结论；没有依据就写未知。"
+      }
+    ],
+    "apply_to": "all"
+  },
+  "runtime": {
+    "timeout_s": 300,
+    "max_steps": 40
+  },
+  "roles": {
+    "reviewer": {
+      "needs": [
+        "prompt",
+        "forms"
+      ]
+    },
+    "fixer": {
+      "needs": [
+        "prompt",
+        "forms"
+      ]
+    },
+    "verifier": {
+      "needs": [
+        "prompt",
+        "forms"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "n_review",
+      "type": "agent_stage",
+      "title": "评审",
+      "role": "reviewer",
+      "mode": "readonly",
+      "harness": null,
+      "model": "kimi-k2",
+      "must_fix": true,
+      "prompt": {
+        "template": "请逐条列出必须修的问题，每条给出问题描述与要求。",
+        "variables": []
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "review",
+          "type": "json",
+          "label": "评审结论",
+          "path": "review.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 300
+    },
+    {
+      "id": "n_fix",
+      "type": "agent_stage",
+      "title": "按评审修复",
+      "role": "fixer",
+      "mode": "edit",
+      "harness": null,
+      "model": "kimi-k2",
+      "responds_to": [
+        "n_review.review"
+      ],
+      "prompt": {
+        "template": "评审结论：\n{{ input.review }}\n\n请逐条回应，每条都要给 id。",
+        "variables": [
+          "input.review"
+        ]
+      },
+      "inputs": [
+        {
+          "id": "review",
+          "type": "file",
+          "label": "评审结论",
+          "from": "n_review.review"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "report",
+          "type": "json",
+          "label": "修复报告",
+          "path": "fix-report.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 300
+    },
+    {
+      "id": "n_verify",
+      "type": "agent_stage",
+      "title": "验证闭环",
+      "role": "verifier",
+      "mode": "readonly",
+      "harness": null,
+      "model": "kimi-k2",
+      "verifies": [
+        "n_review.review",
+        "n_fix.report"
+      ],
+      "gate": {
+        "kind": "mustfix",
+        "inputs": [
+          "n_review.review",
+          "n_fix.report"
+        ]
+      },
+      "prompt": {
+        "template": "评审结论：\n{{ input.review }}\n\n修复报告：\n{{ input.report }}\n\n请逐条判定是否闭环。",
+        "variables": [
+          "input.review",
+          "input.report"
+        ]
+      },
+      "inputs": [
+        {
+          "id": "review",
+          "type": "file",
+          "label": "评审结论",
+          "from": "n_review.review"
+        },
+        {
+          "id": "report",
+          "type": "file",
+          "label": "修复报告",
+          "from": "n_fix.report"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "verdicts",
+          "type": "json",
+          "label": "验证报告",
+          "path": "verify-report.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 300
+    }
+  ]
+}

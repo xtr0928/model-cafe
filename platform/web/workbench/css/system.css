@@ -1,0 +1,38 @@
+/* 系统与档案 */
+.sys-page { max-width: 1180px; }
+.sys-page .kv dd .copyable { display: inline-flex; flex-wrap: wrap; max-width: 100%; row-gap: 2px; }
+.sys-page .kv dd .copyable > span { min-width: 0; white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
+.sys-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sys-rule { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.sys-rule-num { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 650 var(--fs-xs) var(--font-mono); background: var(--brand-soft); color: var(--brand-ink); border: 1px solid var(--brand-line); }
+.sys-rule-main { min-width: 0; }
+.sys-rule-title { font-weight: 600; color: var(--ink); font-size: var(--fs-base); }
+.sys-rule-text { font-size: var(--fs-sm); color: var(--ink-3); line-height: 1.6; margin-top: 1px; }
+.sys-events .card-title { flex-wrap: wrap; }
+.sys-event-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: 0 1 340px; }
+.sys-events .card-head { align-items: flex-start; }
+@media (max-width: 720px) {
+  .sys-events .card-head { flex-wrap: wrap; }
+  .sys-event-badges { justify-content: flex-start; flex-basis: 100%; }
+}
+.sys-proj { margin-top: var(--sp-4); }
+.sys-proj-list { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+.sys-proj-item { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px; }
+.sys-proj-item.is-bad { background: color-mix(in srgb, var(--bad-soft) 55%, var(--surface)); }
+.sys-proj-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sys-proj-head .spacer { flex: 1; min-width: 8px; }
+.sys-proj-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }
+.sys-proj-body .callout { word-break: break-word; }
+.sys-newproj { display: flex; align-items: flex-end; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-3); }
+.sys-newproj .field { flex: 1 1 240px; }
+.sys-newproj-hint { flex: 1 1 100%; line-height: 1.5; }
+.sys-profile-table td, .sys-profile-table th { white-space: nowrap; }
+.sys-stats-grid { align-items: start; }
+.sys-bars .card-body { min-height: 120px; }
+.sys-bar-list { display: flex; flex-direction: column; gap: 7px; }
+.sys-bar-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sys-bar-label { flex: 0 0 200px; max-width: 200px; font-size: var(--fs-sm); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sys-bar-track { flex: 1; min-width: 40px; height: 10px; border-radius: var(--radius-pill); background: var(--surface-3); overflow: hidden; }
+.sys-bar-fill { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--brand); opacity: .78; }
+.sys-bar-count { flex: 0 0 56px; text-align: right; font-size: var(--fs-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .sys-bar-label { flex-basis: 120px; max-width: 120px; } }

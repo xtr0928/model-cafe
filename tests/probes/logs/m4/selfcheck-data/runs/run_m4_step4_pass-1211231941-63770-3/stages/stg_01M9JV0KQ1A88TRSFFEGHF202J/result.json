@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "art_att_01M9JV0KQ1YDJVV7DFSTQR602K_0",
+      "bytes": 2,
+      "kind": "json",
+      "name": "review",
+      "path": "review.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "attempt_id": "att_01M9JV0KQ1YDJVV7DFSTQR602K",
+  "ended_at": "2026-12-11T23:19:43.104+08:00",
+  "mode_lock": {
+    "compensation": true,
+    "enabled": false,
+    "mode_id": "plan",
+    "node_mode": "readonly",
+    "reason": "模式锁可用但与产物交付冲突，未启用：模式 plan 的说明写着不能执行工具：Read-only planning; no tool execution.",
+    "restore": {
+      "reason": "session/set_mode 返回成功",
+      "supported": true
+    },
+    "supported": true
+  },
+  "model": {
+    "harness": "kimi",
+    "model": "kimi-k2",
+    "provider": "moonshot"
+  },
+  "must_fix_required": true,
+  "mustfix": [
+    "MF-HF202J-1",
+    "MF-HF202J-2"
+  ],
+  "node_id": "n_review",
+  "readonly_level": "audit-readonly",
+  "readonly_limitation": "尽力阻止、事后检测；不是安全边界",
+  "role": "reviewer",
+  "stage_id": "stg_01M9JV0KQ1A88TRSFFEGHF202J",
+  "status": "succeeded",
+  "summary": "桩会话",
+  "turn_status": "completed",
+  "usage": {
+    "size": 10,
+    "used": 1
+  },
+  "worktree_info": {
+    "active": false,
+    "branch": null,
+    "cleanup_error": null,
+    "execution_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step4",
+    "level": "git-worktree",
+    "limitation": "版本与工作副本隔离；不是安全边界",
+    "path": null,
+    "preserved": false,
+    "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m4/selfcheck-data/projects/step4",
+    "requested": false,
+    "status": "not_requested"
+  }
+}

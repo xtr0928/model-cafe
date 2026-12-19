@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S1 分歧清单",
+  "type": "object",
+  "required": [
+    "conflicts",
+    "consensus",
+    "open_questions"
+  ],
+  "properties": {
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "positions",
+          "evidence_gap"
+        ]
+      }
+    },
+    "consensus": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "conflicts": [
+      {
+        "topic": "分组建模 vs 合并建模",
+        "positions": [
+          {
+            "advisor": "demo-a",
+            "position": "分组建模"
+          },
+          {
+            "advisor": "demo-b",
+            "position": "合并建模"
+          }
+        ],
+        "evidence_gap": "缺少方差比较实验"
+      }
+    ],
+    "consensus": [
+      "必须做 holdout 验证"
+    ],
+    "open_questions": [
+      "Q2 的样本外误差是否显著不同"
+    ]
+  }
+}

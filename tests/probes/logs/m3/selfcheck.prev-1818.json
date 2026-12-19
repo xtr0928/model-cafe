@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-11T16:29:44+0800",
+  "python": "3.13.5",
+  "platform_version": "M3",
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data",
+  "steps": [
+    {
+      "step": 1,
+      "name": "示例包十项校验",
+      "ok": true,
+      "details": {
+        "pkg": "/Users/apple/Desktop/model cafe/examples/flow-packages/plan-then-review",
+        "findings": [],
+        "workflow_hash": "sha256:11772e184a1f6bb50d06e1faa2dceb72938b88659391fdf5176d853525b24305",
+        "manifest_files": 6,
+        "roles": {
+          "writer": [
+            "prompt",
+            "forms"
+          ],
+          "reviewer": [
+            "prompt",
+            "forms"
+          ]
+        },
+        "nodes": [
+          "n_plan",
+          "n_review"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "platform run 真跑一遍",
+      "ok": true,
+      "details": {
+        "exit_code": 0,
+        "elapsed_seconds": 168.1,
+        "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/project",
+        "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data",
+        "ok": true,
+        "run_id": "run_01M9J3HY7D8V4H63K6ZBPME000",
+        "status": "succeeded",
+        "run_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/run.json",
+        "events_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/events.jsonl",
+        "truncated": false,
+        "executed_stages": 2,
+        "total_stages": 2,
+        "stages": [
+          {
+            "stage_id": "stg_01M9J3HZBQWBSGZS6T0PREM009",
+            "node_id": "n_plan",
+            "attempt_id": "att_01M9J3HZBQ3M4MA90XQQ1BR00A",
+            "status": "succeeded",
+            "artifacts": [
+              {
+                "artifact_id": "art_01M9J3MR96M0PMAY45MAVD2000",
+                "name": "plan",
+                "kind": "file",
+                "sha256": "d3015e8092c2204a390f1ad0ceb5f70609b432eab2d652a813d5ddcbffca70ed",
+                "bytes": 6588,
+                "path": "artifacts/art_01M9J3MR96M0PMAY45MAVD2000/plan.md",
+                "upstream": []
+              }
+            ],
+            "result_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/stages/stg_01M9J3HZBQWBSGZS6T0PREM009/result.json",
+            "result_keys": [
+              "artifacts",
+              "attempt_id",
+              "ended_at",
+              "model",
+              "must_fix_required",
+              "mustfix",
+              "node_id",
+              "role",
+              "stage_id",
+              "status",
+              "summary",
+              "turn_status",
+              "usage"
+            ],
+            "model": {
+              "harness": "kimi",
+              "model": "kimi-k2",
+              "provider": "moonshot"
+            },
+            "usage": {
+              "size": 262144,
+              "used": 15941
+            },
+            "mustfix": [],
+            "summary": "方案已通过 `submit_artifact` 提交，包含目标、实施步骤、风险与应对、验收标准。"
+          },
+          {
+            "stage_id": "stg_01M9J3MR98N0ZYPFKYVMPS023D",
+            "node_id": "n_review",
+            "attempt_id": "att_01M9J3MR98GQBGKDK8MDFA423E",
+            "status": "succeeded",
+            "artifacts": [
+              {
+                "artifact_id": "art_01M9J3Q298RF2HJ90534KFE000",
+                "name": "review",
+                "kind": "json",
+                "sha256": "ffec568d32ef69f98260a53bb2e1106b11f6daa700c06b53cf1d9e47118efa2c",
+                "bytes": 1211,
+                "path": "artifacts/art_01M9J3Q298RF2HJ90534KFE000/review.json",
+                "upstream": [
+                  "art_01M9J3MR96M0PMAY45MAVD2000"
+                ]
+              }
+            ],
+            "result_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/stages/stg_01M9J3MR98N0ZYPFKYVMPS023D/result.json",
+            "result_keys": [
+              "artifacts",
+              "attempt_id",
+              "ended_at",
+              "model",
+              "must_fix_required",
+              "mustfix",
+              "node_id",
+              "role",
+              "stage_id",
+              "status",
+              "summary",
+              "turn_status",
+              "usage"
+            ],
+            "model": {
+              "harness": "kimi",
+              "model": "kimi-k2",
+              "provider": "moonshot"
+            },
+            "usage": {
+              "size": 262144,
+              "used": 16702
+            },
+            "mustfix": [],
+            "summary": "评审结果已通过 `submit_artifact` 工具提交，结论为 `pass`。"
+          }
+        ],
+        "event_count": 3528,
+        "seq_monotonic": true,
+        "event_types": [
+          "acp.initialize.completed",
+          "acp.session.created",
+          "acp.session.update",
+          "agent.text",
+          "agent.thought",
+          "artifact.committed",
+          "artifact.submitted",
+          "artifact.validated",
+          "attempt.state.changed",
+          "binding.loaded",
+          "flow.loaded",
+          "flow.validated",
+          "permission.requested",
+          "permission.resolved",
+          "preflight.completed",
+          "process.exited",
+          "process.started",
+          "prompt.rendered",
+          "run.state.changed",
+          "stage.dispatched",
+          "stage.result.written",
+          "stage.state.changed",
+          "tool.call.completed",
+          "tool.call.started",
+          "turn.completed",
+          "turn.started"
+        ],
+        "run_state_sequence": [
+          "initialized",
+          "checked",
+          "bound",
+          "running",
+          "succeeded"
+        ],
+        "stage_state_sequences": {
+          "stg_01M9J3HZBQWBSGZS6T0PREM009": [
+            "dispatching",
+            "running",
+            "gating",
+            "succeeded"
+          ],
+          "stg_01M9J3MR98N0ZYPFKYVMPS023D": [
+            "dispatching",
+            "running",
+            "gating",
+            "succeeded"
+          ]
+        },
+        "attempt_state_sequences": {
+          "att_01M9J3HZBQ3M4MA90XQQ1BR00A": [
+            "starting",
+            "active",
+            "ended"
+          ],
+          "att_01M9J3MR98GQBGKDK8MDFA423E": [
+            "starting",
+            "active",
+            "ended"
+          ]
+        },
+        "run_json_fields": {
+          "run_id": "run_01M9J3HY7D8V4H63K6ZBPME000",
+          "workflow_id": "plan-then-review",
+          "workflow_hash": "sha256:11772e184a1f6bb50d06e1faa2dceb72938b88659391fdf5176d853525b24305",
+          "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/project",
+          "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data",
+          "binding": "/Users/apple/Desktop/model cafe/examples/platform.toml",
+          "status": "succeeded",
+          "truncated": false,
+          "started_at": "2026-12-11T16:29:45.069+08:00",
+          "ended_at": "2026-12-11T16:32:33.067+08:00",
+          "allow_dirty": false,
+          "allow_unverified": false,
+          "max_stages": null
+        },
+        "run_json_stage_count": 2
+      }
+    },
+    {
+      "step": 3,
+      "name": "产物来自工具调用",
+      "ok": true,
+      "details": {
+        "stages": [
+          {
+            "stage_id": "stg_01M9J3HZBQWBSGZS6T0PREM009",
+            "node_id": "n_plan",
+            "attempt_id": "att_01M9J3HZBQ3M4MA90XQQ1BR00A",
+            "frames_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/attempts/att_01M9J3HZBQ3M4MA90XQQ1BR00A/frames.jsonl",
+            "mcp_log": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/stages/stg_01M9J3HZBQWBSGZS6T0PREM009/mcp-logs/mcp-server.log",
+            "tool_call_ids": [
+              "0:tool_i3AyIUfHm2IukAaFAL64aP1Q"
+            ],
+            "tools_call": [
+              {
+                "tool": "submit_artifact",
+                "argument_keys": [
+                  "plan"
+                ]
+              }
+            ],
+            "writes": {
+              "plan": "plan.md"
+            },
+            "staging_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/staging/att_01M9J3HZBQ3M4MA90XQQ1BR00A",
+            "staged_sha256": {
+              "plan": "d3015e8092c2204a390f1ad0ceb5f70609b432eab2d652a813d5ddcbffca70ed"
+            }
+          },
+          {
+            "stage_id": "stg_01M9J3MR98N0ZYPFKYVMPS023D",
+            "node_id": "n_review",
+            "attempt_id": "att_01M9J3MR98GQBGKDK8MDFA423E",
+            "frames_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/attempts/att_01M9J3MR98GQBGKDK8MDFA423E/frames.jsonl",
+            "mcp_log": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9J3HY7D8V4H63K6ZBPME000/stages/stg_01M9J3MR98N0ZYPFKYVMPS023D/mcp-logs/mcp-server.log",
+            "tool_call_ids": [
+              "0:tool_krQcIW1V9Xz5Hx0WNXRIZpf"
+            ],
+            "tools_call": [
+              {
+                "tool": "submit_artifact",
+                "argument_keys": [
+                  "review"
+                ]
+              }
+            ],
+            "writes": {
+              "review": "review.json"
+            },
+            "staging_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/staging/att_01M9J3MR98GQBGKDK8MDFA423E",
+            "staged_sha256": {
+              "review": "ffec568d32ef69f98260a53bb2e1106b11f6daa700c06b53cf1d9e47118efa2c"
+            }
+          }
+        ],
+        "workspace_files": [
+          ".gitignore",
+          "agent-side-effect.md"
+        ],
+        "planted_side_effect": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/project/agent-side-effect.md",
+        "planted_side_effect_is_artifact": false,
+        "artifact_names": [
+          "plan",
+          "review"
+        ],
+        "artifact_count": 2
+      }
+    },
+    {
+      "step": 5,
+      "name": "产物不可变性",
+      "ok": true,
+      "details": {
+        "artifact_ids": [
+          "art_01M9J3MR96M0PMAY45MAVD2000",
+          "art_01M9J3Q298RF2HJ90534KFE000"
+        ],
+        "unique": true,
+        "sha256_before": {
+          "art_01M9J3MR96M0PMAY45MAVD2000": "d3015e8092c2204a390f1ad0ceb5f70609b432eab2d652a813d5ddcbffca70ed",
+          "art_01M9J3Q298RF2HJ90534KFE000": "ffec568d32ef69f98260a53bb2e1106b11f6daa700c06b53cf1d9e47118efa2c"
+        },
+        "recollect_artifact_ids": [
+          "art_01M9J3Q2B6AEBX0BXNMVKK7000"
+        ],
+        "recollect_overwrote": false,
+        "artifact_count_after": 3
+      }
+    },
+    {
+      "step": 4,
+      "name": "体检拦截与放行",
+      "ok": true,
+      "details": {
+        "pkg": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/pkg/plan-then-review",
+        "blocked_run": {
+          "exit_code": 1,
+          "error_category": "precondition_failed",
+          "blocked": [
+            "readonly"
+          ],
+          "run_state": "blocked",
+          "event_types": [
+            "binding.loaded",
+            "flow.loaded",
+            "flow.validated",
+            "preflight.blocked",
+            "run.state.changed"
+          ],
+          "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data-blocked"
+        },
+        "downgraded_run": {
+          "status": "succeeded",
+          "truncated": true,
+          "downgrades": [
+            "readonly"
+          ],
+          "run_state": "succeeded",
+          "event_types": [
+            "binding.loaded",
+            "flow.loaded",
+            "flow.validated",
+            "preflight.downgraded",
+            "run.state.changed"
+          ],
+          "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data-downgraded"
+        },
+        "note": "第 4 步用 --max-stages 0，不起真实会话，只验体检这一关。"
+      }
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S5b 检测层独立声明抽取",
+  "type": "object",
+  "required": [
+    "extractor",
+    "excluded_sections",
+    "claims",
+    "author_avoidance_ok"
+  ],
+  "properties": {
+    "extractor": {
+      "type": "string"
+    },
+    "excluded_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "text",
+          "evidence",
+          "strength"
+        ]
+      }
+    },
+    "author_avoidance_ok": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    }
+  },
+  "x-cafe-demo": {
+    "extractor": "demo-detector",
+    "excluded_sections": [
+      "§1"
+    ],
+    "claims": [
+      {
+        "id": "S5B-1",
+        "section": "§2",
+        "text": "MAPE=0.083",
+        "evidence": "C1",
+        "strength": "validated"
+      }
+    ],
+    "author_avoidance_ok": true
+  }
+}

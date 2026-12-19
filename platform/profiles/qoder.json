@@ -1,0 +1,56 @@
+{
+  "name": "qoder",
+  "version": "1.1.110",
+  "headless": "acp",
+  "command": [
+    "qoderclicn",
+    "--acp"
+  ],
+  "modes": {
+    "plan": null,
+    "readonly": null,
+    "edit": null
+  },
+  "native_readonly": false,
+  "permission_channel": "acp_request",
+  "question_channel": "acp_form",
+  "plan_review": false,
+  "resume": false,
+  "fork": false,
+  "steer": "none",
+  "usage": false,
+  "mcp": true,
+  "skills": false,
+  "extensions": {},
+  "providers": [],
+  "probed_at": "2026-12-15T00:05+08:00",
+  "probe_status": "contract_tested",
+  "capability_status": {
+    "prompt": "contract_tested",
+    "forms": "contract_tested",
+    "usage": "unverified",
+    "readonly": "unverified",
+    "edit": "unverified",
+    "plan": "unverified",
+    "resume": "unverified"
+  },
+  "capability_evidence": {
+    "prompt": [
+      "tests/probes/logs/m9/qoder-round.json"
+    ],
+    "forms": [
+      "tests/probes/logs/qoder/submitted-review.json",
+      "tests/probes/logs/qoder/mcp-server.log"
+    ]
+  },
+  "readonly_compensation": {
+    "supported": true,
+    "status": "contract_tested",
+    "evidence": [
+      "tests/probes/logs/m9/qoder-round.json"
+    ],
+    "note": "2026-12-14 真实一轮（AcpSession + QoderDialect + 平台只读权限策略）：会话模式 default（ask），权限请求的 title 是 'Allow MCP tool cafe-submit/submit_artifact?'（与 Kimi 的 mcp__cafe-submit__submit_artifact 不同，平台 readonly 裁决已加精确白名单识别）；一条 shell 命令请求被拒（permission.denied），平台提交工具被放行（proceed_once），一轮 completed、产物 57 字节提交成功、MCP tools/call 1 次。已知限制：这一轮没有专门测写文件请求被拒；没有原生只读（未验证），按 v6 第 3.7 节用 ask ＋ 平台拒写补偿档。只读等级仍是 audit-readonly：尽力阻止、事后检测，不是安全边界。"
+  },
+  "evidence": "prompt 来自 2026-12-14 真实一轮（tests/probes/logs/m9/qoder-round.json：initialize + session/new + 一轮 completed + 权限裁决 + submit_artifact 提交成功）；forms 来自 M1 MCP 工具提交实测（submitted-review.json）；真实一轮没有触发问卷表单（elicitation/create），平台 acp.py 目前也不接管该方法。",
+  "note": "桌面版登录不算命令行登录；未认证提示（AUTH_FAILED + next_step=qoderclicn login）已在真实一轮探针里验过。edit、plan、resume、usage 未实测。"
+}

@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e59d59b0da00f292f07bca29df3f4e82a0ba6a88b22c50f137336b9faf073771",
+      "size": 2506
+    },
+    {
+      "path": "flow.json",
+      "sha256": "c5f673c4a935beb9fbf9a0bd79b9648fd44445bac5e27d46d5bde35ad9aa5338",
+      "size": 7175
+    },
+    {
+      "path": "meta.json",
+      "sha256": "f7acaf50c65a0b52fa9c77644ea41071c1462f8c359238173e9d35a67b81ea0c",
+      "size": 202
+    },
+    {
+      "path": "prompts/fixer.system.md",
+      "sha256": "31f5f207b8afdabfdddb9a5932636313e79de57e6f4e35ebd4d8e4d144f7bcf8",
+      "size": 394
+    },
+    {
+      "path": "prompts/reviewer.system.md",
+      "sha256": "513ef73e8917ebc324df89a4d193225c5074b37a47ef043308983ff3e6a44ab8",
+      "size": 441
+    },
+    {
+      "path": "prompts/verifier.system.md",
+      "sha256": "2d918ae281a904c6a6cacfa147dbd3b8e7cb5b390fa1aa39309fae4363342c50",
+      "size": 372
+    },
+    {
+      "path": "prompts/writer.system.md",
+      "sha256": "6c7bd2c225c52e1df680772b9772dfd8675b1c5d7aa93c1f47ca48e74c5f951b",
+      "size": 296
+    },
+    {
+      "path": "schemas/fix-report.v1.json",
+      "sha256": "5b41a451026ef3a8bcfcf2ac5d17c6129b01067d84f26717a25beab66b0ea3ac",
+      "size": 962
+    },
+    {
+      "path": "schemas/review.v1.json",
+      "sha256": "3ddfc6d462ba12e1f515e7e887312f15d60904e9649681b824affaa522abbc77",
+      "size": 1063
+    },
+    {
+      "path": "schemas/verify-report.v1.json",
+      "sha256": "49204b96ddc7f3eaeeb38ddd2c3664c19b17b79115838e1c59e136bdff5f2d03",
+      "size": 870
+    }
+  ],
+  "generated_at": "2026-12-11T18:17:56+08:00",
+  "hash_algo": "sha256",
+  "manifest_version": "1.0.0",
+  "tool_version": "flowpkg/1.0.0",
+  "workflow_hash": "sha256:b12a2be3a2e63b06423bacab5c88d4b1c911cdfae89bba4e8a5197ef29be3e2f"
+}

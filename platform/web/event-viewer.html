@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事件时间线 · 平台事实源投影</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --line:#e9e3d6; --ink:#2b2a27; --muted:#6f6a60;
+  --accent:#2f6f5e; --accent-soft:#eaf1ee; --bad:#8c3b32; --bad-soft:#f6ebe8;
+  --warn:#8a6a2f; --warn-soft:#f7f1e2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;font-weight:600;letter-spacing:.01em;margin:0}
+h1{font-size:26px;line-height:1.35}
+h2{font-size:18px;margin-bottom:12px}
+h3{font-size:15px;margin:14px 0 8px}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:36px 24px 72px}
+header{margin-bottom:8px}
+header p{color:var(--muted);font-size:14px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:16px 0}
+.muted{color:var(--muted);font-size:13px}
+button{font:inherit;cursor:pointer}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:6px 12px}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.drop{border:1px dashed var(--line);border-radius:6px;padding:26px 20px;text-align:center;background:#fcfbf8}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop-title{font-size:16px;margin-top:8px}
+.drop-sub{color:var(--muted);font-size:13px;margin-top:4px}
+.link{color:var(--accent);text-decoration:underline;cursor:pointer}
+.paste{margin-top:14px}
+.paste summary{cursor:pointer;color:var(--muted);font-size:13px}
+textarea{width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:4px;background:#fcfbf8;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.errors{margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--bad);background:var(--bad-soft);border-radius:4px;padding:10px 14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#fcfbf8}
+.tile .k{color:var(--muted);font-size:12px}
+.tile .v{font-size:20px;margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tile .v.small{font-size:14px;line-height:1.5}
+.seqcheck{margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;background:#fcfbf8}
+.seqcheck.ok{border-left:3px solid var(--accent)}
+.seqcheck.bad{border-left:3px solid var(--bad);background:var(--bad-soft)}
+.seqcheck .txt{font-size:14px}
+.seqcheck .txt b{font-weight:600}
+.seqcheck ul{margin:6px 0 0 18px;padding:0;font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.filters select,.filters input[type=search]{font:inherit;font-size:14px;color:var(--ink);background:#fcfbf8;border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:150px}
+.filters .check{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.tl-title{margin:22px 0 10px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:10px 0}
+.ev.err{border-left:3px solid var(--bad)}
+.ev-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.seq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted);min-width:64px}
+.type{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--accent);font-weight:600}
+.ev.err .type{color:var(--bad)}
+.tlabel{font-size:13px;color:var(--muted)}
+.ts{font-size:12px;color:var(--muted);margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.actor{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+.sum{margin-top:6px;font-size:14px}
+.detail{margin-top:10px}
+.detail summary{cursor:pointer;font-size:13px;color:var(--muted)}
+pre.mono{margin:10px 0 0;padding:12px;background:#fcfbf8;border:1px solid var(--line);border-radius:4px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:360px}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:34px 20px;text-align:center;color:var(--muted)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:1px 9px;font-size:12px;background:#fcfbf8;color:var(--muted)}
+.badge.ok{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.badge.bad{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.badge.warn{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:12.5px;background:#fcfbf8}
+.chip.last{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chip.bad{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.arrow{color:var(--muted);font-size:12px}
+.stage{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0;background:#fcfbf8}
+.stage-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+table.art{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+table.art th,table.art td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.art th{color:var(--muted);font-weight:500;font-size:12px}
+table.art td.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-align:right}
+.note{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:4px;padding:10px 14px;font-size:13px;margin-top:10px}
+.note.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.note.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.list{margin:8px 0 0 18px;padding:0;font-size:13px}
+.list li{margin:3px 0}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ts{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>事件时间线</h1>
+  <p>平台事实源的只读投影。顺序只以 seq 为准，不靠时间戳；页面内存不是事实源，刷新不会丢进度。</p>
+</header>
+
+<section class="card">
+  <div class="drop" id="drop" tabindex="0">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f6f5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+    </svg>
+    <p class="drop-title">把 events.jsonl 拖到这里</p>
+    <p class="drop-sub">或者 <label class="link" for="file">选择文件</label>，也可以在下面粘贴内容</p>
+    <input id="file" type="file" accept=".jsonl,.json,.txt" hidden>
+  </div>
+  <details class="paste">
+    <summary>粘贴 JSONL 文本</summary>
+    <textarea id="paste" rows="6" placeholder="每行一条事件 JSON"></textarea>
+    <div class="row"><button id="loadPaste" type="button" class="ghost">载入粘贴内容</button></div>
+  </details>
+  <div class="row">
+    <button id="loadSample" type="button" class="ghost">载入示例事件</button>
+    <span id="sourceNote" class="muted"></span>
+  </div>
+  <div id="parseErrors" class="errors" hidden></div>
+</section>
+
+<section class="card" id="summary" hidden>
+  <h2>概览</h2>
+  <div class="stats" id="stats"></div>
+  <div id="seqcheck"></div>
+</section>
+
+<section class="card" id="runCard" hidden>
+  <h2>运行骨架</h2>
+  <p class="muted">从状态事件里重建的三层状态：Run、Stage、Attempt。状态以投影表为准，这里只是把事件画出来。</p>
+  <div id="runView"></div>
+</section>
+
+<section class="card" id="artCard" hidden>
+  <h2>产物</h2>
+  <p class="muted">只有通过平台提交工具、过了校验的产物才在这里；Agent 自己往工作区写的文件不算产物。</p>
+  <div id="artView"></div>
+</section>
+
+<section class="card" id="roCard" hidden>
+  <h2>只读等级</h2>
+  <div id="roView"></div>
+</section>
+
+<section class="card" id="mfCard" hidden>
+  <h2>mustFix 闭环</h2>
+  <div id="mfView"></div>
+</section>
+
+<section class="card" id="failCard" hidden>
+  <h2>失败与拦截</h2>
+  <div id="failView"></div>
+</section>
+
+<section class="card" id="obCard" hidden>
+  <h2>同步回执</h2>
+  <div id="obView"></div>
+</section>
+
+<section class="card" id="cmdCard" hidden>
+  <h2>命令与审批</h2>
+  <p class="muted">所有写操作都走命令：L1 可自动执行，L2 必须人类逐次批准。批准绑的是 action_hash 与 expected_revision，目标一变旧批准就失效。</p>
+  <div id="cmdView"></div>
+</section>
+
+<section class="card" id="astCard" hidden>
+  <h2>平台助手与派发指导</h2>
+  <p class="muted">助手只有只读工具与「提议命令」这一个写入口，它不能批准任何命令。指导只在下一个阶段生效，不打断当前轮；事件里只记指导的长度，不记原文。</p>
+  <div id="astView"></div>
+</section>
+
+<section class="card" id="prvCard" hidden>
+  <h2>provider 档案、四道闸与切换</h2>
+  <p class="muted">四道闸全过才算「已验证」，证据不全一律算缺。额度耗尽时工头不自动切换，只留痕；换 provider 要走绑定变更并由人类批准。</p>
+  <div id="prvView"></div>
+</section>
+
+<section class="card" id="dist" hidden>
+  <h2>事件类型分布</h2>
+  <div id="types"></div>
+</section>
+
+<section class="card" id="filterCard" hidden>
+  <h2>筛选</h2>
+  <div class="filters">
+    <label>类型
+      <select id="fType"></select>
+    </label>
+    <label>发起方
+      <select id="fActor"></select>
+    </label>
+    <label class="check"><input type="checkbox" id="fError"> 只看错误</label>
+    <label>搜索
+      <input type="search" id="fSearch" placeholder="类型或 payload 里的字">
+    </label>
+    <button id="fReset" type="button" class="ghost">重置</button>
+  </div>
+  <p class="muted" id="filterCount" style="margin-top:12px"></p>
+</section>
+
+<section id="timeline" hidden>
+  <h2 class="tl-title">时间线</h2>
+  <div id="list"></div>
+  <div class="row"><button id="more" type="button" class="ghost" hidden>显示更多</button></div>
+</section>
+
+<section id="emptyState">
+  <div class="empty">还没有载入事件。把 events.jsonl 拖进来，或点上面的「载入示例事件」看版式。</div>
+</section>
+
+<footer>
+  本页只读：它不改写事实源，也不发任何请求。原始协议帧在受限日志区，不在这里展示。
+</footer>
+</div>
+
+<script>
+function parseEvents(text) {
+  var lines = String(text).split(/\r?\n/);
+  var events = [];
+  var errors = [];
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i].trim();
+    if (!raw) { continue; }
+    var obj = null;
+    try { obj = JSON.parse(raw); }
+    catch (e) { errors.push({ line: i + 1, message: String(e && e.message ? e.message : e) }); continue; }
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+      errors.push({ line: i + 1, message: "这一行不是 JSON 对象" });
+      continue;
+    }
+    obj.__line = i + 1;
+    events.push(obj);
+  }
+  return { events: events, errors: errors };
+}
+
+function isErrorEvent(e) {
+  var t = String(e.type || "");
+  if (t.indexOf("failed") >= 0 || t.indexOf("raised") >= 0) { return true; }
+  if (t === "run.rejected" || t === "preflight.blocked" || t === "readonly.violation"
+      || t === "artifact.rejected" || t === "mustfix.gate.blocked" || t === "outbox.failed"
+      || t === "outbox.sync_unknown" || t === "permission.denied") { return true; }
+  if (t === "command.denied" || t === "command.failed" || t === "command.conflict"
+      || t === "command.expired") { return true; }
+  if (t === "assistant.tool.denied" || t === "agent.guidance.rejected") { return true; }
+  if (t === "provider.exhausted") { return true; }
+  if (e.payload && typeof e.payload === "object" && e.payload.error) { return true; }
+  return false;
+}
+
+function actorLabel(e) {
+  if (!e.actor || typeof e.actor !== "object") { return "(无 actor)"; }
+  var a = e.actor;
+  var id = a.id ? String(a.id) : "";
+  var ty = a.type ? String(a.type) : "";
+  if (ty && id) { return ty + ":" + id; }
+  return id || ty || "(无 actor)";
+}
+
+var TYPE_LABELS = {
+  "project.initialized": "项目基线建好",
+  "process.started": "harness 进程启动",
+  "process.exited": "harness 进程退出",
+  "acp.initialize.completed": "ACP 握手完成",
+  "acp.session.created": "会话建好",
+  "acp.session.update": "会话增量更新",
+  "turn.started": "发一轮提示",
+  "turn.completed": "一轮正常结束",
+  "turn.failed": "一轮没正常结束",
+  "agent.text": "模型说话",
+  "agent.thought": "模型思考",
+  "tool.call.started": "工具调用开始",
+  "tool.call.completed": "工具调用结束",
+  "permission.requested": "harness 请求权限",
+  "permission.resolved": "权限裁决完成",
+  "permission.denied": "权限请求被拒",
+  "run.started": "run-once 开始",
+  "run.finished": "run-once 结束",
+  "mirror.failed": "事件镜像写失败",
+  "flow.loaded": "工作流读入",
+  "flow.validated": "工作流十项校验",
+  "binding.loaded": "本机绑定读入",
+  "preflight.completed": "体检通过",
+  "preflight.blocked": "体检拦下",
+  "preflight.downgraded": "体检降级放行",
+  "run.state.changed": "Run 换状态",
+  "stage.state.changed": "Stage 换状态",
+  "attempt.state.changed": "Attempt 换状态",
+  "stage.dispatched": "阶段派发",
+  "prompt.rendered": "提示词渲染",
+  "artifact.submitted": "产物提交",
+  "artifact.validated": "产物校验通过",
+  "artifact.committed": "产物进不可变存储",
+  "artifact.rejected": "产物被拒",
+  "stage.result.written": "阶段结果落盘",
+  "readonly.snapshot.taken": "只读快照已拍",
+  "readonly.snapshot.compared": "快照比对完成",
+  "readonly.violation": "只读阶段有改动",
+  "readonly.mode_lock": "模式锁结果",
+  "mustfix.parsed": "评审 mustFix 解析",
+  "mustfix.ids_generated": "平台补了 mustFix 编号",
+  "mustfix.responded": "修复阶段回应",
+  "mustfix.verified": "验证阶段判定",
+  "mustfix.gate.passed": "mustFix 门禁通过",
+  "mustfix.gate.blocked": "mustFix 门禁拦下",
+  "failure.classified": "失败归类",
+  "run.rejected": "开工前被拒",
+  "outbox.enqueued": "同步操作入队",
+  "outbox.sent": "同步已发出",
+  "outbox.ack": "同步收到回执",
+  "outbox.sync_unknown": "同步状态不明",
+  "outbox.failed": "同步失败",
+  "command.proposed": "命令已提议",
+  "command.approved": "命令已批准",
+  "command.denied": "命令被拒",
+  "command.executing": "命令执行中",
+  "command.executed": "命令已执行",
+  "command.failed": "命令执行失败",
+  "command.expired": "批准已过期",
+  "command.conflict": "命令冲突",
+  "command.cancelled": "命令已撤销",
+  "approval.granted": "人类批准",
+  "approval.denied": "人类拒绝",
+  "run.cancel_requested": "登记了取消请求",
+  "run.cancel_not_effective": "取消未生效",
+  "assistant.session.started": "助手会话开始",
+  "assistant.session.ended": "助手会话结束",
+  "assistant.tool.called": "助手调了只读工具",
+  "assistant.tool.denied": "助手工具被拒",
+  "assistant.command.proposed": "助手提议了命令",
+  "agent.guidance.queued": "指导已排队",
+  "agent.guidance.injected": "指导已注入下一阶段",
+  "agent.guidance.rejected": "指导被作废",
+  "provider.gate.checked": "provider 四道闸已查",
+  "provider.exhausted": "provider 额度耗尽",
+  "provider.switched": "provider 已切换"
+};
+
+function typeLabel(type) {
+  var t = String(type || "");
+  return TYPE_LABELS[t] || "";
+}
+
+function summarize(e) {
+  var p = e.payload;
+  if (!p || typeof p !== "object") { return ""; }
+  if (p.__truncated__) {
+    return "payload 已截断，原长 " + (p.bytes || "?") + " 字节";
+  }
+  var keys = ["summary", "text", "tool_name", "stopReason", "reason", "message"];
+  for (var i = 0; i < keys.length; i++) {
+    var v = p[keys[i]];
+    if (typeof v === "string" && v) { return v.length > 160 ? v.slice(0, 160) + "…" : v; }
+  }
+  if (p.error && typeof p.error === "object") {
+    var m = p.error.message || p.error.category || "";
+    if (m) { return "错误：" + String(m); }
+  }
+  var s = "";
+  try { s = JSON.stringify(p); } catch (err) { s = "(payload 无法序列化)"; }
+  if (!s) { return ""; }
+  return s.length > 160 ? s.slice(0, 160) + "…" : s;
+}
+
+function analyze(events) {
+  var withSeq = [];
+  for (var i = 0; i < events.length; i++) {
+    if (typeof events[i].seq === "number") { withSeq.push(events[i]); }
+  }
+  var order = withSeq.map(function (e) { return e.seq; });
+  var monotonic = true;
+  var outOfOrder = [];
+  var duplicates = [];
+  var gaps = [];
+  for (var j = 1; j < order.length; j++) {
+    var prev = order[j - 1];
+    var cur = order[j];
+    if (cur === prev) { monotonic = false; duplicates.push(cur); }
+    else if (cur < prev) { monotonic = false; outOfOrder.push([prev, cur]); }
+    else if (monotonic && cur - prev > 1) { gaps.push([prev + 1, cur - 1]); }
+  }
+  var minSeq = order.length ? Math.min.apply(null, order) : null;
+  var maxSeq = order.length ? Math.max.apply(null, order) : null;
+  var types = {};
+  var actors = {};
+  var errorCount = 0;
+  var firstTs = null;
+  var lastTs = null;
+  for (var k = 0; k < events.length; k++) {
+    var e = events[k];
+    var t = e.type ? String(e.type) : "(无 type)";
+    types[t] = (types[t] || 0) + 1;
+    var a = actorLabel(e);
+    actors[a] = (actors[a] || 0) + 1;
+    if (isErrorEvent(e)) { errorCount++; }
+    if (e.ts) {
+      var ts = String(e.ts);
+      if (firstTs === null || ts < firstTs) { firstTs = ts; }
+      if (lastTs === null || ts > lastTs) { lastTs = ts; }
+    }
+  }
+  return {
+    count: events.length,
+    withSeq: withSeq.length,
+    minSeq: minSeq,
+    maxSeq: maxSeq,
+    monotonic: monotonic,
+    duplicates: duplicates,
+    outOfOrder: outOfOrder,
+    gaps: gaps,
+    types: types,
+    actors: actors,
+    errorCount: errorCount,
+    firstTs: firstTs,
+    lastTs: lastTs
+  };
+}
+
+function providerLabel(v) {
+  if (v === null || v === undefined) { return ""; }
+  if (typeof v === "string") { return v; }
+  if (typeof v === "object") {
+    var parts = [];
+    if (v.harness) { parts.push(String(v.harness)); }
+    if (v.provider) { parts.push(String(v.provider)); }
+    if (v.model) { parts.push(String(v.model)); }
+    return parts.join("/");
+  }
+  return "";
+}
+
+function buildRunView(events) {
+  var view = {
+    flow: null,
+    runs: {}, stages: {}, attempts: {},
+    artifacts: {}, rejected: [],
+    readonly: { level: "", modeLocks: [], snapshots: 0, compared: 0, violations: [], denied: 0 },
+    mustfix: { parsed: 0, generated: [], responded: [], verified: [], gates: [] },
+    failures: [],
+    outbox: { ops: {}, counts: { enqueued: 0, sent: 0, ack: 0, sync_unknown: 0, failed: 0 } },
+    commands: {}, cancelRequests: [], cancelNotEffective: [],
+    assistant: { sessions: {}, toolCalls: 0, denied: 0, deniedItems: [], proposed: [] },
+    guidance: { items: {}, counts: { queued: 0, injected: 0, rejected: 0 } },
+    provider: { gateChecks: [], exhausted: [], switched: [] }
+  };
+  function ensureRun(id) {
+    if (!id) { return null; }
+    if (!view.runs[id]) { view.runs[id] = { id: id, states: [], state: "", stageIds: [] }; }
+    return view.runs[id];
+  }
+  function ensureStage(id, runId) {
+    if (!id) { return null; }
+    if (!view.stages[id]) { view.stages[id] = { id: id, runId: runId || "", states: [], state: "", attemptIds: [] }; }
+    if (runId && !view.stages[id].runId) { view.stages[id].runId = runId; }
+    return view.stages[id];
+  }
+  function ensureAttempt(id, stageId, agentId) {
+    if (!id) { return null; }
+    if (!view.attempts[id]) {
+      view.attempts[id] = { id: id, stageId: stageId || "", agentId: agentId || "", states: [], state: "", endReason: "" };
+    }
+    if (stageId && !view.attempts[id].stageId) { view.attempts[id].stageId = stageId; }
+    return view.attempts[id];
+  }
+  function ensureCommand(id) {
+    if (!id) { return null; }
+    if (!view.commands[id]) {
+      view.commands[id] = {
+        id: id, type: "", risk: "", target: null, state: "", history: [], approvals: [],
+        requester: null, dryRun: false, reason: "", actionHash: "", expectedRevision: "",
+        paramsKeys: null, result: null, error: null, runId: ""
+      };
+    }
+    return view.commands[id];
+  }
+  for (var i = 0; i < events.length; i++) {
+    var e = events[i];
+    var t = String(e.type || "");
+    var p = (e.payload && typeof e.payload === "object") ? e.payload : {};
+    if (t === "flow.loaded") { view.flow = p; }
+    else if (t === "run.state.changed") {
+      var r = ensureRun(e.run_id);
+      if (r) { r.states.push({ from: p.from, to: p.to, reason: p.reason, seq: e.seq, ts: e.ts }); if (p.to) { r.state = String(p.to); } }
+    } else if (t === "stage.dispatched") {
+      var s0 = ensureStage(e.stage_id, e.run_id);
+      if (s0) {
+        s0.nodeId = p.node_id || s0.nodeId;
+        s0.role = p.role || s0.role;
+        s0.mode = p.mode || s0.mode;
+        s0.harness = p.harness || s0.harness;
+        s0.provider = p.provider || s0.provider;
+        s0.model = p.model || s0.model;
+        s0.worktree = (typeof p.worktree === "boolean") ? p.worktree : s0.worktree;
+      }
+    } else if (t === "stage.state.changed") {
+      var s1 = ensureStage(e.stage_id, e.run_id);
+      if (s1) { s1.states.push({ from: p.from, to: p.to, reason: p.reason, seq: e.seq, ts: e.ts }); if (p.to) { s1.state = String(p.to); } }
+    } else if (t === "attempt.state.changed") {
+      var a = ensureAttempt(e.attempt_id, e.stage_id, e.agent_id);
+      if (a) {
+        a.states.push({ from: p.from, to: p.to, endReason: p.end_reason, seq: e.seq, ts: e.ts });
+        if (p.to) { a.state = String(p.to); }
+        if (p.end_reason) { a.endReason = String(p.end_reason); }
+      }
+    } else if (t === "artifact.committed") {
+      var arts = p.artifacts;
+      if (arts && arts.length) {
+        for (var k = 0; k < arts.length; k++) {
+          var art = arts[k];
+          if (art && art.artifact_id) {
+            view.artifacts[art.artifact_id] = {
+              artifact_id: String(art.artifact_id),
+              name: art.name ? String(art.name) : "",
+              kind: art.kind ? String(art.kind) : "",
+              path: art.path ? String(art.path) : "",
+              sha256: art.sha256 ? String(art.sha256) : "",
+              bytes: (typeof art.bytes === "number") ? art.bytes : null,
+              upstream: art.upstream || [],
+              stageId: e.stage_id || "",
+              seq: e.seq
+            };
+          }
+        }
+      }
+    } else if (t === "artifact.rejected") {
+      view.rejected.push({ seq: e.seq, stageId: e.stage_id || "", nodeId: p.node_id || "", error: p.error || null });
+    } else if (t === "readonly.snapshot.taken") {
+      view.readonly.snapshots++;
+      if (p.level) { view.readonly.level = String(p.level); }
+      if (!view.readonly.level) { view.readonly.level = "audit-readonly"; }
+      if (p.digest_skipped && p.digest_skipped.length) {
+        view.readonly.skipped = (view.readonly.skipped || []).concat(p.digest_skipped);
+      }
+    } else if (t === "readonly.snapshot.compared") {
+      view.readonly.compared++;
+      if (p.level) { view.readonly.level = String(p.level); }
+    } else if (t === "readonly.mode_lock") {
+      view.readonly.modeLocks.push({
+        seq: e.seq,
+        mode: p.mode ? String(p.mode) : "",
+        supported: (p.supported === true),
+        reason: p.reason ? String(p.reason) : ""
+      });
+    } else if (t === "readonly.violation") {
+      view.readonly.violations.push({
+        seq: e.seq,
+        stageId: e.stage_id || "",
+        changed: p.changed || [],
+        added: p.added || [],
+        removed: p.removed || [],
+        status_changed: p.status_changed || []
+      });
+    } else if (t === "permission.denied") {
+      view.readonly.denied++;
+    } else if (t === "mustfix.parsed") {
+      view.mustfix.parsed++;
+    } else if (t === "mustfix.ids_generated") {
+      var gen = p.generated || p.ids || [];
+      for (var g = 0; g < gen.length; g++) { view.mustfix.generated.push(String(gen[g])); }
+    } else if (t === "mustfix.responded") {
+      view.mustfix.responded.push({ seq: e.seq, stageId: e.stage_id || "", items: p.items || p.responses || [] });
+    } else if (t === "mustfix.verified") {
+      view.mustfix.verified.push({ seq: e.seq, stageId: e.stage_id || "", items: p.items || p.verdicts || [] });
+    } else if (t === "mustfix.gate.passed" || t === "mustfix.gate.blocked") {
+      view.mustfix.gates.push({
+        seq: e.seq,
+        ok: (t === "mustfix.gate.passed"),
+        open: p.open || [],
+        unanswered: p.unanswered || [],
+        reason: p.reason ? String(p.reason) : ""
+      });
+    } else if (t === "failure.classified" || t === "run.rejected" || t === "preflight.blocked") {
+      view.failures.push({
+        seq: e.seq,
+        type: t,
+        category: p.category ? String(p.category) : "",
+        action: p.action ? String(p.action) : "",
+        retryable: (p.retryable === true),
+        terminal: p.terminal ? String(p.terminal) : "",
+        unknown: (p.unknown === true),
+        reason: p.reason ? String(p.reason) : (p.message ? String(p.message) : ""),
+        blocked: p.blocked || []
+      });
+    } else if (t.indexOf("command.") === 0 || t === "approval.granted" || t === "approval.denied") {
+      var cid = p.command_id ? String(p.command_id) : "";
+      if (t === "approval.granted" || t === "approval.denied") {
+        var c0 = ensureCommand(cid);
+        if (c0) {
+          c0.approvals.push({
+            seq: e.seq,
+            granted: (t === "approval.granted"),
+            approvalId: p.approval_id ? String(p.approval_id) : "",
+            approver: p.approver || e.actor || null,
+            actionHash: p.action_hash ? String(p.action_hash) : "",
+            expectedRevision: p.expected_revision ? String(p.expected_revision) : "",
+            reason: p.reason ? String(p.reason) : ""
+          });
+        }
+      } else if (cid) {
+        var c1 = ensureCommand(cid);
+        var cst = t.slice(8);
+        if (t === "command.proposed") {
+          c1.type = p.type ? String(p.type) : c1.type;
+          c1.risk = p.risk ? String(p.risk) : c1.risk;
+          c1.target = p.target || c1.target;
+          c1.requester = p.requester || c1.requester;
+          c1.dryRun = (p.dry_run === true);
+          c1.reason = p.reason ? String(p.reason) : c1.reason;
+          c1.actionHash = p.action_hash ? String(p.action_hash) : c1.actionHash;
+          c1.expectedRevision = p.expected_revision ? String(p.expected_revision) : c1.expectedRevision;
+          c1.paramsKeys = p.params_keys || c1.paramsKeys;
+          c1.state = "proposed";
+        } else {
+          c1.state = p.to_state ? String(p.to_state) : cst;
+          if (p.result !== undefined) { c1.result = p.result; }
+          if (p.error !== undefined) { c1.error = p.error; }
+        }
+        if (p.run_id) { c1.runId = String(p.run_id); }
+        else if (e.run_id && !c1.runId) { c1.runId = String(e.run_id); }
+        c1.history.push({ seq: e.seq, state: c1.state, event: cst, reason: p.reason ? String(p.reason) : "", ts: e.ts });
+      }
+    } else if (t === "run.cancel_requested") {
+      view.cancelRequests.push({
+        seq: e.seq,
+        runId: e.run_id ? String(e.run_id) : "",
+        reason: p.reason ? String(p.reason) : ""
+      });
+    } else if (t === "run.cancel_not_effective") {
+      view.cancelNotEffective.push({
+        seq: e.seq,
+        runId: e.run_id ? String(e.run_id) : "",
+        stageId: e.stage_id ? String(e.stage_id) : "",
+        attemptId: e.attempt_id ? String(e.attempt_id) : "",
+        turnStatus: p.turn_status ? String(p.turn_status) : ""
+      });
+    } else if (t.indexOf("assistant.") === 0) {
+      var asst = view.assistant;
+      var sid = p.session_id ? String(p.session_id) : (e.agent_id ? String(e.agent_id) : "");
+      if (t === "assistant.session.started" || t === "assistant.session.ended") {
+        if (sid) {
+          var sess = asst.sessions[sid];
+          if (!sess) { sess = asst.sessions[sid] = { id: sid, name: "", state: "", startedSeq: null, endedSeq: null }; }
+          if (p.name) { sess.name = String(p.name); }
+          if (t === "assistant.session.started") { sess.state = "started"; sess.startedSeq = e.seq; }
+          else { sess.state = "ended"; sess.endedSeq = e.seq; }
+        }
+      } else if (t === "assistant.tool.called") {
+        asst.toolCalls++;
+      } else if (t === "assistant.tool.denied") {
+        asst.denied++;
+        asst.deniedItems.push({
+          seq: e.seq,
+          title: p.title ? String(p.title) : "",
+          reason: p.reason ? String(p.reason) : ""
+        });
+      } else if (t === "assistant.command.proposed") {
+        asst.proposed.push({
+          seq: e.seq,
+          commandId: p.command_id ? String(p.command_id) : "",
+          type: p.type ? String(p.type) : "",
+          risk: p.risk ? String(p.risk) : "",
+          nextStep: p.next_step ? String(p.next_step) : ""
+        });
+      }
+    } else if (t.indexOf("agent.guidance.") === 0) {
+      var gd = view.guidance;
+      var gkind = t.slice("agent.guidance.".length);
+      if (gd.counts[gkind] !== undefined) { gd.counts[gkind]++; }
+      var gids = [];
+      if (p.guidance_id) { gids.push(String(p.guidance_id)); }
+      if (p.guidance_ids && p.guidance_ids.length) {
+        for (var gi = 0; gi < p.guidance_ids.length; gi++) { gids.push(String(p.guidance_ids[gi])); }
+      }
+      for (var gj = 0; gj < gids.length; gj++) {
+        var gid = gids[gj];
+        var gitem = gd.items[gid];
+        if (!gitem) {
+          gitem = gd.items[gid] = {
+            id: gid, runId: "", stageId: "", state: "", createdBy: "",
+            textLength: null, injectedStageId: "", reason: ""
+          };
+        }
+        if (p.run_id) { gitem.runId = String(p.run_id); }
+        else if (e.run_id && !gitem.runId) { gitem.runId = String(e.run_id); }
+        if (p.stage_id) { gitem.stageId = String(p.stage_id); }
+        if (p.created_by) { gitem.createdBy = String(p.created_by); }
+        if (typeof p.text_length === "number") { gitem.textLength = p.text_length; }
+        if (p.injected_stage_id) { gitem.injectedStageId = String(p.injected_stage_id); }
+        if (p.reason) { gitem.reason = String(p.reason); }
+        gitem.state = gkind;
+      }
+    } else if (t.indexOf("provider.") === 0) {
+      var pv = view.provider;
+      if (t === "provider.gate.checked") {
+        pv.gateChecks.push({
+          seq: e.seq,
+          harness: p.harness ? String(p.harness) : "",
+          provider: p.provider ? String(p.provider) : "",
+          model: p.model ? String(p.model) : "",
+          passed: p.passed === true,
+          missing: (p.missing && p.missing.length) ? p.missing.map(String) : [],
+          evidencePath: p.evidence_path ? String(p.evidence_path) : ""
+        });
+      } else if (t === "provider.exhausted") {
+        pv.exhausted.push({
+          seq: e.seq,
+          runId: e.run_id ? String(e.run_id) : (p.run_id ? String(p.run_id) : ""),
+          stageId: e.stage_id ? String(e.stage_id) : "",
+          attemptId: e.attempt_id ? String(e.attempt_id) : "",
+          harness: p.harness ? String(p.harness) : "",
+          provider: p.provider ? String(p.provider) : "",
+          model: p.model ? String(p.model) : "",
+          reason: p.reason ? String(p.reason) : ""
+        });
+      } else if (t === "provider.switched") {
+        pv.switched.push({
+          seq: e.seq,
+          role: p.role ? String(p.role) : "",
+          fromProvider: providerLabel(p.from !== undefined ? p.from : p.from_provider),
+          toProvider: providerLabel(p.to !== undefined ? p.to : p.to_provider),
+          reason: p.reason ? String(p.reason) : "",
+          humanConfirmed: (p.confirmed === true) || (p.human_confirmed === true),
+          commandId: p.command_id ? String(p.command_id) : "",
+          impact: p.impact ? String(p.impact) : ""
+        });
+      }
+    } else if (t.indexOf("outbox.") === 0) {
+      var kind = t.slice(7);
+      if (view.outbox.counts[kind] !== undefined) { view.outbox.counts[kind]++; }
+      var opId = p.op_id ? String(p.op_id) : "";
+      if (opId) {
+        var op = view.outbox.ops[opId];
+        if (!op) { op = view.outbox.ops[opId] = { op_id: opId, state: "", kind: p.kind ? String(p.kind) : "", attempts: 0, lastError: "" }; }
+        op.state = kind;
+        if (typeof p.attempts === "number") { op.attempts = p.attempts; }
+        if (p.last_error) { op.lastError = String(p.last_error); }
+        if (p.receipt) { op.receipt = String(p.receipt); }
+      }
+    }
+  }
+  var stageIds = Object.keys(view.stages);
+  for (var si = 0; si < stageIds.length; si++) {
+    var st = view.stages[stageIds[si]];
+    var run = ensureRun(st.runId);
+    if (run && run.stageIds.indexOf(st.id) < 0) { run.stageIds.push(st.id); }
+  }
+  var attemptIds = Object.keys(view.attempts);
+  for (var ai = 0; ai < attemptIds.length; ai++) {
+    var at = view.attempts[attemptIds[ai]];
+    var stg = ensureStage(at.stageId, "");
+    if (stg && stg.attemptIds.indexOf(at.id) < 0) { stg.attemptIds.push(at.id); }
+  }
+  return view;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    parseEvents: parseEvents,
+    analyze: analyze,
+    isErrorEvent: isErrorEvent,
+    summarize: summarize,
+    actorLabel: actorLabel,
+    typeLabel: typeLabel,
+    buildRunView: buildRunView
+  };
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var PAGE = 300;
+    var state = { all: [], shown: 0, analysis: null, view: null };
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function show(id, on) { $(id).hidden = !on; }
+
+    function typeList(types) {
+      var names = Object.keys(types);
+      names.sort(function (a, b) { return types[b] - types[a] || (a < b ? -1 : a > b ? 1 : 0); });
+      return names;
+    }
+
+    function barsSvg(items, maxCount) {
+      if (!items.length) { return '<p class="muted">没有事件。</p>'; }
+      var rowH = 24;
+      var h = items.length * rowH;
+      var out = '<svg viewBox="0 0 460 ' + h + '" width="460" height="' + h + '" role="img" aria-label="事件类型分布">';
+      for (var i = 0; i < items.length; i++) {
+        var y = i * rowH;
+        var label = items[i].type;
+        if (label.length > 26) { label = label.slice(0, 25) + "…"; }
+        var bw = Math.max(2, Math.round(200 * items[i].count / maxCount));
+        out += '<text x="0" y="' + (y + 16) + '" font-size="12.5" fill="#2b2a27">' + esc(label) + '</text>';
+        out += '<rect x="200" y="' + (y + 5) + '" width="' + bw + '" height="13" rx="2" fill="#2f6f5e"/>';
+        out += '<text x="' + (208 + bw) + '" y="' + (y + 16) + '" font-size="12.5" fill="#6f6a60">' + items[i].count + '</text>';
+      }
+      out += '</svg>';
+      return out;
+    }
+
+    function tile(k, v, small) {
+      return '<div class="tile"><div class="k">' + esc(k) + '</div><div class="v' + (small ? " small" : "") + '">' + esc(v) + '</div></div>';
+    }
+
+    function spanText(a) {
+      if (!a.firstTs || !a.lastTs) { return "无时间戳"; }
+      if (a.firstTs === a.lastTs) { return a.firstTs; }
+      return a.firstTs + " → " + a.lastTs;
+    }
+
+    function badgeFor(state) {
+      var s = String(state || "");
+      if (s === "succeeded" || s === "ended" || s === "completed" || s === "ack" || s === "closed") { return "badge ok"; }
+      if (s === "failed" || s === "blocked" || s === "error" || s === "sync_unknown" || s === "rejected") { return "badge bad"; }
+      if (s === "gating" || s === "retry_wait" || s === "waiting_human" || s === "open" || s === "pending") { return "badge warn"; }
+      return "badge";
+    }
+
+    function chipsHtml(states) {
+      if (!states || !states.length) { return '<span class="muted">没有状态事件</span>'; }
+      var out = '<div class="chips">';
+      for (var i = 0; i < states.length; i++) {
+        var st = states[i];
+        if (i === 0 && st.from) {
+          out += '<span class="chip">' + esc(st.from) + '</span><span class="arrow">→</span>';
+        }
+        var cls = "chip";
+        if (i === states.length - 1) { cls += " last"; }
+        if (st.to === "failed" || st.to === "blocked") { cls = "chip bad"; }
+        out += '<span class="' + cls + '">' + esc(st.to || "?") + '</span>';
+        if (i < states.length - 1) { out += '<span class="arrow">→</span>'; }
+      }
+      out += '</div>';
+      return out;
+    }
+
+    function renderRunView() {
+      var v = state.view;
+      var runIds = Object.keys(v.runs);
+      if (!runIds.length) { show("runCard", false); return; }
+      show("runCard", true);
+      var html = "";
+      if (v.flow) {
+        html += '<p class="muted">工作流：' + esc(v.flow.workflow_name || v.flow.workflow_id || "") +
+          (v.flow.workflow_version ? "（版本 " + esc(v.flow.workflow_version) + "）" : "") + "</p>";
+      }
+      for (var i = 0; i < runIds.length; i++) {
+        var run = v.runs[runIds[i]];
+        html += '<div class="stage">';
+        html += '<div class="stage-head"><span class="mono">' + esc(run.id) + '</span>' +
+          '<span class="' + badgeFor(run.state) + '">' + esc(run.state || "未知") + '</span></div>';
+        html += chipsHtml(run.states);
+        if (run.states.length && run.states[run.states.length - 1].reason) {
+          html += '<p class="muted" style="margin-top:8px">最后一条原因：' + esc(run.states[run.states.length - 1].reason) + '</p>';
+        }
+        for (var s = 0; s < run.stageIds.length; s++) {
+          var st = v.stages[run.stageIds[s]];
+          if (!st) { continue; }
+          html += '<div class="stage" style="background:#ffffff">';
+          html += '<div class="stage-head">' +
+            '<span class="mono">' + esc(st.nodeId || st.id) + '</span>' +
+            '<span class="' + badgeFor(st.state) + '">' + esc(st.state || "未知") + '</span>' +
+            (st.role ? '<span class="badge">角色 ' + esc(st.role) + '</span>' : "") +
+            (st.mode ? '<span class="badge">模式 ' + esc(st.mode) + '</span>' : "") +
+            (st.harness ? '<span class="badge">' + esc(st.harness) + (st.model ? " · " + esc(st.model) : "") + '</span>' : "") +
+            '</div>';
+          html += chipsHtml(st.states);
+          for (var a = 0; a < st.attemptIds.length; a++) {
+            var at = v.attempts[st.attemptIds[a]];
+            if (!at) { continue; }
+            html += '<p class="muted" style="margin-top:8px">Attempt <span class="mono">' + esc(at.id) + '</span> ' +
+              '<span class="' + badgeFor(at.state) + '">' + esc(at.state || "未知") + '</span>' +
+              (at.endReason ? ' 结束原因 <span class="mono">' + esc(at.endReason) + '</span>' : "") + "</p>";
+            html += chipsHtml(at.states);
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+      $("runView").innerHTML = html;
+    }
+
+    function renderArtifacts() {
+      var v = state.view;
+      var ids = Object.keys(v.artifacts);
+      if (!ids.length && !v.rejected.length) { show("artCard", false); return; }
+      show("artCard", true);
+      var html = "";
+      if (ids.length) {
+        html += '<table class="art"><thead><tr><th>产物</th><th>类型</th><th>sha256</th><th>字节</th><th>上游</th></tr></thead><tbody>';
+        ids.sort(function (a, b) { return (v.artifacts[a].seq || 0) - (v.artifacts[b].seq || 0); });
+        for (var i = 0; i < ids.length; i++) {
+          var art = v.artifacts[ids[i]];
+          var shortHash = art.sha256 ? art.sha256.slice(0, 12) + "…" : "—";
+          var up = (art.upstream && art.upstream.length) ? art.upstream.map(function (u) { return String(u).slice(0, 10) + "…"; }).join("、") : "—";
+          html += '<tr><td><span class="mono">' + esc(art.name || art.artifact_id) + '</span><br><span class="muted mono">' + esc(art.artifact_id) + '</span></td>' +
+            '<td>' + esc(art.kind || "—") + '</td>' +
+            '<td class="mono" title="' + esc(art.sha256) + '">' + esc(shortHash) + '</td>' +
+            '<td class="num">' + esc(art.bytes === null ? "—" : String(art.bytes)) + '</td>' +
+            '<td class="mono">' + esc(up) + '</td></tr>';
+        }
+        html += '</tbody></table>';
+      }
+      if (v.rejected.length) {
+        html += '<div class="note bad"><b>有 ' + v.rejected.length + ' 次产物被拒：</b><ul class="list">';
+        for (var r = 0; r < v.rejected.length; r++) {
+          var rj = v.rejected[r];
+          var msg = (rj.error && (rj.error.message || rj.error.category)) ? String(rj.error.message || rj.error.category) : "（没有错误信息）";
+          html += '<li>#' + esc(rj.seq) + " " + esc(rj.nodeId || rj.stageId || "") + "：" + esc(msg) + '</li>';
+        }
+        html += '</ul></div>';
+      }
+      $("artView").innerHTML = html;
+    }
+
+    function renderReadonly() {
+      var ro = state.view.readonly;
+      var has = ro.snapshots || ro.compared || ro.modeLocks.length || ro.violations.length || ro.denied;
+      if (!has) { show("roCard", false); return; }
+      show("roCard", true);
+      var level = ro.level || "audit-readonly";
+      var html = '<p><span class="badge ok">' + esc(level) + '</span> ' +
+        '<span class="muted">尽力阻止、事后检测；不是安全边界。</span></p>';
+      html += '<p class="muted" style="margin-top:8px">快照 ' + ro.snapshots + ' 次，比对 ' + ro.compared +
+        ' 次，权限请求被拒 ' + ro.denied + ' 次。</p>';
+      if (ro.skipped && ro.skipped.length) {
+        html += '<div class="note warn"><b>有 ' + ro.skipped.length + ' 个大文件只记了大小，没算内容摘要：</b><ul class="list">';
+        for (var k = 0; k < ro.skipped.length && k < 12; k++) { html += '<li class="mono">' + esc(String(ro.skipped[k])) + '</li>'; }
+        html += '</ul></div>';
+      }
+      for (var i = 0; i < ro.modeLocks.length; i++) {
+        var ml = ro.modeLocks[i];
+        if (ml.supported) {
+          html += '<div class="note">模式锁已生效（模式 ' + esc(ml.mode || "—") + '）。</div>';
+        } else {
+          html += '<div class="note warn"><b>模式锁没锁上：</b>' + esc(ml.reason || "原因未记录") +
+            '。这一层缺了，只读靠权限裁决与快照比对两层撑着。</div>';
+        }
+      }
+      if (ro.violations.length) {
+        html += '<div class="note bad"><b>只读阶段被改动了 ' + ro.violations.length + ' 次（平台不自动还原）：</b><ul class="list">';
+        for (var v = 0; v < ro.violations.length; v++) {
+          var vi = ro.violations[v];
+          var items = [].concat(vi.changed || [], vi.added || [], vi.removed || []);
+          var names = items.map(function (x) { return (x && x.path) ? String(x.path) : String(x); });
+          html += '<li>#' + esc(vi.seq) + " " + esc(names.slice(0, 8).join("、")) + (names.length > 8 ? " 等 " + names.length + " 项" : "") + '</li>';
+        }
+        html += '</ul></div>';
+      }
+      $("roView").innerHTML = html;
+    }
+
+    function renderMustfix() {
+      var mf = state.view.mustfix;
+      var has = mf.parsed || mf.generated.length || mf.responded.length || mf.verified.length || mf.gates.length;
+      if (!has) { show("mfCard", false); return; }
+      show("mfCard", true);
+      var html = '<p class="muted">评审解析 ' + mf.parsed + ' 次；平台补编号 ' + mf.generated.length +
+        ' 条；修复回应 ' + mf.responded.length + ' 次；验证判定 ' + mf.verified.length + ' 次。</p>';
+      if (mf.generated.length) {
+        html += '<div class="note warn"><b>评审没给编号，平台补了这些（需要评审确认）：</b><ul class="list">';
+        for (var g = 0; g < mf.generated.length; g++) { html += '<li class="mono">' + esc(mf.generated[g]) + '</li>'; }
+        html += '</ul></div>';
+      }
+      for (var i = 0; i < mf.gates.length; i++) {
+        var gate = mf.gates[i];
+        if (gate.ok) {
+          html += '<div class="note">mustFix 门禁通过（#' + esc(gate.seq) + '）。</div>';
+        } else {
+          html += '<div class="note bad"><b>mustFix 门禁拦下（#' + esc(gate.seq) + '）：</b>' + esc(gate.reason || "") +
+            '<ul class="list">';
+          var open = gate.open || [];
+          var un = gate.unanswered || [];
+          for (var o = 0; o < open.length; o++) { html += '<li>未闭环：<span class="mono">' + esc(String(open[o])) + '</span></li>'; }
+          for (var u = 0; u < un.length; u++) { html += '<li>没回应：<span class="mono">' + esc(String(un[u])) + '</span></li>'; }
+          html += '</ul></div>';
+        }
+      }
+      $("mfView").innerHTML = html;
+    }
+
+    function renderFailures() {
+      var list = state.view.failures;
+      if (!list.length) { show("failCard", false); return; }
+      show("failCard", true);
+      var html = '<ul class="list">';
+      for (var i = 0; i < list.length; i++) {
+        var f = list[i];
+        html += '<li>#' + esc(f.seq) + " <span class=\"mono\">" + esc(f.type) + "</span>" +
+          (f.category ? ' 类别 <span class="mono">' + esc(f.category) + '</span>' : "") +
+          (f.action ? ' 动作 <span class="mono">' + esc(f.action) + '</span>' : "") +
+          (f.terminal ? ' 终态 <span class="' + badgeFor(f.terminal) + '">' + esc(f.terminal) + '</span>' : "") +
+          (f.retryable ? ' <span class="badge warn">可重试</span>' : "") +
+          (f.unknown ? ' <span class="badge bad">未归类</span>' : "") +
+          (f.reason ? '<br><span class="muted">' + esc(f.reason) + '</span>' : "") +
+          (f.blocked && f.blocked.length ? '<br><span class="muted">拦住的原因：' + esc(f.blocked.join("、")) + '</span>' : "") +
+          '</li>';
+      }
+      html += '</ul>';
+      $("failView").innerHTML = html;
+    }
+
+    function renderOutbox() {
+      var ob = state.view.outbox;
+      var ids = Object.keys(ob.ops);
+      if (!ids.length && !ob.counts.enqueued) { show("obCard", false); return; }
+      show("obCard", true);
+      var html = '<p class="muted">入队 ' + ob.counts.enqueued + '，已发 ' + ob.counts.sent +
+        '，收到回执 ' + ob.counts.ack + '，状态不明 ' + ob.counts.sync_unknown +
+        '，失败 ' + ob.counts.failed + '。</p>';
+      if (ob.counts.sync_unknown) {
+        html += '<div class="note bad"><b>有 ' + ob.counts.sync_unknown +
+          ' 条同步状态不明：</b>超时不等于没提交，平台不会盲目重发，要先查回执。</div>';
+      }
+      if (ids.length) {
+        html += '<table class="art"><thead><tr><th>操作</th><th>类型</th><th>状态</th><th>尝试次数</th></tr></thead><tbody>';
+        for (var i = 0; i < ids.length; i++) {
+          var op = ob.ops[ids[i]];
+          html += '<tr><td class="mono">' + esc(op.op_id) + '</td><td>' + esc(op.kind || "—") + '</td>' +
+            '<td><span class="' + badgeFor(op.state) + '">' + esc(op.state) + '</span></td>' +
+            '<td class="num">' + esc(String(op.attempts)) + '</td></tr>';
+        }
+        html += '</tbody></table>';
+      }
+      $("obView").innerHTML = html;
+    }
+
+    function cmdBadge(state) {
+      var s = String(state || "");
+      if (s === "executed") { return "badge ok"; }
+      if (s === "failed" || s === "rejected" || s === "conflict" || s === "expired") { return "badge bad"; }
+      if (s === "proposed" || s === "approved" || s === "executing") { return "badge warn"; }
+      return "badge";
+    }
+
+    function renderCommands() {
+      var v = state.view;
+      var ids = Object.keys(v.commands || {});
+      var cancels = v.cancelRequests || [];
+      var notEff = v.cancelNotEffective || [];
+      if (!ids.length && !cancels.length && !notEff.length) { show("cmdCard", false); return; }
+      show("cmdCard", true);
+      var waiting = 0, bad = 0, done = 0;
+      for (var n = 0; n < ids.length; n++) {
+        var cc = v.commands[ids[n]];
+        if (cc.state === "proposed" && cc.risk === "L2") { waiting++; }
+        if (cc.state === "rejected" || cc.state === "conflict" || cc.state === "expired" || cc.state === "failed") { bad++; }
+        if (cc.state === "executed") { done++; }
+      }
+      var html = '<p class="muted">命令 ' + ids.length + " 条：已执行 " + done + "，等人类批准 " + waiting +
+        "，被拒／冲突／过期／失败 " + bad + "。</p>";
+      for (var i = 0; i < ids.length; i++) {
+        var cmd = v.commands[ids[i]];
+        var target = cmd.target ? ((cmd.target.kind || "?") + ":" + (cmd.target.id || "")) : "—";
+        html += '<div class="stage">';
+        html += '<div class="stage-head"><span class="mono">' + esc(cmd.id) + "</span>" +
+          (cmd.type ? '<span class="badge">' + esc(cmd.type) + "</span>" : "") +
+          (cmd.risk ? '<span class="badge' + (cmd.risk === "L2" ? " warn" : "") + '">' + esc(cmd.risk) + "</span>" : "") +
+          (cmd.dryRun ? '<span class="badge">dry-run</span>' : "") +
+          '<span class="' + cmdBadge(cmd.state) + '">' + esc(cmd.state || "未知") + "</span></div>";
+        html += '<p class="muted" style="margin-top:6px">目标 <span class="mono">' + esc(target) + "</span>" +
+          (cmd.requester ? "　发起 " + esc((cmd.requester.type || "") + ":" + (cmd.requester.id || "")) : "") +
+          (cmd.expectedRevision ? '　绑定 revision <span class="mono">' + esc(String(cmd.expectedRevision).slice(0, 19)) + "…</span>" : "") +
+          "</p>";
+        if (cmd.history.length) {
+          html += '<div class="chips">';
+          for (var h = 0; h < cmd.history.length; h++) {
+            var hs = cmd.history[h];
+            var kind = hs.event || hs.state;
+            var cls = "chip" + (h === cmd.history.length - 1 ? " last" : "");
+            if (kind === "denied" || kind === "failed" || kind === "conflict" || kind === "expired") { cls = "chip bad"; }
+            html += '<span class="' + cls + '">' + esc(kind) + "</span>";
+            if (h < cmd.history.length - 1) { html += '<span class="arrow">→</span>'; }
+          }
+          html += "</div>";
+        }
+        if (cmd.reason) { html += '<p class="muted" style="margin-top:8px">理由：' + esc(cmd.reason) + "</p>"; }
+        var lastReason = cmd.history.length ? cmd.history[cmd.history.length - 1].reason : "";
+        if (lastReason && lastReason !== cmd.reason) {
+          html += '<p class="muted" style="margin-top:4px">最后一条原因：' + esc(lastReason) + "</p>";
+        }
+        for (var a = 0; a < cmd.approvals.length; a++) {
+          var ap = cmd.approvals[a];
+          var who = ap.approver ? ((ap.approver.type || "") + ":" + (ap.approver.id || "")) : "(未记录)";
+          if (ap.granted) {
+            html += '<div class="note">人类批准（#' + esc(ap.seq) + "）：" + esc(who) +
+              (ap.approvalId ? '　<span class="mono">' + esc(ap.approvalId) + "</span>" : "") + "</div>";
+          } else {
+            html += '<div class="note bad"><b>批准被拒（#' + esc(ap.seq) + "）：</b>" + esc(who) +
+              (ap.reason ? "　" + esc(ap.reason) : "") + "</div>";
+          }
+        }
+        if (cmd.risk === "L2" && cmd.state === "proposed" && !cmd.approvals.length) {
+          html += '<div class="note warn"><b>这条是 L2 命令，还没有人类批准，不能执行。</b></div>';
+        }
+        if (cmd.error) {
+          var em = (cmd.error && (cmd.error.message || cmd.error.category))
+            ? String(cmd.error.message || cmd.error.category) : JSON.stringify(cmd.error);
+          html += '<div class="note bad"><b>执行失败：</b>' + esc(em) + "</div>";
+        }
+        html += "</div>";
+      }
+      if (cancels.length) {
+        html += '<div class="note"><b>登记了 ' + cancels.length +
+          " 次取消请求：</b>命令 executed 只表示请求已登记，不代表已经取消。<ul class=\"list\">";
+        for (var r = 0; r < cancels.length; r++) {
+          var cr = cancels[r];
+          html += "<li>#" + esc(cr.seq) + ' <span class="mono">' + esc(cr.runId || "—") + "</span>" +
+            (cr.reason ? "：" + esc(cr.reason) : "") + "</li>";
+        }
+        html += "</ul></div>";
+      }
+      if (notEff.length) {
+        html += '<div class="note bad"><b>有 ' + notEff.length +
+          " 次取消没生效：</b>请求发出后这一轮仍以 completed 结束，平台不会假装取消成功。<ul class=\"list\">";
+        for (var q = 0; q < notEff.length; q++) {
+          var cn = notEff[q];
+          html += "<li>#" + esc(cn.seq) + ' run <span class="mono">' + esc(cn.runId || "—") + "</span>" +
+            (cn.stageId ? ' stage <span class="mono">' + esc(cn.stageId) + "</span>" : "") +
+            (cn.turnStatus ? " 本轮结局 " + esc(cn.turnStatus) : "") + "</li>";
+        }
+        html += "</ul></div>";
+      }
+      $("cmdView").innerHTML = html;
+    }
+
+    function renderAssistant() {
+      var v = state.view;
+      var asst = v.assistant || { sessions: {}, toolCalls: 0, denied: 0, deniedItems: [], proposed: [] };
+      var g = v.guidance || { items: {}, counts: { queued: 0, injected: 0, rejected: 0 } };
+      var sids = Object.keys(asst.sessions || {});
+      var gids = Object.keys(g.items || {});
+      if (!sids.length && !asst.toolCalls && !asst.denied && !asst.proposed.length && !gids.length) {
+        show("astCard", false); return;
+      }
+      show("astCard", true);
+      var html = '<p class="muted">助手会话 ' + sids.length + " 个；只读工具调用 " + asst.toolCalls +
+        " 次；被拒 " + asst.denied + " 次；提议命令 " + asst.proposed.length + " 条。</p>";
+      for (var i = 0; i < sids.length; i++) {
+        var s = asst.sessions[sids[i]];
+        html += '<div class="stage"><div class="stage-head"><span class="mono">' + esc(s.id) + "</span>" +
+          (s.name ? '<span class="badge">' + esc(s.name) + "</span>" : "") +
+          '<span class="' + (s.state === "ended" ? "badge" : "badge warn") + '">' + esc(s.state || "未知") + "</span></div></div>";
+      }
+      for (var j = 0; j < asst.proposed.length; j++) {
+        var pr = asst.proposed[j];
+        html += '<div class="note">助手提议（#' + esc(String(pr.seq)) + "）" +
+          (pr.type ? " " + esc(pr.type) : "") + (pr.risk ? " " + esc(pr.risk) : "") +
+          (pr.nextStep ? "　下一步：" + esc(pr.nextStep) : "") + "</div>";
+      }
+      for (var d = 0; d < asst.deniedItems.length; d++) {
+        var dn = asst.deniedItems[d];
+        html += '<div class="note">助手工具被拒（#' + esc(String(dn.seq)) + "）" +
+          (dn.title ? " " + esc(dn.title) : "") + (dn.reason ? "：" + esc(dn.reason) : "") + "</div>";
+      }
+      if (gids.length) {
+        html += '<p class="muted" style="margin-top:10px">指导 ' + gids.length + " 条：已排队 " + (g.counts.queued || 0) +
+          "，已注入 " + (g.counts.injected || 0) + "，已作废 " + (g.counts.rejected || 0) + "。</p>";
+        for (var k = 0; k < gids.length; k++) {
+          var it = g.items[gids[k]];
+          var cls = it.state === "injected" ? "badge ok" : (it.state === "rejected" ? "badge bad" : "badge warn");
+          html += '<div class="stage"><div class="stage-head"><span class="mono">' + esc(it.id) + "</span>" +
+            '<span class="' + cls + '">' + esc(it.state || "未知") + "</span></div>" +
+            '<p class="muted" style="margin-top:6px">run <span class="mono">' + esc(it.runId || "—") + "</span>" +
+            (it.stageId ? '　目标阶段 <span class="mono">' + esc(it.stageId) + "</span>" : "　目标：下一个阶段") +
+            (it.injectedStageId ? '　注入到 <span class="mono">' + esc(it.injectedStageId) + "</span>" : "") +
+            (it.textLength !== null ? "　文本 " + esc(String(it.textLength)) + " 字符" : "") +
+            (it.reason ? "　原因：" + esc(it.reason) : "") + "</p></div>";
+        }
+      }
+      $("astView").innerHTML = html;
+    }
+
+    function renderProvider() {
+      var v = state.view;
+      var pv = v.provider || { gateChecks: [], exhausted: [], switched: [] };
+      if (!pv.gateChecks.length && !pv.exhausted.length && !pv.switched.length) {
+        show("prvCard", false); return;
+      }
+      show("prvCard", true);
+      var html = '<p class="muted">四道闸判定 ' + pv.gateChecks.length + " 次；额度耗尽 " + pv.exhausted.length +
+        " 次；切换 " + pv.switched.length + " 次。</p>";
+      for (var i = 0; i < pv.gateChecks.length; i++) {
+        var g = pv.gateChecks[i];
+        html += '<div class="stage"><div class="stage-head"><span class="mono">' + esc(g.harness || "—") + "/" +
+          esc(g.provider || "—") + "</span>" +
+          (g.model ? '<span class="badge">' + esc(g.model) + "</span>" : "") +
+          '<span class="' + (g.passed ? "badge ok" : "badge bad") + '">' +
+          (g.passed ? "四闸全过" : ("缺 " + g.missing.length + " 闸")) + "</span></div>" +
+          (g.missing.length ? '<p class="muted" style="margin-top:6px">缺：' + esc(g.missing.join("、")) + "</p>" : "") +
+          (g.evidencePath ? '<p class="muted" style="margin-top:6px">证据：<span class="mono">' + esc(g.evidencePath) + "</span></p>" : "") +
+          "</div>";
+      }
+      for (var j = 0; j < pv.exhausted.length; j++) {
+        var x = pv.exhausted[j];
+        html += '<div class="note">额度耗尽（#' + esc(String(x.seq)) + "）" +
+          (x.harness || x.provider ? " " + esc((x.harness || "—") + "/" + (x.provider || "—")) : "") +
+          (x.model ? " " + esc(x.model) : "") +
+          (x.reason ? "　原因：" + esc(x.reason) : "") +
+          (x.runId ? '　run <span class="mono">' + esc(x.runId) + "</span>" : "") + "</div>";
+      }
+      for (var k = 0; k < pv.switched.length; k++) {
+        var s = pv.switched[k];
+        html += '<div class="note">切换（#' + esc(String(s.seq)) + "）" +
+          (s.role ? " 角色 " + esc(s.role) : "") +
+          " " + esc(s.fromProvider || "—") + " → " + esc(s.toProvider || "—") +
+          (s.humanConfirmed ? "　人工已确认" : "　未经人工确认") +
+          (s.reason ? "　原因：" + esc(s.reason) : "") +
+          (s.impact ? "　影响：" + esc(s.impact) : "") + "</div>";
+      }
+      $("prvView").innerHTML = html;
+    }
+
+    function renderSummary() {
+      var a = state.analysis;
+      var seqRange = a.withSeq ? ("#" + a.minSeq + " – #" + a.maxSeq) : "无 seq";
+      $("stats").innerHTML =
+        tile("事件数", String(a.count)) +
+        tile("seq 范围", seqRange) +
+        tile("错误事件", String(a.errorCount)) +
+        tile("时间跨度", spanText(a), true);
+
+      var ok = a.monotonic && !a.duplicates.length && !a.outOfOrder.length && !a.gaps.length;
+      var icon = ok
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8c3b32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>';
+      var txt = "";
+      if (!a.withSeq) {
+        txt = "<b>这批事件没有 seq 字段</b>，无法核对顺序。";
+      } else if (ok) {
+        txt = "<b>seq 严格递增</b>，无重复、无缺口（带 seq 的事件 " + a.withSeq + " 条）。";
+      } else {
+        txt = "<b>seq 有问题</b>：";
+        var parts = [];
+        if (a.duplicates.length) { parts.push("重复 " + a.duplicates.slice(0, 8).join("、") + (a.duplicates.length > 8 ? " 等" : "")); }
+        if (a.outOfOrder.length) { parts.push("乱序 " + a.outOfOrder.length + " 处"); }
+        if (a.gaps.length) {
+          var g = a.gaps.slice(0, 6).map(function (r) { return r[0] === r[1] ? ("#" + r[0]) : ("#" + r[0] + "–#" + r[1]); });
+          parts.push("缺口 " + g.join("、") + (a.gaps.length > 6 ? " 等" : ""));
+        }
+        txt += parts.join("；") + "。";
+      }
+      var cls = ok ? "seqcheck ok" : "seqcheck bad";
+      $("seqcheck").innerHTML = '<div class="' + cls + '">' + icon + '<div class="txt">' + txt + "</div></div>";
+
+      var names = typeList(a.types);
+      var items = names.slice(0, 10).map(function (n) { return { type: n, count: a.types[n] }; });
+      var maxCount = items.length ? items[0].count : 1;
+      $("types").innerHTML = barsSvg(items, maxCount) +
+        (names.length > 10 ? '<p class="muted" style="margin-top:8px">只画前 10 类，共 ' + names.length + " 类。</p>" : "");
+
+      var opts = '<option value="">全部类型</option>';
+      for (var i = 0; i < names.length; i++) {
+        opts += '<option value="' + esc(names[i]) + '">' + esc(names[i]) + "（" + a.types[names[i]] + "）</option>";
+      }
+      $("fType").innerHTML = opts;
+
+      var actorNames = Object.keys(a.actors).sort();
+      var aopts = '<option value="">全部发起方</option>';
+      for (var j = 0; j < actorNames.length; j++) {
+        aopts += '<option value="' + esc(actorNames[j]) + '">' + esc(actorNames[j]) + "（" + a.actors[actorNames[j]] + "）</option>";
+      }
+      $("fActor").innerHTML = aopts;
+    }
+
+    function currentFilter() {
+      return {
+        type: $("fType").value,
+        actor: $("fActor").value,
+        errorOnly: $("fError").checked,
+        q: $("fSearch").value.trim().toLowerCase()
+      };
+    }
+
+    function filtered() {
+      var f = currentFilter();
+      var out = [];
+      for (var i = 0; i < state.all.length; i++) {
+        var e = state.all[i];
+        if (f.type && String(e.type || "") !== f.type) { continue; }
+        if (f.actor && actorLabel(e) !== f.actor) { continue; }
+        if (f.errorOnly && !isErrorEvent(e)) { continue; }
+        if (f.q) {
+          var hay = String(e.type || "") + " " + actorLabel(e) + " " + typeLabel(e.type);
+          try { hay += " " + JSON.stringify(e.payload || {}); } catch (err) { hay += " "; }
+          if (hay.toLowerCase().indexOf(f.q) < 0) { continue; }
+        }
+        out.push(e);
+      }
+      return out;
+    }
+
+    function cardHtml(e) {
+      var err = isErrorEvent(e);
+      var seq = typeof e.seq === "number" ? "#" + e.seq : "(无 seq)";
+      var type = e.type ? String(e.type) : "(无 type)";
+      var label = typeLabel(type);
+      var sum = summarize(e);
+      var detail = "";
+      try { detail = JSON.stringify(e, null, 2); } catch (err2) { detail = "(无法序列化)"; }
+      return '<article class="ev' + (err ? " err" : "") + '">' +
+        '<div class="ev-head">' +
+          '<span class="seq">' + esc(seq) + "</span>" +
+          '<span class="type">' + esc(type) + "</span>" +
+          (label ? '<span class="tlabel">' + esc(label) + "</span>" : "") +
+          '<span class="actor">' + esc(actorLabel(e)) + "</span>" +
+          '<span class="ts">' + esc(e.ts ? String(e.ts) : "") + "</span>" +
+        "</div>" +
+        (sum ? '<p class="sum">' + esc(sum) + "</p>" : "") +
+        '<details class="detail"><summary>看完整事件</summary><pre class="mono">' + esc(detail) + "</pre></details>" +
+      "</article>";
+    }
+
+    function renderList(reset) {
+      if (reset) { state.shown = 0; }
+      var rows = filtered();
+      var next = rows.slice(state.shown, state.shown + PAGE);
+      var html = "";
+      for (var i = 0; i < next.length; i++) { html += cardHtml(next[i]); }
+      if (reset) { $("list").innerHTML = html; } else { $("list").insertAdjacentHTML("beforeend", html); }
+      state.shown += next.length;
+      $("filterCount").textContent = "筛出 " + rows.length + " 条，已显示 " + state.shown + " 条。";
+      show("more", state.shown < rows.length);
+    }
+
+    function load(text, sourceName) {
+      var parsed = parseEvents(text);
+      state.all = parsed.events.slice().sort(function (a, b) {
+        var sa = typeof a.seq === "number" ? a.seq : 0;
+        var sb = typeof b.seq === "number" ? b.seq : 0;
+        return sa - sb;
+      });
+      state.analysis = analyze(state.all);
+      state.view = buildRunView(state.all);
+      state.shown = 0;
+      $("sourceNote").textContent = sourceName ? ("来源：" + sourceName) : "";
+      if (parsed.errors.length) {
+        var lines = parsed.errors.slice(0, 8).map(function (x) { return "第 " + x.line + " 行：" + x.message; });
+        $("parseErrors").innerHTML = "<b>有 " + parsed.errors.length + " 行解析失败，已跳过：</b><br>" + esc(lines.join("；")) +
+          (parsed.errors.length > 8 ? " 等" : "");
+        show("parseErrors", true);
+      } else {
+        show("parseErrors", false);
+      }
+      var has = state.all.length > 0;
+      show("summary", has);
+      show("dist", has);
+      show("filterCard", has);
+      show("timeline", has);
+      show("emptyState", !has);
+      if (!has) {
+        show("runCard", false); show("artCard", false); show("roCard", false);
+        show("mfCard", false); show("failCard", false); show("obCard", false);
+        show("cmdCard", false); show("astCard", false); show("prvCard", false);
+        return;
+      }
+      renderSummary();
+      renderRunView();
+      renderArtifacts();
+      renderReadonly();
+      renderMustfix();
+      renderFailures();
+      renderOutbox();
+      renderCommands();
+      renderAssistant();
+      renderProvider();
+      renderList(true);
+    }
+
+    function readFile(file) {
+      var reader = new FileReader();
+      reader.onload = function () { load(String(reader.result || ""), file.name); };
+      reader.onerror = function () { $("sourceNote").textContent = "读文件失败：" + file.name; };
+      reader.readAsText(file);
+    }
+
+    $("file").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (f) { readFile(f); }
+    });
+    var drop = $("drop");
+    drop.addEventListener("dragover", function (ev) { ev.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+    drop.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      drop.classList.remove("over");
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) { readFile(f); }
+    });
+    $("loadPaste").addEventListener("click", function () {
+      var t = $("paste").value;
+      if (t.trim()) { load(t, "粘贴内容"); }
+    });
+    $("loadSample").addEventListener("click", function () { load(SAMPLE, "内置示例"); });
+    $("fType").addEventListener("change", function () { renderList(true); });
+    $("fActor").addEventListener("change", function () { renderList(true); });
+    $("fError").addEventListener("change", function () { renderList(true); });
+    $("fSearch").addEventListener("input", function () { renderList(true); });
+    $("fReset").addEventListener("click", function () {
+      $("fType").value = "";
+      $("fActor").value = "";
+      $("fError").checked = false;
+      $("fSearch").value = "";
+      renderList(true);
+    });
+    $("more").addEventListener("click", function () { renderList(false); });
+
+    var SAMPLE = [
+      '{"event_id":"evt_01","seq":1,"ts":"2026-12-11T14:20:01.120+08:00","type":"project.initialized","run_id":"run_01","stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"baseline_commit":"a1b2c3d","dirty_paths":[]},"schema":1}',
+      '{"event_id":"evt_02","seq":2,"ts":"2026-12-11T14:20:01.480+08:00","type":"process.started","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"argv":["kimi","acp"],"cwd":"/tmp/demo"},"schema":1}',
+      '{"event_id":"evt_03","seq":3,"ts":"2026-12-11T14:20:02.005+08:00","type":"acp.initialize.completed","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"protocolVersion":1},"schema":1}',
+      '{"event_id":"evt_04","seq":4,"ts":"2026-12-11T14:20:02.310+08:00","type":"acp.session.created","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"session_id":"sess_demo"},"schema":1}',
+      '{"event_id":"evt_05","seq":5,"ts":"2026-12-11T14:20:02.400+08:00","type":"turn.started","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"summary":"发一轮提示"},"schema":1}',
+      '{"event_id":"evt_06","seq":6,"ts":"2026-12-11T14:20:05.900+08:00","type":"agent.text","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"text":"收到，这是固定回答。"},"schema":1}',
+      '{"event_id":"evt_07","seq":7,"ts":"2026-12-11T14:20:06.020+08:00","type":"turn.completed","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"stopReason":"end_turn"},"schema":1}',
+      '{"event_id":"evt_08","seq":8,"ts":"2026-12-11T14:20:06.300+08:00","type":"process.exited","run_id":"run_01","stage_id":"stg_01","attempt_id":"att_01","agent_id":"agent_kimi_01","actor":{"type":"harness","id":"kimi"},"payload":{"code":0,"signal":null,"reason":"exited"},"schema":1}',
+      '{"event_id":"evt_09","seq":9,"ts":"2026-12-11T14:21:01.100+08:00","type":"command.proposed","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"cli","id":"xu"},"payload":{"command_id":"cmd_01","type":"run.start","risk":"L2","target":{"kind":"workflow","id":"plan-review-fix"},"action_hash":"sha256:9f2c41ab77d0","expected_revision":"sha256:4a1b0c9e33f2","dry_run":false,"requester":{"type":"cli","id":"xu"},"reason":"跑一遍示例工作流","params_keys":["flow_pkg","project","data_dir","binding_path"]},"schema":1}',
+      '{"event_id":"evt_10","seq":10,"ts":"2026-12-11T14:21:01.400+08:00","type":"command.denied","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"command_id":"cmd_01","to_state":"proposed","reason":"approval_required"},"schema":1}',
+      '{"event_id":"evt_11","seq":11,"ts":"2026-12-11T14:21:20.900+08:00","type":"approval.granted","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"human","id":"xu"},"payload":{"command_id":"cmd_01","approval_id":"apv_01","action_hash":"sha256:9f2c41ab77d0","expected_revision":"sha256:4a1b0c9e33f2","approver":{"type":"human","id":"xu"}},"schema":1}',
+      '{"event_id":"evt_12","seq":12,"ts":"2026-12-11T14:21:20.950+08:00","type":"command.approved","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"human","id":"xu"},"payload":{"command_id":"cmd_01","to_state":"approved"},"schema":1}',
+      '{"event_id":"evt_13","seq":13,"ts":"2026-12-11T14:21:21.200+08:00","type":"command.executing","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"command_id":"cmd_01","to_state":"executing"},"schema":1}',
+      '{"event_id":"evt_14","seq":14,"ts":"2026-12-11T14:21:21.600+08:00","type":"command.executed","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"command_id":"cmd_01","to_state":"executed","run_id":"run_01","result":{"run_id":"run_01","started":true}},"schema":1}'
+,
+      '{"event_id":"evt_15","seq":15,"ts":"2026-12-11T14:22:15.000+08:00","type":"assistant.session.started","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"assistant","id":"assistant:platform-helper"},"payload":{"session_id":"ast_01","name":"platform-helper"},"schema":1}',
+      '{"event_id":"evt_16","seq":16,"ts":"2026-12-11T14:22:16.000+08:00","type":"assistant.tool.called","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"assistant","id":"assistant:platform-helper"},"payload":{"session_id":"ast_01","tool":"get_stage"},"schema":1}',
+      '{"event_id":"evt_17","seq":17,"ts":"2026-12-11T14:22:17.000+08:00","type":"assistant.tool.denied","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"session_id":"ast_01","title":"shell","reason":"助手没有 shell"},"schema":1}',
+      '{"event_id":"evt_18","seq":18,"ts":"2026-12-11T14:22:18.000+08:00","type":"assistant.command.proposed","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"assistant","id":"assistant:platform-helper"},"payload":{"session_id":"ast_01","command_id":"cmd_02","type":"agent.send_guidance","risk":"L2","next_step":"awaiting_human_approval"},"schema":1}',
+      '{"event_id":"evt_19","seq":19,"ts":"2026-12-11T14:22:19.000+08:00","type":"agent.guidance.queued","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"guidance_id":"gud_01","run_id":"run_01","created_by":"assistant:platform-helper","text_length":42},"schema":1}',
+      '{"event_id":"evt_20","seq":20,"ts":"2026-12-11T14:22:20.000+08:00","type":"agent.guidance.injected","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"guidance_id":"gud_01","run_id":"run_01","stage_id":"stg_02","injected_stage_id":"stg_02"},"schema":1}',
+      '{"event_id":"evt_21","seq":21,"ts":"2026-12-11T14:22:21.000+08:00","type":"assistant.session.ended","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"assistant","id":"assistant:platform-helper"},"payload":{"session_id":"ast_01"},"schema":1}',
+      '{"event_id":"evt_22","seq":22,"ts":"2026-12-11T14:23:01.000+08:00","type":"provider.gate.checked","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"platform","id":"cafe"},"payload":{"harness":"kimi","provider":"moonshot","gates":{"tool_calls":{"ok":true},"streaming":{"ok":true},"context_params":{"ok":true},"min_e2e":{"ok":false}},"missing":["min_e2e"],"passed":false,"evidence_path":"tests/probes/logs/m7/kimi-moonshot-probe.json"},"schema":1}',
+      '{"event_id":"evt_23","seq":23,"ts":"2026-12-11T14:23:20.000+08:00","type":"provider.exhausted","run_id":"run_01","stage_id":"stg_02","attempt_id":"att_02","agent_id":"agent_kimi_02","actor":{"type":"platform","id":"cafe"},"payload":{"harness":"kimi","provider":"moonshot","reason":"usage_limit"},"schema":1}',
+      '{"event_id":"evt_24","seq":24,"ts":"2026-12-11T14:24:05.000+08:00","type":"provider.switched","run_id":null,"stage_id":null,"attempt_id":null,"agent_id":null,"actor":{"type":"human","id":"xu"},"payload":{"role":"planner","from":{"harness":"kimi","provider":"moonshot"},"to":{"harness":"dsh","provider":"deepseek"},"reason":"额度耗尽","confirmed":true,"command_id":"cmd_07","impact":"已产出产物不受影响"},"schema":1}'
+    ].join("\n");
+  })();
+}
+</script>
+</body>
+</html>

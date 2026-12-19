@@ -1,0 +1,144 @@
+{
+  "category": "数学建模",
+  "featured": true,
+  "id": "multi-agent-mathematical-modeling",
+  "order": 1,
+  "source": {
+    "commit": "e081f5ea98253450edc5d192e438b73a4096061d",
+    "pipeline_version": "V6.1",
+    "repo": "https://github.com/xtr0928/Multi-agent-mathematical-modeling"
+  },
+  "status": "published",
+  "tags": [
+    "数学建模",
+    "多智能体",
+    "四模型",
+    "V6.1",
+    "mustFix",
+    "原仓库复刻"
+  ],
+  "ui": {
+    "positions": {
+      "n_delivery": {
+        "x": 2640,
+        "y": 380
+      },
+      "n_s0_parse": {
+        "x": 30,
+        "y": 330
+      },
+      "n_s15_owner_decision": {
+        "x": 610,
+        "y": 500
+      },
+      "n_s1_advisor_deepseek": {
+        "x": 320,
+        "y": 20
+      },
+      "n_s1_advisor_glm": {
+        "x": 320,
+        "y": 170
+      },
+      "n_s1_advisor_kimi": {
+        "x": 320,
+        "y": 320
+      },
+      "n_s1_advisor_qwen": {
+        "x": 320,
+        "y": 470
+      },
+      "n_s1_assumption_officer": {
+        "x": 610,
+        "y": 175
+      },
+      "n_s1_da": {
+        "x": 610,
+        "y": 330
+      },
+      "n_s1_divergence": {
+        "x": 610,
+        "y": 20
+      },
+      "n_s25_fidelity_gate": {
+        "x": 1190,
+        "y": 220
+      },
+      "n_s2_reflect": {
+        "x": 1190,
+        "y": 60
+      },
+      "n_s2_track_a": {
+        "x": 900,
+        "y": 60
+      },
+      "n_s2_track_b": {
+        "x": 900,
+        "y": 300
+      },
+      "n_s3_review_deepseek": {
+        "x": 1190,
+        "y": 400
+      },
+      "n_s3_review_glm": {
+        "x": 1480,
+        "y": 400
+      },
+      "n_s3_review_kimi": {
+        "x": 1770,
+        "y": 400
+      },
+      "n_s3_review_qwen": {
+        "x": 2060,
+        "y": 400
+      },
+      "n_s3_vote_and_repair_order": {
+        "x": 2060,
+        "y": 70
+      },
+      "n_s4_numeric_gate": {
+        "x": 1770,
+        "y": 70
+      },
+      "n_s5_assembly": {
+        "x": 1480,
+        "y": 70
+      },
+      "n_s5_visual": {
+        "x": 1190,
+        "y": 580
+      },
+      "n_s5b_detect_deepseek": {
+        "x": 1480,
+        "y": 600
+      },
+      "n_s5b_detect_glm": {
+        "x": 1770,
+        "y": 600
+      },
+      "n_s5b_detect_kimi": {
+        "x": 2060,
+        "y": 600
+      },
+      "n_s5b_detect_qwen": {
+        "x": 2350,
+        "y": 600
+      },
+      "n_s5b_union": {
+        "x": 2350,
+        "y": 70
+      },
+      "n_s6_repair": {
+        "x": 2350,
+        "y": 300
+      },
+      "n_s7_regression_gate": {
+        "x": 2640,
+        "y": 150
+      },
+      "n_s_minus_1_ingest": {
+        "x": 30,
+        "y": 60
+      }
+    }
+  }
+}

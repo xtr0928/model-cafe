@@ -1,0 +1,27 @@
+{
+  "harness": "dsh",
+  "key_present": true,
+  "key_source": "minimax_config",
+  "key_source_label": "MiniMax Code 已配置的 provider 密钥",
+  "started_at": "2026-12-15T11:35:12+0800",
+  "scratch": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-dsh-round-ae_4wrte",
+  "turn": {
+    "status": "completed",
+    "stop_reason": null,
+    "text_tail": "这个文件共有 3 行。",
+    "usage": null,
+    "error": null
+  },
+  "argv_tail": [
+    "dsh"
+  ],
+  "artifact": {
+    "exists": true,
+    "bytes": 57,
+    "sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223"
+  },
+  "mcp_log": {
+    "tools_call_count": 1,
+    "tools_list_count": 1
+  }
+}

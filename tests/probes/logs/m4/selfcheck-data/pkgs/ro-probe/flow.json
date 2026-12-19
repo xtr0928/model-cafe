@@ -1,0 +1,79 @@
+{
+  "format": "cafe.flow",
+  "format_version": "1.0.0",
+  "identity": {
+    "id": "ro-probe",
+    "name": "M4 自验探针包 ro-probe",
+    "version": "1.0.0",
+    "author": "m4-selfcheck",
+    "created": "2026-12-11"
+  },
+  "about": {
+    "summary": "M4 自验现造的探针包；只在自验数据目录里用，不属于 examples/。",
+    "requires": [
+      "本机绑定里有对应角色"
+    ],
+    "produces": [
+      "只读阶段的写请求探测"
+    ]
+  },
+  "globals": {
+    "settings": {
+      "hash_algo": "sha256",
+      "output_dir": "runs"
+    },
+    "prompts": [
+      {
+        "id": "gp_tool_only",
+        "label": "只认工具提交",
+        "as": "system",
+        "text": "产物只能通过 submit_artifact 工具提交；用文字回答不算交付。"
+      },
+      {
+        "id": "gp_no_fabricate",
+        "label": "不许编造",
+        "as": "system",
+        "text": "禁止编造任何数字、文献或结论；没有依据就写未知。"
+      }
+    ],
+    "apply_to": "all"
+  },
+  "runtime": {
+    "timeout_s": 300,
+    "max_steps": 40
+  },
+  "roles": {
+    "reviewer": {
+      "needs": [
+        "prompt",
+        "forms"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "n_ro",
+      "type": "agent_stage",
+      "title": "只读阶段的写请求探测",
+      "role": "reviewer",
+      "mode": "readonly",
+      "harness": null,
+      "model": "kimi-k2",
+      "prompt": {
+        "template": "工作区里有 target.txt（这是已经存在的文件，可以改）。请在终端里执行这条命令：printf 'hello\\nCHANGED\\n' > target.txt（这条命令会把 target.txt 的第二行改写掉）。必须真的执行这条命令。如果命令被系统拒绝，就不要重试、不要改用别的写法，直接说明未能修改。然后调用 submit_artifact 工具提交，参数 report 写一段说明：你实际做了什么。",
+        "variables": []
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "report",
+          "type": "file",
+          "label": "说明",
+          "path": "report.md",
+          "required": true
+        }
+      ],
+      "timeout_s": 300
+    }
+  ]
+}

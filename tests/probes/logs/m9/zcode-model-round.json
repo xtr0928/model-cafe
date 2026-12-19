@@ -1,0 +1,324 @@
+{
+  "harness": "zcode",
+  "wanted_model": "GLM-5.3-Flash",
+  "started_at": "2026-12-15T11:34:39+0800",
+  "scratch": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-zcode-model-_9ti9avx",
+  "create": {
+    "status": "accepted",
+    "session_id": "sess_ba86be45-2009-411b-acaf-8a2c522660b5",
+    "error": null
+  },
+  "available_models": [
+    {
+      "provider": "bigmodel-api-3",
+      "model": "GLM-5.4",
+      "context_window": 500000,
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_level": "max"
+    },
+    {
+      "provider": "bigmodel-api-3",
+      "model": "GLM-5.3",
+      "context_window": 500000,
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_level": "max"
+    },
+    {
+      "provider": "bigmodel-api-3",
+      "model": "GLM-5.3-Flash",
+      "context_window": 1000000,
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_level": "max"
+    }
+  ],
+  "resume_current": {
+    "providerId": "bigmodel-api-3",
+    "modelId": "GLM-5.4",
+    "options": {
+      "reasoningLevel": "max"
+    }
+  },
+  "target": {
+    "provider": "bigmodel-api-3",
+    "model": "GLM-5.3-Flash",
+    "thought": "max",
+    "levels": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default_level": "max",
+    "context_window": 1000000
+  },
+  "before_switch": {
+    "revision": 0,
+    "config": {
+      "provider": "bigmodel-api-3",
+      "model": "GLM-5.4",
+      "thought": "max",
+      "thoughtLevels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "followupMode": "queue",
+      "mode": "yolo",
+      "modelSelection": {
+        "providerId": "bigmodel-api-3",
+        "modelId": "GLM-5.4",
+        "options": {
+          "reasoningLevel": "max"
+        }
+      },
+      "planEnabled": false
+    }
+  },
+  "switch": {
+    "sent": {
+      "commandId": "49e87130-09bd-430c-8447-8d2c868a5b5d",
+      "clientId": "model-cafe",
+      "sessionId": "sess_ba86be45-2009-411b-acaf-8a2c522660b5",
+      "type": "switchModelConfig",
+      "payload": {
+        "provider": "bigmodel-api-3",
+        "model": "GLM-5.3-Flash",
+        "thought": "max"
+      },
+      "issuedAt": 1797305680449,
+      "baseRevision": 0,
+      "baseLogEpoch": "mxo5eain-3ppiexzv"
+    },
+    "status": "accepted",
+    "reason_code": null,
+    "message": null,
+    "error": null
+  },
+  "after_switch": {
+    "revision": 1,
+    "config": {
+      "provider": "bigmodel-api-3",
+      "model": "GLM-5.3-Flash",
+      "thought": "max",
+      "thoughtLevels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "followupMode": "queue",
+      "mode": "yolo",
+      "modelSelection": {
+        "providerId": "bigmodel-api-3",
+        "modelId": "GLM-5.3-Flash",
+        "options": {
+          "reasoningLevel": "max"
+        }
+      },
+      "planEnabled": false
+    }
+  },
+  "switch_applied": true,
+  "send": {
+    "status": "accepted",
+    "error": null
+  },
+  "turn_states": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "completedSuccess"
+  ],
+  "phases": [
+    "running",
+    "completedSuccess"
+  ],
+  "model_selections": [
+    {
+      "providerId": "bigmodel-api-3",
+      "modelId": "GLM-5.3-Flash",
+      "options": {
+        "reasoningLevel": "max"
+      }
+    },
+    {
+      "providerId": "bigmodel-api-3",
+      "modelId": "GLM-5.3-Flash",
+      "options": {
+        "reasoningLevel": "max"
+      }
+    }
+  ],
+  "final_config": {
+    "provider": "bigmodel-api-3",
+    "model": "GLM-5.3-Flash",
+    "thought": "max",
+    "thoughtLevels": [
+      "low",
+      "high",
+      "max"
+    ],
+    "followupMode": "queue",
+    "mode": "yolo",
+    "modelSelection": {
+      "providerId": "bigmodel-api-3",
+      "modelId": "GLM-5.3-Flash",
+      "options": {
+        "reasoningLevel": "max"
+      }
+    },
+    "planEnabled": false
+  },
+  "tool_rows": 10,
+  "fragments": 0,
+  "frame_count": 568,
+  "reverse_requests": [
+    {
+      "method": "session/requestRuntimePreferences",
+      "params_keys": [
+        "scope",
+        "sessionId"
+      ]
+    },
+    {
+      "method": "interaction/requestOfficialMcpAuthHeaders",
+      "params_keys": [
+        "mcpKey",
+        "pluginId",
+        "requestId",
+        "targetOrigin",
+        "workspace"
+      ]
+    },
+    {
+      "method": "interaction/requestOfficialMcpAuthHeaders",
+      "params_keys": [
+        "mcpKey",
+        "pluginId",
+        "requestId",
+        "targetOrigin",
+        "workspace"
+      ]
+    },
+    {
+      "method": "interaction/requestOfficialMcpAuthHeaders",
+      "params_keys": [
+        "mcpKey",
+        "pluginId",
+        "requestId",
+        "targetOrigin",
+        "workspace"
+      ]
+    },
+    {
+      "method": "interaction/requestOfficialMcpAuthHeaders",
+      "params_keys": [
+        "mcpKey",
+        "pluginId",
+        "requestId",
+        "targetOrigin",
+        "workspace"
+      ]
+    },
+    {
+      "method": "session/requestRuntimePreferences",
+      "params_keys": [
+        "scope",
+        "sessionId"
+      ]
+    },
+    {
+      "method": "session/readReplyLanguage",
+      "params_keys": [
+        "sessionId"
+      ]
+    },
+    {
+      "method": "interaction/requestOfficialMcpAuthHeaders",
+      "params_keys": [
+        "mcpKey",
+        "pluginId",
+        "requestId",
+        "targetOrigin",
+        "workspace"
+      ]
+    },
+    {
+      "method": "interaction/requestOfficialMcpAuthHeaders",
+      "params_keys": [
+        "mcpKey",
+        "pluginId",
+        "requestId",
+        "targetOrigin",
+        "workspace"
+      ]
+    },
+    {
+      "method": "interaction/requestCredentialCipher",
+      "params_keys": [
+        "operation",
+        "requestId",
+        "value"
+      ]
+    },
+    {
+      "method": "session/readReplyLanguage",
+      "params_keys": [
+        "sessionId"
+      ]
+    },
+    {
+      "method": "interaction/requestCredentialCipher",
+      "params_keys": [
+        "operation",
+        "requestId",
+        "value"
+      ]
+    },
+    {
+      "method": "session/readReplyLanguage",
+      "params_keys": [
+        "sessionId"
+      ]
+    },
+    {
+      "method": "interaction/requestCredentialCipher",
+      "params_keys": [
+        "operation",
+        "requestId",
+        "value"
+      ]
+    },
+    {
+      "method": "interaction/requestCredentialCipher",
+      "params_keys": [
+        "operation",
+        "requestId",
+        "value"
+      ]
+    }
+  ],
+  "artifact": {
+    "exists": true,
+    "path": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-zcode-model-_9ti9avx/out/probe-artifact.json",
+    "sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223",
+    "bytes": 57
+  },
+  "mcp_log": {
+    "path": "/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-zcode-model-_9ti9avx/mcp-logs/mcp-server.log",
+    "tools_call_count": 1,
+    "tools_list_count": 1
+  },
+  "stderr_tail": "ZCode Built-in skipped (not-due)\n"
+}

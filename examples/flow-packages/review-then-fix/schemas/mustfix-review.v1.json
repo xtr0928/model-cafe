@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mustfix-review/v1",
+  "type": "object",
+  "required": [
+    "mustFix"
+  ],
+  "properties": {
+    "mustFix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "fixed",
+              "rejected"
+            ]
+          },
+          "requirement": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

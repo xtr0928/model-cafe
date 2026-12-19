@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S3 四模型独立评审",
+  "type": "object",
+  "required": [
+    "reviewer",
+    "verdict",
+    "ranking",
+    "scores",
+    "findings",
+    "evidence_refs"
+  ],
+  "properties": {
+    "reviewer": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "needs_revision",
+        "reject"
+      ]
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scores": {
+      "type": "object"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "evidence"
+        ]
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mustFix_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "reviewer": "demo-reviewer",
+    "verdict": "needs_revision",
+    "ranking": [
+      "route_A",
+      "route_B"
+    ],
+    "scores": {
+      "route_A": 82,
+      "route_B": 77
+    },
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "title": "Q2 缺少 holdout 证据",
+        "evidence": "result_b.json"
+      }
+    ],
+    "evidence_refs": [
+      "result_a",
+      "result_b"
+    ],
+    "mustFix_candidates": [
+      {
+        "location": "paper/sections/q2",
+        "problem": "Q2 缺 holdout",
+        "requirement": "补 holdout 并登记证据"
+      }
+    ]
+  }
+}

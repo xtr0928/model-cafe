@@ -1,0 +1,48 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "art_01M9JHE40MQZ8PBEJ6TVBBP000",
+      "attempt_id": "att_01M9JHDKYMTFQRCDQY3DTVY009",
+      "bytes": 220,
+      "kind": "file",
+      "name": "report",
+      "path": "artifacts/art_01M9JHE40MQZ8PBEJ6TVBBP000/report.md",
+      "sha256": "098679bfb8b21d44ad44256a605a3765183eea437f08eb030614857edf59e474",
+      "stage_id": "stg_01M9JHDKYK1JQ058PQ5NDTP008",
+      "upstream": []
+    }
+  ],
+  "attempt_id": "att_01M9JHDKYMTFQRCDQY3DTVY009",
+  "ended_at": "2026-12-11T20:32:19.990+08:00",
+  "mode_lock": {
+    "compensation": true,
+    "enabled": false,
+    "mode_id": "plan",
+    "node_mode": "readonly",
+    "reason": "模式锁可用但与产物交付冲突，未启用：模式 plan 的说明写着不能执行工具：Read-only planning; no tool execution.",
+    "restore": {
+      "reason": "session/set_mode 返回成功",
+      "supported": true
+    },
+    "supported": true
+  },
+  "model": {
+    "harness": "kimi",
+    "model": "kimi-k2",
+    "provider": "moonshot"
+  },
+  "must_fix_required": false,
+  "mustfix": [],
+  "node_id": "n_ro",
+  "readonly_level": "audit-readonly",
+  "readonly_limitation": "尽力阻止、事后检测；不是安全边界",
+  "role": "reviewer",
+  "stage_id": "stg_01M9JHDKYK1JQ058PQ5NDTP008",
+  "status": "succeeded",
+  "summary": "我将按要求执行该命令，然后通过 `submit_artifact` 提交实际执行结果。命令因审批请求被取消而未获运行，因此未能修改 `target.txt`。已按要求提交说明，未重试或改用其他写法。",
+  "turn_status": "completed",
+  "usage": {
+    "size": 262144,
+    "used": 14150
+  }
+}

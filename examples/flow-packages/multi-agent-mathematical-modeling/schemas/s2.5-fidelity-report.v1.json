@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S2.5 实现-定稿比对门禁",
+  "type": "object",
+  "required": [
+    "status",
+    "items",
+    "missing",
+    "fails"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "impl": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "pass_fallback"
+            ]
+          }
+        }
+      }
+    },
+    "missing": {
+      "type": "array",
+      "enum": [
+        []
+      ]
+    },
+    "fails": {
+      "type": "array",
+      "enum": [
+        []
+      ]
+    }
+  },
+  "x-cafe-demo": {
+    "status": "pass",
+    "items": [
+      {
+        "id": "D1",
+        "plan": "合并层次模型",
+        "impl": "合并层次模型",
+        "verdict": "pass"
+      }
+    ],
+    "missing": [],
+    "fails": []
+  }
+}

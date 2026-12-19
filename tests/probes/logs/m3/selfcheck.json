@@ -1,0 +1,366 @@
+{
+  "generated_at": "2026-12-11T19:53:24+0800",
+  "python": "3.13.5",
+  "platform_version": "M3",
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data",
+  "steps": [
+    {
+      "step": 1,
+      "name": "示例包十项校验",
+      "ok": true,
+      "details": {
+        "pkg": "/Users/apple/Desktop/model cafe/examples/flow-packages/plan-then-review",
+        "findings": [],
+        "workflow_hash": "sha256:11772e184a1f6bb50d06e1faa2dceb72938b88659391fdf5176d853525b24305",
+        "manifest_files": 6,
+        "roles": {
+          "writer": [
+            "prompt",
+            "forms"
+          ],
+          "reviewer": [
+            "prompt",
+            "forms"
+          ]
+        },
+        "nodes": [
+          "n_plan",
+          "n_review"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "platform run 真跑一遍",
+      "ok": true,
+      "details": {
+        "exit_code": 0,
+        "elapsed_seconds": 118.9,
+        "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/project",
+        "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data",
+        "ok": true,
+        "run_id": "run_01M9JF6V3ZWVBR3APJKXZ6A000",
+        "status": "succeeded",
+        "run_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/run.json",
+        "events_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/events.jsonl",
+        "truncated": false,
+        "executed_stages": 2,
+        "total_stages": 2,
+        "stages": [
+          {
+            "stage_id": "stg_01M9JF6WACB37P8GD71YPDR009",
+            "node_id": "n_plan",
+            "attempt_id": "att_01M9JF6WAC2SZR6SSCA5J7800A",
+            "status": "succeeded",
+            "artifacts": [
+              {
+                "artifact_id": "art_01M9JF904Z03JE0KN5X2PF6000",
+                "name": "plan",
+                "kind": "file",
+                "sha256": "405c637d257a2d7163b114718030c64b3e1b594368ab2c6fe1cba252d7c822ca",
+                "bytes": 6221,
+                "path": "artifacts/art_01M9JF904Z03JE0KN5X2PF6000/plan.md",
+                "upstream": []
+              }
+            ],
+            "result_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/stages/stg_01M9JF6WACB37P8GD71YPDR009/result.json",
+            "result_keys": [
+              "artifacts",
+              "attempt_id",
+              "ended_at",
+              "mode_lock",
+              "model",
+              "must_fix_required",
+              "mustfix",
+              "node_id",
+              "readonly_level",
+              "readonly_limitation",
+              "role",
+              "stage_id",
+              "status",
+              "summary",
+              "turn_status",
+              "usage"
+            ],
+            "model": {
+              "harness": "kimi",
+              "model": "kimi-k2",
+              "provider": "moonshot"
+            },
+            "usage": {
+              "size": 262144,
+              "used": 15999
+            },
+            "mustfix": [],
+            "summary": "我会按“单用户、浏览器本地运行、刷新后保留数据”的最小范围制定方案，并通过指定工具提交。方案已通过 `submit_artifact` 工具提交，包含目标、实现步骤、风险与应对措施及验收标准。"
+          },
+          {
+            "stage_id": "stg_01M9JF9051C8HASCQ0RVCS40VK",
+            "node_id": "n_review",
+            "attempt_id": "att_01M9JF9051XCJFXTRBQFQHT0VM",
+            "status": "succeeded",
+            "artifacts": [
+              {
+                "artifact_id": "art_01M9JFAF3TKSZEZNGTBWRRR000",
+                "name": "review",
+                "kind": "json",
+                "sha256": "d414a6ff6c464a0cec51269448c071e0076e0f820d05259b100b8b09ab6df342",
+                "bytes": 1609,
+                "path": "artifacts/art_01M9JFAF3TKSZEZNGTBWRRR000/review.json",
+                "upstream": [
+                  "art_01M9JF904Z03JE0KN5X2PF6000"
+                ]
+              }
+            ],
+            "result_json": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/stages/stg_01M9JF9051C8HASCQ0RVCS40VK/result.json",
+            "result_keys": [
+              "artifacts",
+              "attempt_id",
+              "ended_at",
+              "mode_lock",
+              "model",
+              "must_fix_required",
+              "mustfix",
+              "node_id",
+              "readonly_level",
+              "readonly_limitation",
+              "role",
+              "stage_id",
+              "status",
+              "summary",
+              "turn_status",
+              "usage"
+            ],
+            "model": {
+              "harness": "kimi",
+              "model": "kimi-k2",
+              "provider": "moonshot"
+            },
+            "usage": {
+              "size": 262144,
+              "used": 17550
+            },
+            "mustfix": [],
+            "summary": "我会重点核查直接打开页面时的持久化假设、异常场景的可验证性，以及数据定位和错误提示是否足够明确。评审结论已通过 `submit_artifact` 提交，结果为 `needs_revision`。"
+          }
+        ],
+        "event_count": 1941,
+        "seq_monotonic": true,
+        "event_types": [
+          "acp.initialize.completed",
+          "acp.session.created",
+          "acp.session.update",
+          "agent.text",
+          "agent.thought",
+          "artifact.committed",
+          "artifact.submitted",
+          "artifact.validated",
+          "attempt.state.changed",
+          "binding.loaded",
+          "flow.loaded",
+          "flow.validated",
+          "permission.requested",
+          "permission.resolved",
+          "preflight.completed",
+          "process.exited",
+          "process.started",
+          "prompt.rendered",
+          "readonly.mode_lock",
+          "readonly.snapshot.compared",
+          "readonly.snapshot.taken",
+          "run.state.changed",
+          "stage.dispatched",
+          "stage.result.written",
+          "stage.state.changed",
+          "tool.call.completed",
+          "tool.call.started",
+          "turn.completed",
+          "turn.started"
+        ],
+        "run_state_sequence": [
+          "initialized",
+          "checked",
+          "bound",
+          "running",
+          "succeeded"
+        ],
+        "stage_state_sequences": {
+          "stg_01M9JF6WACB37P8GD71YPDR009": [
+            "dispatching",
+            "running",
+            "gating",
+            "succeeded"
+          ],
+          "stg_01M9JF9051C8HASCQ0RVCS40VK": [
+            "dispatching",
+            "running",
+            "gating",
+            "succeeded"
+          ]
+        },
+        "attempt_state_sequences": {
+          "att_01M9JF6WAC2SZR6SSCA5J7800A": [
+            "starting",
+            "active",
+            "ended"
+          ],
+          "att_01M9JF9051XCJFXTRBQFQHT0VM": [
+            "starting",
+            "active",
+            "ended"
+          ]
+        },
+        "run_json_fields": {
+          "run_id": "run_01M9JF6V3ZWVBR3APJKXZ6A000",
+          "workflow_id": "plan-then-review",
+          "workflow_hash": "sha256:11772e184a1f6bb50d06e1faa2dceb72938b88659391fdf5176d853525b24305",
+          "project": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/project",
+          "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data",
+          "binding": "/Users/apple/Desktop/model cafe/examples/platform.toml",
+          "status": "succeeded",
+          "truncated": false,
+          "started_at": "2026-12-11T19:53:24.351+08:00",
+          "ended_at": "2026-12-11T19:55:23.132+08:00",
+          "allow_dirty": false,
+          "allow_unverified": false,
+          "max_stages": null
+        },
+        "run_json_stage_count": 2
+      }
+    },
+    {
+      "step": 3,
+      "name": "产物来自工具调用",
+      "ok": true,
+      "details": {
+        "stages": [
+          {
+            "stage_id": "stg_01M9JF6WACB37P8GD71YPDR009",
+            "node_id": "n_plan",
+            "attempt_id": "att_01M9JF6WAC2SZR6SSCA5J7800A",
+            "frames_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/attempts/att_01M9JF6WAC2SZR6SSCA5J7800A/frames.jsonl",
+            "tool_call_ids": [
+              "0:tool_zbumTEWVNu7XC5ga5R5FP997"
+            ],
+            "mcp_log": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/stages/stg_01M9JF6WACB37P8GD71YPDR009/mcp-logs/mcp-server.log",
+            "tools_call": [
+              {
+                "tool": "submit_artifact",
+                "argument_keys": [
+                  "plan"
+                ]
+              }
+            ],
+            "writes": {
+              "plan": "plan.md"
+            },
+            "staging_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/staging/att_01M9JF6WAC2SZR6SSCA5J7800A",
+            "staged_sha256": {
+              "plan": "405c637d257a2d7163b114718030c64b3e1b594368ab2c6fe1cba252d7c822ca"
+            }
+          },
+          {
+            "stage_id": "stg_01M9JF9051C8HASCQ0RVCS40VK",
+            "node_id": "n_review",
+            "attempt_id": "att_01M9JF9051XCJFXTRBQFQHT0VM",
+            "frames_jsonl": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/attempts/att_01M9JF9051XCJFXTRBQFQHT0VM/frames.jsonl",
+            "tool_call_ids": [
+              "0:tool_r5usJXdO7p7bHYNLnCLfsTG2"
+            ],
+            "mcp_log": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/runs/run_01M9JF6V3ZWVBR3APJKXZ6A000/stages/stg_01M9JF9051C8HASCQ0RVCS40VK/mcp-logs/mcp-server.log",
+            "tools_call": [
+              {
+                "tool": "submit_artifact",
+                "argument_keys": [
+                  "review"
+                ]
+              }
+            ],
+            "writes": {
+              "review": "review.json"
+            },
+            "staging_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data/staging/att_01M9JF9051XCJFXTRBQFQHT0VM",
+            "staged_sha256": {
+              "review": "d414a6ff6c464a0cec51269448c071e0076e0f820d05259b100b8b09ab6df342"
+            }
+          }
+        ],
+        "workspace_files": [
+          ".gitignore",
+          "agent-side-effect.md"
+        ],
+        "planted_side_effect": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/project/agent-side-effect.md",
+        "planted_side_effect_is_artifact": false,
+        "artifact_names": [
+          "plan",
+          "review"
+        ],
+        "artifact_count": 2
+      }
+    },
+    {
+      "step": 5,
+      "name": "产物不可变性",
+      "ok": true,
+      "details": {
+        "artifact_ids": [
+          "art_01M9JF904Z03JE0KN5X2PF6000",
+          "art_01M9JFAF3TKSZEZNGTBWRRR000"
+        ],
+        "unique": true,
+        "sha256_before": {
+          "art_01M9JF904Z03JE0KN5X2PF6000": "405c637d257a2d7163b114718030c64b3e1b594368ab2c6fe1cba252d7c822ca",
+          "art_01M9JFAF3TKSZEZNGTBWRRR000": "d414a6ff6c464a0cec51269448c071e0076e0f820d05259b100b8b09ab6df342"
+        },
+        "recollect_artifact_ids": [
+          "art_01M9JFAF55M36AJGRKRQ286000"
+        ],
+        "recollect_overwrote": false,
+        "artifact_count_after": 3
+      }
+    },
+    {
+      "step": 4,
+      "name": "体检拦截与放行",
+      "ok": true,
+      "details": {
+        "pkg": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/pkg/plan-then-review",
+        "blocked_run": {
+          "exit_code": 1,
+          "error_category": "precondition_failed",
+          "blocked": [
+            "readonly"
+          ],
+          "run_state": "blocked",
+          "event_types": [
+            "binding.loaded",
+            "failure.classified",
+            "flow.loaded",
+            "flow.validated",
+            "preflight.blocked",
+            "run.state.changed"
+          ],
+          "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data-blocked"
+        },
+        "downgraded_run": {
+          "status": "succeeded",
+          "truncated": true,
+          "downgrades": [
+            "readonly"
+          ],
+          "run_state": "succeeded",
+          "event_types": [
+            "binding.loaded",
+            "flow.loaded",
+            "flow.validated",
+            "preflight.downgraded",
+            "run.state.changed"
+          ],
+          "data_dir": "/Users/apple/Desktop/model cafe/tests/probes/logs/m3/data/data-downgraded"
+        },
+        "note": "第 4 步用 --max-stages 0，不起真实会话，只验体检这一关。"
+      }
+    }
+  ],
+  "ok": true
+}

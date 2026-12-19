@@ -1,0 +1,11 @@
+/* Harness 启动台 */
+.harness-page { max-width: 1180px; }
+.harness-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sp-3); }
+.harness-card { display: flex; flex-direction: column; }
+.harness-card .card-body { flex: 1; }
+.harness-card.is-off { opacity: .74; }
+.harness-card.is-off .card-title { color: var(--ink-3); }
+.harness-card .card-foot { min-height: 48px; }
+.harness-cwd { flex: 1 1 420px; }
+.harness-cwd .label { flex: none; white-space: nowrap; }
+.harness-cwd .input { min-width: 220px; }

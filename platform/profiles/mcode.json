@@ -1,0 +1,56 @@
+{
+  "name": "mcode",
+  "version": "0.8.8",
+  "headless": "acp",
+  "command": [
+    "mcode",
+    "acp"
+  ],
+  "modes": {
+    "plan": null,
+    "readonly": null,
+    "edit": null
+  },
+  "native_readonly": false,
+  "permission_channel": "acp_request",
+  "question_channel": "acp_form",
+  "plan_review": false,
+  "resume": false,
+  "fork": false,
+  "steer": "none",
+  "usage": false,
+  "mcp": true,
+  "skills": false,
+  "extensions": {},
+  "providers": [],
+  "probed_at": "2026-12-15T00:10+08:00",
+  "probe_status": "contract_tested",
+  "capability_status": {
+    "prompt": "contract_tested",
+    "forms": "contract_tested",
+    "usage": "unverified",
+    "readonly": "unverified",
+    "edit": "unverified",
+    "plan": "unverified",
+    "resume": "unverified"
+  },
+  "capability_evidence": {
+    "prompt": [
+      "tests/probes/logs/m9/mcode-round.json"
+    ],
+    "forms": [
+      "tests/probes/logs/mcode2/submitted-review.json",
+      "tests/probes/logs/mcode2/mcp-server.log"
+    ]
+  },
+  "readonly_compensation": {
+    "supported": true,
+    "status": "contract_tested",
+    "evidence": [
+      "tests/probes/logs/m9/mcode-round.json"
+    ],
+    "note": "2026-12-14 真实一轮（AcpSession + MCodeDialect + 平台只读权限策略）：实测 session/new 里的 configOptions 字段被对端忽略，会话初始 permissionMode 仍是 bypassPermissions；驱动握手后显式发 session/set_config_option（configId=permissionMode, value=default）才真的变成 default（响应 currentValue 校验通过），平台启动时因此强制下发 ask。该轮用 deepseek-flash 模型跑通：一轮 completed、submit_artifact 提交成功（57 字节，MCP tools/call 1 次）。已知限制：这一轮 MCode 没有发 session/request_permission（拒写补偿层未被真实触发，靠平台权限策略与快照兜底）；写请求与可写模式未实测；问卷表单（elicitation/create）未在真实进程触发，acp.py 目前不接管该方法。只读等级仍是 audit-readonly：尽力阻止、事后检测，不是安全边界。"
+  },
+  "evidence": "prompt 来自 2026-12-14 真实一轮（tests/probes/logs/m9/mcode-round.json）；forms 来自 M1 MCP 工具提交实测（submitted-review.json）；permissionMode 的实测形状见 capability_evidence.prompt 里的真实一轮（session/new 忽略 configOptions，必须 session/set_config_option）。",
+  "note": "permissionMode 是 config option 不是会话模式；默认是 bypassPermissions，平台必须显式设成 ask（default）——驱动已接线并有单测与真实一轮证据。"
+}

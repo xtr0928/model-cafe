@@ -1,0 +1,16 @@
+.cafe/
+.model-cafe/
+runs/
+snapshots/
+data/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+id_rsa
+id_rsa.*
+*.p12

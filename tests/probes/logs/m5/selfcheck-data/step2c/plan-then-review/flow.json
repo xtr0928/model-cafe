@@ -1,0 +1,134 @@
+{
+  "format": "cafe.flow",
+  "format_version": "1.0.0",
+  "identity": {
+    "id": "plan-then-review",
+    "name": "改了名字",
+    "version": "1.0.0",
+    "author": "xtr",
+    "created": "2026-12-11",
+    "based_on": null
+  },
+  "about": {
+    "summary": "writer 出方案，reviewer 评审方案；两个阶段的产物都只认平台 MCP 工具 submit_artifact 的提交",
+    "requires": [
+      "项目已由平台初始化 git 基线",
+      "本机绑定 platform.toml 里绑好了 writer 与 reviewer 两个角色"
+    ],
+    "produces": [
+      "plan.md",
+      "review.json"
+    ]
+  },
+  "globals": {
+    "settings": {
+      "hash_algo": "sha256",
+      "output_dir": "runs"
+    },
+    "prompts": [
+      {
+        "id": "gp_no_fabricate",
+        "label": "不许编造",
+        "as": "system",
+        "text": "禁止编造任何数字、文献或结论；没有依据就写未知。"
+      },
+      {
+        "id": "gp_tool_only",
+        "label": "只认工具提交",
+        "as": "system",
+        "text": "产物只能通过 submit_artifact 工具提交；用文字回答不算交付。"
+      }
+    ],
+    "apply_to": "all"
+  },
+  "runtime": {
+    "timeout_s": 900,
+    "max_steps": 60
+  },
+  "roles": {
+    "writer": {
+      "needs": [
+        "prompt",
+        "forms"
+      ]
+    },
+    "reviewer": {
+      "needs": [
+        "prompt",
+        "forms"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "n_plan",
+      "type": "agent_stage",
+      "title": "出方案",
+      "role": "writer",
+      "mode": "plan",
+      "harness": null,
+      "model": "kimi-k2",
+      "prompt": {
+        "template": "任务需求：\n{{ input.brief }}\n\n请给出可执行的实现方案（目标、步骤、风险、验收标准）。\n方案写好后，必须调用 submit_artifact 工具提交，参数 plan 写方案正文。不要用文字回答代替提交。",
+        "variables": [
+          "input.brief"
+        ],
+        "system_file": "prompts/writer.system.md"
+      },
+      "inputs": [
+        {
+          "id": "brief",
+          "type": "text",
+          "label": "需求",
+          "from": null
+        }
+      ],
+      "outputs": [
+        {
+          "id": "plan",
+          "type": "file",
+          "label": "方案",
+          "path": "plan.md",
+          "required": true
+        }
+      ],
+      "timeout_s": 900,
+      "budget_tokens": 200000
+    },
+    {
+      "id": "n_review",
+      "type": "agent_stage",
+      "title": "评审方案",
+      "role": "reviewer",
+      "mode": "readonly",
+      "harness": null,
+      "model": "kimi-k2",
+      "prompt": {
+        "template": "待评审的方案：\n{{ input.plan }}\n\n请评审这份方案。评审完成后，必须调用 submit_artifact 工具提交，参数 review 是一个对象，只允许这三个字段：\n- verdict：字符串，取 pass 或 needs_revision\n- summary：字符串，一句话结论\n- findings：数组，每项是对象，字段 id、title、severity（severity 取 blocker、major、minor）\n不要加任何额外字段，也不要用文字回答代替提交。",
+        "variables": [
+          "input.plan"
+        ],
+        "system_file": "prompts/reviewer.system.md"
+      },
+      "inputs": [
+        {
+          "id": "plan",
+          "type": "file",
+          "label": "方案",
+          "from": "n_plan.plan"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "review",
+          "type": "json",
+          "label": "评审结论",
+          "path": "review.json",
+          "schema": "schemas/review.v1.json",
+          "required": true
+        }
+      ],
+      "timeout_s": 900
+    }
+  ]
+}

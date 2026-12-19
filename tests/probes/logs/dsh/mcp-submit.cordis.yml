@@ -1,0 +1,13 @@
+# 一次性 overlay：把平台的 submit_review MCP server 接进 DSH（不改用户 profile）
+- insert:
+    - id: cafe-submit
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: cafe-submit
+        transport: stdio
+        command: python3
+        args:
+          - '/Users/apple/Desktop/model cafe/platform/mcp/submit_server.py'
+        env:
+          CAFE_MCP_LOG_DIR: '/Users/apple/Desktop/model cafe/tests/probes/logs/dsh'
+        cwd: '/Users/apple/Desktop/model cafe/tests/probes/workdir'

@@ -1,0 +1,25 @@
+{
+  "server_name": "cafe-submit",
+  "tools": [
+    {
+      "description": "把本阶段的产物提交给平台，只有调用这个工具才算交付。",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "review": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "review"
+        ],
+        "type": "object"
+      },
+      "name": "submit_artifact",
+      "writes": {
+        "review": "review.json"
+      }
+    }
+  ]
+}

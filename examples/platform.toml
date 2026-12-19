@@ -1,0 +1,44 @@
+# Model Cafe 本机绑定示例（M3 契约第 6 节）。
+#
+# 这份文件会被提交进仓库，所以：
+#
+# **只写环境变量名，绝不写任何密钥值。**
+# 需要密钥时在 [env.*] 里写环境变量名，实际值从进程环境读。
+#
+# 角色名要和工作流包 flow.json 里 roles 的键对上；
+# 平台按角色的 harness、provider、model 决定这一阶段起哪个进程。
+# 现在只落地 Kimi 一个 harness，绑了 writer、reviewer、fixer、verifier 四个角色
+# （M4 的 examples/flow-packages/plan-review-fix 用到 fixer 与 verifier）。
+
+schema = 1
+
+[defaults]
+timeout_s = 900
+max_steps = 60
+worktree_root = "~/.platform/worktrees"
+
+[bind.writer]
+harness = "kimi"
+provider = "moonshot"
+model = "kimi-code/k3.1-pro"
+
+[bind.reviewer]
+harness = "kimi"
+provider = "moonshot"
+model = "kimi-code/k3.1-pro"
+
+[bind.fixer]
+harness = "kimi"
+provider = "moonshot"
+model = "kimi-code/k3.1-pro"
+
+[bind.verifier]
+harness = "kimi"
+provider = "moonshot"
+model = "kimi-code/k3.1-pro"
+
+# 这里登记的是环境变量名与它指向的目录，不是密钥值。
+# M3 只做登记，不注入 harness 进程：注入一个还不存在的路径可能让 harness
+# 找不到自己的账号目录。真正要注入时走 platform/runner/runner.py 的 harness_env。
+[env.kimi]
+KIMI_DATA_DIR = "~/.platform/accounts/kimi"

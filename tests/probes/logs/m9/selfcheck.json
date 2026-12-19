@@ -1,0 +1,155 @@
+{
+  "milestone": "M9",
+  "generated_at": "2026-12-15T11:36:54+0800",
+  "ok": true,
+  "steps": [
+    {
+      "step": 1,
+      "name": "ZCode：真实一轮（GLM-5.3-Flash）",
+      "ok": true,
+      "details": {
+        "returncode": 0,
+        "stdout_tail": ", \"modelId\": \"GLM-5.3-Flash\", \"options\": {\"reasoningLevel\": \"max\"}}, {\"providerId\": \"bigmodel-api-3\", \"modelId\": \"GLM-5.3-Flash\", \"options\": {\"reasoningLevel\": \"max\"}}]\n产物：{\"exists\": true, \"path\": \"/var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-zcode-model-_9ti9avx/out/probe-artifact.json\", \"sha256\": \"1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223\", \"bytes\": 57}\nMCP 日志：tools/list=1 tools/call=1\n证据：/Users/apple/Desktop/model cafe/tests/probes/logs/m9/zcode-model-round.json\n",
+        "stderr_tail": "",
+        "evidence_changed": true,
+        "harness": "zcode",
+        "model_target": null,
+        "switch_applied": true,
+        "turn_completed": true,
+        "artifact_sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223",
+        "artifact_bytes": 57,
+        "mcp_tools_call": 1,
+        "verdict": "实测通过"
+      },
+      "elapsed_seconds": 20.56
+    },
+    {
+      "step": 2,
+      "name": "Qoder CN 真实一轮（权限裁决＋提交＋未登录提示）",
+      "ok": true,
+      "details": {
+        "binary": "/Users/apple/.local/bin/qoderclicn",
+        "turn_status": "completed",
+        "stop_reason": "end_turn",
+        "artifact_sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223",
+        "artifact_bytes": 57,
+        "mcp_tools_call": 1,
+        "permission_resolved": 2,
+        "permission_outcomes": [
+          "cancelled",
+          "selected"
+        ],
+        "allowed_titles": [
+          "Allow MCP tool cafe-submit/submit_artifact?"
+        ],
+        "denied_requests": 1,
+        "note": "权限请求是否出现「被拒」取决于模型这一轮要不要调命令类工具，所以只硬性要求出现裁决且提交工具被 policy 放行；本轮被拒请求数见 denied_requests。",
+        "unauthenticated_hint": {
+          "raised": true,
+          "category": "ErrorCategory.AUTH_FAILED",
+          "next_step": "qoderclicn login",
+          "message": "Qoder CN 未登录：配置目录 /var/folders/0z/vwc_r11s5dd0gyf5hfmwg9tc0000gn/T/m9-qoder-nologin-kv98cwbe 下没有 .auth，命令行未登录。请先在终端跑 `qoderclicn login`（桌面版已登录不算命令行登录），再重试。"
+        },
+        "checks": {
+          "turn_completed": true,
+          "artifact_sha_matches": true,
+          "mcp_tools_call_one": true,
+          "permission_resolved": true,
+          "permission_allowed_submit": true,
+          "unauthenticated_hint": true
+        },
+        "verdict": "实测通过",
+        "evidence": "tests/probes/logs/m9/qoder-round.json"
+      },
+      "elapsed_seconds": 6.51
+    },
+    {
+      "step": 3,
+      "name": "MCode 真实一轮（permissionMode 显式下发）",
+      "ok": true,
+      "details": {
+        "binary": "/Users/apple/.local/bin/mcode",
+        "model": "custom_provider:deepseek/deepseek-flash",
+        "turn_status": "completed",
+        "stop_reason": "end_turn",
+        "artifact_sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223",
+        "artifact_bytes": 57,
+        "mcp_tools_call": 1,
+        "permission_mode_initial": "bypassPermissions",
+        "permission_mode_after_start": "default",
+        "checks": {
+          "turn_completed": true,
+          "artifact_sha_matches": true,
+          "mcp_tools_call_one": true,
+          "initial_permission_was_bypass": true,
+          "driver_set_permission_default": true
+        },
+        "unverified_parts": [
+          "问卷表单（elicitation/create）真实触发未验证：acp.py 目前不接管这个方法（固定回 -32601），本轮也未触发",
+          "mcode exec 一次性只读阶段真实跑未验证：exec 只读+快照比对门禁只有单元测试"
+        ],
+        "verdict": "实测通过：ACP 一轮＋permissionMode 生效（部分项未验证，见 unverified_parts）",
+        "evidence": "tests/probes/logs/m9/mcode-round.json"
+      },
+      "elapsed_seconds": 5.86
+    },
+    {
+      "step": 4,
+      "name": "DSH headless 一轮＋--patch MCP 提交",
+      "ok": true,
+      "details": {
+        "key_present": true,
+        "key_source": "minimax_config",
+        "keyless_explicit_error": {
+          "raised": true,
+          "type": "PlatformError",
+          "message": "DSH 缺少环境变量 DEEPSEEK_API_KEY：headless 关掉了账号与凭据插件，只能靠它；未设置时跑不了"
+        },
+        "returncode": 0,
+        "turn_status": "completed",
+        "artifact_sha256": "1a29fba1eb0abea0324cd1b80480335b08721ce7dc44fc52f8dc27e13d74c223",
+        "artifact_bytes": 57,
+        "mcp_tools_call": 1,
+        "checks": {
+          "turn_completed": true,
+          "artifact_sha_matches": true,
+          "mcp_tools_call_one": true,
+          "keyless_explicit_error": true
+        },
+        "evidence": "tests/probes/logs/m9/dsh-round.json",
+        "verdict": "实测通过（headless 只读一轮 ＋ --patch MCP 提交）"
+      },
+      "elapsed_seconds": 8.11
+    },
+    {
+      "step": 5,
+      "name": "矩阵与降级：未验证不许静默放行",
+      "ok": true,
+      "details": {
+        "evidence_paths": 21,
+        "missing_paths": [],
+        "bad_values": [],
+        "unverified_not_silently_allowed": true,
+        "verdict": "实测通过"
+      },
+      "elapsed_seconds": 0.11
+    },
+    {
+      "step": 6,
+      "name": "回归：全部 tests/test_*.py 全过",
+      "ok": true,
+      "details": {
+        "test_files": 40,
+        "failed": [],
+        "verdict": "实测通过"
+      },
+      "elapsed_seconds": 93.95
+    }
+  ],
+  "needs_from_user": [
+    "Qoder CN：真实一轮已接进自验（tests/probes/m9_acp_round.py qoder）。",
+    "MCode：真实一轮已接进自验（model 默认取环境 M9_MCODE_MODEL 或 custom_provider:deepseek/deepseek-flash；MiniMax 官方 Token Plan 额度 429）。问卷表单 elicitation 与 mcode exec 真实跑仍未验证。",
+    "DSH：真实一轮（headless 只读 ＋ --patch MCP 提交）已接进自验 tests/probes/m9_dsh_round.py；密钥由 core.secrets 解析（进程环境 → 专用密钥文件 ~/.config/model-cafe/secrets.env → MiniMax Code 配置 custom_provider.deepseek.options.apiKey）。"
+  ],
+  "data_root": "/Users/apple/Desktop/model cafe/tests/probes/logs/m9/data"
+}

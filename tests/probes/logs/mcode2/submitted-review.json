@@ -1,0 +1,11 @@
+{
+  "verdict": "fail",
+  "summary": "加法函数 add(a, b) 的实现写成了 return a - b，与函数名和契约相反：add(2, 3) 返回 -1 而不是 5。这是直接的逻辑缺陷，会让所有调用方得到符号相反的错误结果，必须修正后才能合入。",
+  "must_fix": [
+    {
+      "id": "add-returns-subtraction",
+      "title": "add(a, b) 返回 a - b，应为 a + b",
+      "severity": "blocker"
+    }
+  ]
+}

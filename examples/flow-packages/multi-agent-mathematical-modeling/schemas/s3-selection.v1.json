@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S3 锦标赛投票与主线选择",
+  "type": "object",
+  "required": [
+    "winner",
+    "ranking",
+    "rationale",
+    "scores"
+  ],
+  "properties": {
+    "winner": {
+      "type": "string"
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scores": {
+      "type": "object"
+    }
+  },
+  "x-cafe-demo": {
+    "winner": "route_A",
+    "ranking": [
+      "route_A",
+      "route_B"
+    ],
+    "rationale": "A 在数据适配与证据覆盖上领先",
+    "scores": {
+      "route_A": 82,
+      "route_B": 77
+    }
+  }
+}

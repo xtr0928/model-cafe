@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S5 声明注册表（claims registry）",
+  "type": "object",
+  "required": [
+    "generated_at",
+    "source_hashes",
+    "claims",
+    "caveats"
+  ],
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "minLength": 4
+    },
+    "source_hashes": {
+      "type": "object"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "value",
+          "unit",
+          "scope",
+          "provenance",
+          "strength",
+          "evidence_type",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "object"
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "descriptive",
+              "associational",
+              "causal",
+              "validated"
+            ]
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "replay",
+              "holdout",
+              "simulation",
+              "external"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "fresh",
+              "final"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "propagates_to"
+        ]
+      }
+    }
+  },
+  "x-cafe-demo": {
+    "generated_at": "2026-09-25T00:00:00+08:00",
+    "source_hashes": {
+      "result_a": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "result_b": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "claims": [
+      {
+        "id": "C1",
+        "name": "MAPE",
+        "value": 0.083,
+        "unit": "ratio",
+        "scope": {
+          "population": "all",
+          "period": "holdout",
+          "rule": "按日"
+        },
+        "provenance": {
+          "path": "results/result_a.json",
+          "field": "mape"
+        },
+        "strength": "validated",
+        "evidence_type": "holdout",
+        "status": "fresh",
+        "dependencies": [
+          "D1"
+        ]
+      }
+    ],
+    "caveats": [
+      {
+        "id": "CAV1",
+        "statement": "Q2 holdout 样本较少",
+        "propagates_to": [
+          "C1"
+        ]
+      }
+    ]
+  }
+}

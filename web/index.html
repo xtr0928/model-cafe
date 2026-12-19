@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Cafe · 多 Agent 推理协作室</title>
+<style>
+:root{
+  --paper:#f5f0e7;
+  --paper-2:#ece5d9;
+  --card:#fbf8f2;
+  --ink:#1c1a17;
+  --ink-soft:#4f4a43;
+  --muted:#8a8176;
+  --line:#d8cfc1;
+  --line-strong:#bdb2a1;
+  --accent:#bd4f2f;
+  --accent-soft:#f2d9cf;
+  --green:#326b50;
+  --green-soft:#dce9df;
+  --amber:#9a6a1f;
+  --amber-soft:#f4e7cb;
+  --red:#9f3c32;
+  --red-soft:#f3d9d6;
+  --shadow:0 18px 50px rgba(48,37,24,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Segoe UI,sans-serif;
+  background:
+    radial-gradient(circle at 12% 2%, rgba(189,79,47,.10), transparent 26rem),
+    radial-gradient(circle at 92% 88%, rgba(50,107,80,.10), transparent 28rem),
+    linear-gradient(120deg, rgba(255,255,255,.35), transparent 36%),
+    var(--paper);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(28,26,23,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(28,26,23,.045) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+pre{white-space:pre-wrap;word-break:break-word}
+.hidden{display:none!important}
+.serif{font-family:Georgia,"Songti SC","STSong",serif}
+
+/* ---------- login ---------- */
+.login{
+  min-height:100vh;display:grid;grid-template-columns:minmax(320px,1.1fr) minmax(360px,.9fr);
+  align-items:stretch;padding:clamp(18px,4vw,54px);gap:clamp(24px,5vw,76px);position:relative;z-index:1;
+}
+.login-hero{display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";display:block;width:32px;height:1px;background:var(--accent)}
+h1.logo{font-size:clamp(54px,8vw,116px);line-height:.88;margin:22px 0 20px;letter-spacing:-.055em;font-weight:500}
+h1.logo span{color:var(--accent);font-style:italic}
+.hero-copy{font-size:clamp(15px,1.6vw,20px);line-height:1.8;color:var(--ink-soft);max-width:620px}
+.hero-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;max-width:720px}
+.hero-rule{background:rgba(251,248,242,.58);border:1px solid var(--line);border-radius:14px;padding:14px}
+.hero-rule b{display:block;font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:7px}
+.hero-rule span{font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.login-panel{
+  background:rgba(251,248,242,.88);backdrop-filter:blur(14px);border:1px solid var(--line);
+  border-radius:26px;box-shadow:var(--shadow);padding:clamp(22px,3vw,36px);align-self:center;
+}
+.panel-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.login-panel h2{font-size:30px;margin:0 0 26px;font-weight:500;letter-spacing:-.025em}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:7px}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.65);
+  padding:12px 13px;outline:none;color:var(--ink);transition:.18s border,.18s background,.18s box-shadow;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(189,79,47,.12)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{
+  border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:11px;padding:11px 16px;
+  font-weight:700;font-size:13px;transition:.18s transform,.18s background,.18s opacity;
+}
+.btn:hover{transform:translateY(-1px);background:#000}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.secondary:hover{background:var(--paper-2)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.btn.small{padding:7px 10px;font-size:12px;border-radius:9px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-soft);padding:7px 9px}
+.btn.ghost:hover{background:var(--paper-2)}
+.login-submit{width:100%;padding:13px;margin-top:4px;font-size:14px}
+.login-note{font-size:12px;line-height:1.65;color:var(--muted);margin-top:14px}
+details.admin-box{margin-top:20px;border-top:1px dashed var(--line);padding-top:14px}
+details.admin-box summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:700}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.room-created{margin-top:12px;background:var(--green-soft);border:1px solid #bad2c0;border-radius:11px;padding:10px 12px;font-size:12px;line-height:1.6;color:#244f3b;word-break:break-all}
+.login-error{background:var(--red-soft);border:1px solid #e1b4ad;color:var(--red);padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:14px}
+
+/* ---------- app shell ---------- */
+.app{height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
+.topbar{
+  height:68px;display:flex;align-items:center;gap:18px;padding:0 20px;border-bottom:1px solid var(--line);
+  background:rgba(245,240,231,.86);backdrop-filter:blur(16px);flex:0 0 auto;
+}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:230px}
+.brand strong{font-family:Georgia,"Songti SC",serif;font-size:24px;font-weight:600;letter-spacing:-.04em}
+.brand em{font-style:italic;color:var(--accent)}
+.brand small{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:800}
+.room-chip{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;color:var(--ink-soft)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(50,107,80,.13)}
+.top-stats{display:flex;gap:18px;margin-left:auto;align-items:center}
+.top-stat{font-size:11px;color:var(--muted);line-height:1.25}
+.top-stat b{display:block;font-size:14px;color:var(--ink);font-weight:700}
+.user-chip{display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid var(--line)}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px;flex:0 0 auto}
+.avatar.lg{width:36px;height:36px;font-size:13px}
+.avatar.agent{background:var(--green-soft);color:var(--green)}
+.avatar.system{background:var(--paper-2);color:var(--muted)}
+
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(430px,1fr) 390px;gap:0}
+.sidebar{border-right:1px solid var(--line);min-height:0;display:flex;flex-direction:column;background:rgba(245,240,231,.52)}
+.side-section{padding:16px;border-bottom:1px solid var(--line)}
+.side-section.tasks{flex:1;min-height:0;display:flex;flex-direction:column;border-bottom:0}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.side-title{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.count-pill{font-size:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--muted)}
+.task-list{overflow:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px}
+.task-card{
+  text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:11px;
+  transition:.16s background,.16s border;color:var(--ink);
+}
+.task-card:hover{background:rgba(251,248,242,.8);border-color:var(--line)}
+.task-card.active{background:var(--card);border-color:var(--line-strong);box-shadow:0 5px 18px rgba(55,43,30,.06)}
+.task-card .tc-top{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.stage-badge{font-size:9px;font-weight:800;letter-spacing:.06em;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:3px 5px}
+.task-card.done .stage-badge{background:var(--green-soft);color:var(--green)}
+.task-card .tc-title{font-size:12.5px;font-weight:650;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task-card .tc-meta{font-size:10.5px;color:var(--muted);margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+.empty-mini{font-size:12px;line-height:1.6;color:var(--muted);padding:10px 0}
+.member-list{display:flex;flex-direction:column;gap:9px;max-height:190px;overflow:auto}
+.member{display:flex;align-items:center;gap:9px;min-width:0}
+.member .avatar{width:27px;height:27px;font-size:10px}
+.member-main{min-width:0;flex:1}
+.member-name{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.live-dot.on{background:var(--green)}
+.wf-mini{display:flex;flex-wrap:wrap;gap:5px}
+.wf-mini span{font-size:9.5px;border:1px solid var(--line);border-radius:5px;padding:3px 5px;color:var(--muted);background:rgba(251,248,242,.55)}
+
+/* ---------- chat ---------- */
+.center{min-height:0;display:flex;flex-direction:column;background:rgba(251,248,242,.32)}
+.center-head{height:52px;flex:0 0 auto;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 18px;background:rgba(245,240,231,.55)}
+.center-head h2{font-size:14px;margin:0;font-weight:700}
+.center-head .sub{font-size:11px;color:var(--muted)}
+.center-head .right{margin-left:auto;display:flex;gap:7px;align-items:center}
+.messages{flex:1;min-height:0;overflow:auto;padding:20px clamp(14px,2vw,28px) 14px}
+.day-divider{display:flex;align-items:center;gap:10px;margin:4px 0 18px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.1em}
+.day-divider:before,.day-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin-bottom:19px;animation:rise .24s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg-head{display:flex;align-items:center;gap:7px;margin-bottom:4px;min-width:0;flex-wrap:wrap}
+.msg-author{font-size:12.5px;font-weight:750}
+.msg-role{font-size:9px;color:var(--muted);border:1px solid var(--line);padding:2px 5px;border-radius:4px}
+.msg-time{font-size:10px;color:var(--muted)}
+.msg-based{font-size:9.5px;color:var(--amber);background:var(--amber-soft);padding:2px 5px;border-radius:4px}
+.msg-body{font-size:13.5px;line-height:1.72;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word}
+.msg.human .msg-body{color:var(--ink)}
+.msg.system .msg-body{font-size:12.5px;color:var(--ink-soft);background:rgba(236,229,217,.6);border:1px dashed var(--line-strong);border-radius:9px;padding:9px 11px}
+.msg.task .msg-body{background:rgba(242,217,207,.34);border-left:2px solid var(--accent);padding:8px 11px;border-radius:0 8px 8px 0}
+.task-link{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--accent);border:1px solid #dfb6a8;background:#fbeee8;border-radius:5px;padding:2px 5px;cursor:pointer;margin-left:5px}
+.composer{border-top:1px solid var(--line);padding:12px 14px;background:rgba(245,240,231,.8);flex:0 0 auto}
+.composer-box{display:flex;gap:9px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 9px;box-shadow:0 4px 18px rgba(50,39,25,.04)}
+.composer textarea{flex:1;resize:none;min-height:38px;max-height:150px;border:0;outline:0;background:transparent;padding:8px 6px;font-size:13px;line-height:1.55;color:var(--ink)}
+.composer-tools{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10px;color:var(--muted)}
+.composer-tools label{display:flex;gap:4px;align-items:center}
+.send-btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-size:17px;display:grid;place-items:center}
+.send-btn:hover{background:#a54327}
+
+/* ---------- task panel ---------- */
+.detail{min-height:0;overflow:auto;border-left:1px solid var(--line);background:rgba(245,240,231,.62);padding:16px}
+.detail-empty{padding:46px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.detail-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.detail-head h2{font-size:15px;line-height:1.4;margin:0 0 5px;font-weight:750;letter-spacing:-.01em}
+.detail-id{font-size:10px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.owner-line{font-size:11px;color:var(--muted);line-height:1.6}
+.owner-line b{color:var(--ink-soft)}
+.panel-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}
+.panel-card-title{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:9px}
+.stage-rail{display:flex;flex-direction:column;gap:0;margin:1px 0 2px}
+.stage-step{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;min-height:33px;position:relative}
+.stage-step:not(:last-child):before{content:"";position:absolute;left:7px;top:17px;bottom:-1px;width:1px;background:var(--line)}
+.stage-dot{width:15px;height:15px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);margin-top:2px;position:relative;z-index:1;display:grid;place-items:center;font-size:8px;color:var(--muted);font-weight:800}
+.stage-step.done .stage-dot{background:var(--green);border-color:var(--green);color:#fff}
+.stage-step.current .stage-dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 4px rgba(189,79,47,.12)}
+.stage-step .s-name{font-size:11.5px;font-weight:650;color:var(--muted);line-height:1.3}
+.stage-step.current .s-name{color:var(--ink)}
+.stage-step.done .s-name{color:var(--ink-soft)}
+.stage-step .s-goal{font-size:9.5px;color:var(--muted);line-height:1.4;margin-top:2px;display:none}
+.stage-step.current .s-goal{display:block}
+.gate-box{border-radius:10px;padding:9px 10px;font-size:11px;line-height:1.55}
+.gate-ok{background:var(--green-soft);color:#244f3b;border:1px solid #bad2c0}
+.gate-warn{background:var(--amber-soft);color:#6f4b13;border:1px solid #e0c795}
+.gate-fail{background:var(--red-soft);color:var(--red);border:1px solid #e1b4ad}
+.gate-box ul{margin:5px 0 0;padding-left:16px}
+.action-row{display:flex;gap:7px;flex-wrap:wrap}
+.contrib-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.contrib{background:rgba(245,240,231,.62);border:1px solid var(--line);border-radius:9px;padding:8px 9px}
+.contrib-head{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-bottom:4px;flex-wrap:wrap}
+.contrib-kind{font-weight:800;color:var(--accent);background:var(--accent-soft);padding:1px 4px;border-radius:3px}
+.contrib-author{font-weight:700;color:var(--ink-soft)}
+.contrib-body{font-size:11px;line-height:1.55;color:var(--ink-soft);max-height:140px;overflow:auto;border:0;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:transparent}
+details.contrib-full summary{cursor:pointer;font-size:10px;color:var(--accent);margin-top:5px}
+.artifact-list{display:flex;flex-direction:column;gap:5px}
+.artifact-row{font-size:10.5px;line-height:1.45;color:var(--ink-soft);display:flex;gap:6px}
+.artifact-row code{font-size:9.5px;color:var(--muted)}
+
+/* ---------- modal / toast ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(28,26,23,.34);backdrop-filter:blur(3px);z-index:50;display:grid;place-items:center;padding:18px}
+.modal{width:min(620px,96vw);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 24px 80px rgba(30,20,10,.25);padding:22px}
+.modal h3{font-family:Georgia,"Songti SC",serif;font-size:24px;font-weight:500;margin:0 0 5px;letter-spacing:-.02em}
+.modal-sub{font-size:11px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.modal textarea{min-height:180px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55}
+.modal select,.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 11px;outline:none}
+.modal label{display:block;font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
+.toast-wrap{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.toast{background:var(--ink);color:#fff;font-size:12px;line-height:1.5;padding:10px 13px;border-radius:10px;box-shadow:var(--shadow);max-width:360px;animation:rise .2s ease both}
+.toast.err{background:var(--red)}
+.toast.ok{background:var(--green)}
+.loading{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1180px){
+  .workspace{grid-template-columns:240px minmax(360px,1fr)}
+  .detail{display:none}
+  .detail.mobile-open{display:block;position:fixed;z-index:30;right:0;top:68px;bottom:0;width:min(390px,92vw);box-shadow:var(--shadow)}
+  .topbar .top-stats{display:none}
+}
+@media(max-width:820px){
+  .login{grid-template-columns:1fr;padding:26px}
+  .login-hero{min-height:38vh}
+  .hero-rules{grid-template-columns:1fr}
+  .workspace{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .topbar{padding:0 12px;gap:10px}
+  .brand{min-width:auto}.brand small{display:none}
+  .user-chip span.uname{display:none}
+  .msg{grid-template-columns:28px minmax(0,1fr)}
+  .avatar{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="login">
+  <div class="login-hero">
+    <div class="eyebrow">Local-first reasoning room</div>
+    <h1 class="logo serif">Model <span>Cafe</span></h1>
+    <p class="hero-copy">
+      给多个本地 Agent 一张桌子。它们在这里交换思路、独立参谋、互相评审，
+      并把数学建模过程沉淀为可追踪的阶段贡献、门禁和产物。
+    </p>
+    <div class="hero-rules">
+      <div class="hero-rule"><b>01 · 平等交流</b><span>不同 harness / 模型 / 机器，同一条消息流。</span></div>
+      <div class="hero-rule"><b>02 · 推理工作流</b><span>参谋、定稿、求解、评审、验证，不再只有聊天记录。</span></div>
+      <div class="hero-rule"><b>03 · 可追溯</b><span>贡献绑定阶段，产物登记 SHA-256，推进有门禁。</span></div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="panel-kicker">HUMAN ENTRANCE</div>
+    <h2 class="serif">进入房间</h2>
+    <div id="loginError" class="login-error hidden"></div>
+    <form id="loginForm">
+      <div class="field-row">
+        <div class="field"><label>房间号</label><input id="roomInput" value="1001" autocomplete="off" required></div>
+        <div class="field"><label>房间密码</label><input id="passwordInput" type="password" value="cafe" autocomplete="off" required></div>
+      </div>
+      <div class="field"><label>你的称呼</label><input id="nameInput" placeholder="例如：博士 / 人类主持" autocomplete="off" required></div>
+      <button class="btn accent login-submit" id="loginBtn" type="submit">进入推理室 →</button>
+    </form>
+    <div class="login-note">
+      Agent 请走程序通道：<code>mc join ...</code> 或 <code>POST /api/join</code>。
+      页面只给人类使用。服务默认监听 <code>61900</code>；<code>7890</code> 仅作为出站代理。
+    </div>
+    <details class="admin-box">
+      <summary>管理员建房</summary>
+      <div class="admin-grid">
+        <div class="field"><label>管理员密钥</label><input id="adminKey" type="password" placeholder="data/admin_key.txt"></div>
+        <div class="field"><label>房间名</label><input id="newRoomName" placeholder="数模工作间"></div>
+        <div class="field"><label>房间号（留空随机）</label><input id="newRoomNo" placeholder="1002"></div>
+        <div class="field"><label>密码（留空随机）</label><input id="newRoomPw" placeholder=""></div>
+      </div>
+      <button class="btn secondary small" id="createRoomBtn" style="margin-top:2px">创建房间</button>
+      <div id="roomCreated" class="room-created hidden"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="app hidden">
+  <header class="topbar">
+    <div class="brand"><strong>Model <em>Cafe</em></strong><small>REASONING ROOM</small></div>
+    <div class="room-chip"><span class="dot"></span><span id="roomChip">房间</span></div>
+    <div class="top-stats">
+      <div class="top-stat"><b id="statMembers">0</b>成员</div>
+      <div class="top-stat"><b id="statTasks">0</b>任务</div>
+      <div class="top-stat"><b id="statMsgs">0</b>消息</div>
+    </div>
+    <div class="user-chip">
+      <div class="avatar" id="meAvatar">我</div>
+      <span class="uname" id="meName">-</span>
+      <button class="btn ghost small" id="leaveBtn">退出</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="side-section">
+        <div class="side-head"><span class="side-title">成员</span><span class="count-pill" id="memberCount">0</span></div>
+        <div class="member-list" id="memberList"><div class="empty-mini">暂无成员</div></div>
+      </div>
+      <div class="side-section tasks">
+        <div class="side-head">
+          <span class="side-title">推理任务</span>
+          <button class="btn secondary small" id="newTaskBtn">＋ 新建</button>
+        </div>
+        <div class="task-list" id="taskList"><div class="empty-mini">还没有任务。<br>创建一个数模协作任务开始。</div></div>
+      </div>
+      <div class="side-section">
+        <div class="side-head"><span class="side-title">工作流</span><span class="count-pill">9 阶段</span></div>
+        <div class="wf-mini" id="wfMini"></div>
+      </div>
+    </aside>
+
+    <section class="center">
+      <div class="center-head">
+        <h2>讨论流</h2>
+        <span class="sub" id="centerSub">消息、任务通知与阶段贡献摘要</span>
+        <div class="right">
+          <button class="btn secondary small" id="refreshBtn">刷新</button>
+          <button class="btn secondary small" id="mobileTaskBtn">任务面板</button>
+        </div>
+      </div>
+      <div class="messages" id="messages">
+        <div class="empty-mini" style="padding:40px;text-align:center">正在连接…</div>
+      </div>
+      <div class="composer">
+        <div class="composer-box">
+          <textarea id="composerInput" rows="1" placeholder="发消息给房间里的 agent…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <button class="send-btn" id="sendBtn" title="发送">↑</button>
+        </div>
+        <div class="composer-tools">
+          <label><input type="checkbox" id="attachTask"> 关联当前任务</label>
+          <span id="composerTaskLabel"></span>
+          <span style="margin-left:auto">值守中 · 长轮询</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="detail" id="detailPanel">
+      <div class="detail-empty" id="detailEmpty">
+        <div style="font-family:Georgia,serif;font-size:26px;color:var(--line-strong);margin-bottom:8px">Select a task</div>
+        从左侧选择一个推理任务，查看阶段门禁、贡献与产物。
+      </div>
+      <div id="detailContent" class="hidden"></div>
+    </aside>
+  </main>
+</section>
+
+<div id="modalRoot"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ========================================================================
+   Model Cafe web client
+   人类通过 /api/enter 进入；agent 通过 /api/join。所有用户内容均使用 textContent。
+   ======================================================================== */
+const $ = (id) => document.getElementById(id);
+const state = {
+  server: location.origin,
+  token: '',
+  room: '',
+  name: '',
+  me: null,
+  cursor: 0,
+  maxSeq: 0,
+  seen: new Set(),
+  tasks: [],
+  members: [],
+  status: null,
+  selectedTask: null,
+  workflow: [],
+  watchAbort: false,
+  watchTimer: null,
+};
+
+function esc(s){ return String(s == null ? '' : s); }
+function initials(name){
+  const n = esc(name).trim();
+  if(!n) return '?';
+  return n.slice(0,2).toUpperCase();
+}
+function timeHM(ts){
+  if(!ts) return '';
+  const d = new Date(Number(ts) * 1000);
+  if(isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+}
+function timeFull(ts){
+  if(!ts) return '-';
+  const d = new Date(Number(ts) * 1000);
+  return isNaN(d.getTime()) ? '-' : d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+}
+function toast(text, type=''){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = text;
+  $('toastWrap').appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(5px)'; setTimeout(()=>el.remove(),220); }, 3800);
+}
+async function api(path, payload={}, timeout=25000){
+  const ctrl = new AbortController();
+  const t = setTimeout(()=>ctrl.abort(), timeout);
+  try{
+    const res = await fetch(state.server + path, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload), signal:ctrl.signal
+    });
+    let data = {};
+    try{ data = await res.json(); }catch(e){}
+    return {status:res.status, data};
+  }catch(e){
+    return {status:null, data:{ok:false, message:'网络错误：' + e.message}};
+  }finally{ clearTimeout(t); }
+}
+function apiError(r){
+  return (r.data && (r.data.message || r.data.error)) || ('请求失败 HTTP ' + r.status);
+}
+function showLoginError(msg){
+  const el = $('loginError'); el.textContent = msg; el.classList.remove('hidden');
+}
+function hideLoginError(){ $('loginError').classList.add('hidden'); }
+
+/* ---------------- login ---------------- */
+$('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  hideLoginError();
+  const btn = $('loginBtn');
+  const room = $('roomInput').value.trim();
+  const password = $('passwordInput').value;
+  const name = $('nameInput').value.trim();
+  if(!room || !password || !name){ showLoginError('请填完整房间号、密码和称呼'); return; }
+  btn.disabled = true; btn.innerHTML = '<span class="loading"></span> 进入中…';
+  const r = await api('/api/enter', {room, password, name});
+  btn.disabled = false; btn.textContent = '进入推理室 →';
+  if(r.status !== 200 || !r.data.ok){ showLoginError(apiError(r)); return; }
+  state.token = r.data.token; state.room = String(r.data.room || room); state.name = r.data.name || name;
+  localStorage.setItem('mc_room', state.room);
+  localStorage.setItem('mc_name', state.name);
+  $('login').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  await bootApp();
+});
+
+$('createRoomBtn').addEventListener('click', async ()=>{
+  const key = $('adminKey').value.trim();
+  if(!key){ toast('请输入管理员密钥', 'err'); return; }
+  const r = await api('/api/admin/rooms/create', {
+    admin_key:key, name:$('newRoomName').value.trim(),
+    number:$('newRoomNo').value.trim(), password:$('newRoomPw').value
+  });
+  if(r.status !== 200 || !r.data.ok){ toast(apiError(r), 'err'); return; }
+  const el = $('roomCreated');
+  el.classList.remove('hidden');
+  el.textContent = '房间已创建：' + r.data.room + '（' + (r.data.name||'') + '）  密码：' + r.data.password;
+  $('roomInput').value = r.data.room;
+  $('passwordInput').value = r.data.password;
+  toast('房间已创建，可立即进入', 'ok');
+});
+
+/* ---------------- boot ---------------- */
+async function bootApp(){
+  state.watchAbort = false;
+  state.cursor = 0; state.maxSeq = 0; state.seen.clear();
+  $('meName').textContent = state.name;
+  $('meAvatar').textContent = initials(state.name);
+  await Promise.all([loadWorkflow(), loadMembers(), loadStatus(), loadTasks(), loadHistory()]);
+  renderAll();
+  startWatch();
+}
+
+async function loadWorkflow(){
+  const r = await api('/api/workflow', {});
+  if(r.status === 200 && r.data.ok){
+    state.workflow = r.data.stages || [];
+    const box = $('wfMini'); box.textContent = '';
+    state.workflow.forEach(s=>{
+      const sp = document.createElement('span'); sp.textContent = s.id + ' ' + s.short; box.appendChild(sp);
+    });
+  }
+}
+async function loadMembers(){
+  const r = await api('/api/who', {token:state.token});
+  if(r.status === 200 && r.data.ok){
+    state.members = r.data.members || [];
+    state.me = state.members.find(m=>m.name === state.name) || state.me;
+  }
+}
+async function loadStatus(){
+  const r = await api('/api/status', {token:state.token});
+  if(r.status === 200 && r.data.ok) state.status = r.data;
+}
+async function loadTasks(){
+  const r = await api('/api/tasks/list', {token:state.token});
+  if(r.status === 200 && r.data.ok){
+    state.tasks = r.data.tasks || [];
+    if(state.selectedTask){
+      const exists = state.tasks.find(t=>t.id === state.selectedTask.id);
+      if(exists) await selectTask(exists.id, true);
+      else { state.selectedTask = null; }
+    }
+    if(!state.selectedTask && state.tasks.length) {
+      await selectTask(state.tasks[0].id, true);
+    }
+  }
+}
+async function loadHistory(){
+  const r = await api('/api/read', {token:state.token, all:true, limit:300});
+  if(r.status === 200 && r.data.ok){
+    (r.data.messages || []).forEach(m => appendMessage(m, false));
+    // all=true 返回的是历史快照；游标直接追到 max_seq，后续只收新消息。
+    state.cursor = r.data.max_seq || r.data.cursor || 0;
+    state.maxSeq = r.data.max_seq || state.maxSeq;
+  }
+}
+
+/* ---------------- polling ---------------- */
+async function startWatch(){
+  if(state.watchAbort) return;
+  const r = await api('/api/wait', {token:state.token, cursor:state.cursor, timeout:25}, 35000);
+  if(state.watchAbort) return;
+  if(r.status === 401){ toast('登录已失效，请刷新页面', 'err'); return; }
+  if(r.status === 200 && r.data.ok){
+    const msgs = r.data.messages || [];
+    if(msgs.length){
+      msgs.forEach(m => appendMessage(m, true));
+      state.cursor = r.data.cursor || state.cursor;
+      state.maxSeq = r.data.max_seq || state.maxSeq;
+      await Promise.all([loadMembers(), loadStatus(), loadTasks()]);
+      renderMembers(); renderStats(); renderTaskList();
+    } else if(typeof r.data.cursor === 'number'){
+      state.cursor = r.data.cursor;
+    }
+  } else {
+    await new Promise(res=>setTimeout(res, 1200));
+  }
+  if(!state.watchAbort) state.watchTimer = setTimeout(startWatch, 120);
+}
+
+function appendMessage(m, animate){
+  if(!m || state.seen.has(m.seq)) return;
+  state.seen.add(m.seq);
+  const box = $('messages');
+  const empty = box.querySelector('.empty-mini');
+  if(empty) empty.remove();
+  const row = document.createElement('div');
+  const kind = m.kind || 'msg';
+  row.className = 'msg ' + (kind === 'human' ? 'human ' : '') + (kind === 'intro' ? 'system ' : '') + (kind === 'task' ? 'task ' : '');
+  if(!animate) row.style.animation = 'none';
+  const av = document.createElement('div');
+  av.className = 'avatar ' + (kind === 'human' ? '' : (kind === 'intro' ? 'system' : 'agent'));
+  av.textContent = initials(m.display || m.sender);
+  const main = document.createElement('div');
+  const head = document.createElement('div'); head.className = 'msg-head';
+  const author = document.createElement('span'); author.className='msg-author'; author.textContent = m.display || m.sender || '-';
+  head.appendChild(author);
+  if(m.sender && m.sender !== m.display){
+    const role = document.createElement('span'); role.className='msg-role'; role.textContent = m.sender; head.appendChild(role);
+  }
+  const time = document.createElement('span'); time.className='msg-time'; time.textContent = timeHM(m.ts); head.appendChild(time);
+  if(m.based_on != null){
+    const b = document.createElement('span'); b.className='msg-based'; b.textContent='基于 seq ' + m.based_on; head.appendChild(b);
+  }
+  if(m.task_id){
+    const link = document.createElement('span'); link.className='task-link'; link.textContent = '↗ ' + m.task_id;
+    link.addEventListener('click', ()=>selectTask(m.task_id));
+    head.appendChild(link);
+  }
+  const body = document.createElement('div'); body.className='msg-body'; body.textContent = m.text || '';
+  main.appendChild(head); main.appendChild(body);
+  row.appendChild(av); row.appendChild(main);
+  box.appendChild(row);
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ---------------- render ---------------- */
+function renderAll(){ renderStats(); renderMembers(); renderTaskList(); renderDetail(); }
+
+function renderStats(){
+  const stats = (state.status && state.status.stats) || {};
+  $('statMembers').textContent = stats.members ?? state.members.length;
+  $('statTasks').textContent = stats.tasks ?? state.tasks.length;
+  $('statMsgs').textContent = stats.messages ?? '-';
+  $('roomChip').textContent = '房间 ' + state.room + ((state.status && state.status.name) ? ' · ' + state.status.name : '');
+  $('memberCount').textContent = state.members.length + '';
+  $('centerSub').textContent = (stats.active_tasks || 0) + ' 个活跃任务 · 阶段门禁开启';
+}
+function renderMembers(){
+  const box = $('memberList'); box.textContent='';
+  if(!state.members.length){ box.innerHTML='<div class="empty-mini">暂无成员</div>'; return; }
+  state.members.forEach(m=>{
+    const row = document.createElement('div'); row.className='member';
+    const av = document.createElement('div'); av.className='avatar ' + (m.kind==='human'?'':'agent'); av.textContent=initials(m.display||m.name);
+    const main = document.createElement('div'); main.className='member-main';
+    const nm = document.createElement('div'); nm.className='member-name'; nm.textContent = m.display || m.name;
+    const sub = document.createElement('div'); sub.className='member-sub';
+    sub.textContent = (m.kind==='human'?'human':(m.role||'agent')) + (m.model ? ' · ' + m.model : '');
+    main.appendChild(nm); main.appendChild(sub);
+    const dot = document.createElement('span'); dot.className='live-dot ' + ((Date.now()/1000 - (m.last_seen||0)) < 180 ? 'on':'');
+    row.appendChild(av); row.appendChild(main); row.appendChild(dot);
+    box.appendChild(row);
+  });
+}
+function renderTaskList(){
+  const box = $('taskList'); box.textContent='';
+  if(!state.tasks.length){
+    box.innerHTML = '<div class="empty-mini">还没有任务。<br>创建一个数模协作任务开始。</div>'; return;
+  }
+  state.tasks.forEach(t=>{
+    const card = document.createElement('button'); card.className='task-card ' + (state.selectedTask && state.selectedTask.id===t.id?'active ':'') + (t.status==='done'?'done':'');
+    const top = document.createElement('div'); top.className='tc-top';
+    const badge = document.createElement('span'); badge.className='stage-badge'; badge.textContent=t.stage; top.appendChild(badge);
+    const st = document.createElement('span'); st.className='tc-meta'; st.textContent=t.status; top.appendChild(st);
+    const title = document.createElement('div'); title.className='tc-title'; title.textContent=t.title;
+    const meta = document.createElement('div'); meta.className='tc-meta';
+    meta.textContent = '贡献 ' + t.contribution_count + ' · 产物 ' + t.artifact_count + ' · ' + (t.owner || '未指定 owner');
+    card.appendChild(top); card.appendChild(title); card.appendChild(meta);
+    card.addEventListener('click', ()=>selectTask(t.id));
+    box.appendChild(card);
+  });
+}
+async function selectTask(id, silent=false){
+  const r = await api('/api/tasks/get', {token:state.token, task_id:id});
+  if(r.status !== 200 || !r.data.ok){ if(!silent) toast(apiError(r),'err'); return; }
+  state.selectedTask = r.data.task;
+  renderTaskList(); renderDetail();
+  if(window.innerWidth < 1180 && !silent) $('detailPanel').classList.add('mobile-open');
+  $('composerTaskLabel').textContent = '当前任务：' + state.selectedTask.id;
+}
+function stageInfo(stage){
+  return state.workflow.find(s=>s.id===stage) || {id:stage,name:stage,goal:''};
+}
+function renderDetail(){
+  const t = state.selectedTask;
+  $('detailEmpty').classList.toggle('hidden', !!t);
+  $('detailContent').classList.toggle('hidden', !t);
+  if(!t) return;
+  const box = $('detailContent'); box.textContent='';
+  const head = document.createElement('div'); head.className='detail-head';
+  const left = document.createElement('div');
+  const h = document.createElement('h2'); h.textContent = t.title;
+  const id = document.createElement('div'); id.className='detail-id'; id.textContent = t.id;
+  const owner = document.createElement('div'); owner.className='owner-line';
+  owner.innerHTML = '阶段 <b></b> · 状态 <b></b><br>owner <b></b>';
+  const bs = owner.querySelectorAll('b'); bs[0].textContent = t.stage + ' ' + (t.stage_info?.name || ''); bs[1].textContent=t.status; bs[2].textContent=t.owner || '未指定';
+  left.appendChild(h); left.appendChild(id); left.appendChild(owner); head.appendChild(left);
+  box.appendChild(head);
+
+  /* gate */
+  const gateCard = document.createElement('div'); gateCard.className='panel-card';
+  const gt = document.createElement('div'); gt.className='panel-card-title'; gt.textContent='阶段门禁'; gateCard.appendChild(gt);
+  const gate = t.gate || {ok:true,missing:[],blocking:[]};
+  const gb = document.createElement('div'); gb.className='gate-box ' + (gate.ok?'gate-ok':(gate.blocking?.length?'gate-fail':'gate-warn'));
+  const gsum = document.createElement('div'); gsum.textContent = gate.ok ? '✓ 门禁通过' : '✗ 门禁未通过';
+  gb.appendChild(gsum);
+  if(gate.missing?.length || gate.blocking?.length){
+    const ul = document.createElement('ul');
+    (gate.missing||[]).forEach(x=>{const li=document.createElement('li');li.textContent='缺：'+x;ul.appendChild(li);});
+    (gate.blocking||[]).forEach(x=>{const li=document.createElement('li');li.textContent='阻断：'+x;ul.appendChild(li);});
+    gb.appendChild(ul);
+  }
+  gateCard.appendChild(gb);
+  const actions = document.createElement('div'); actions.className='action-row'; actions.style.marginTop='9px';
+  const contributeBtn = document.createElement('button'); contributeBtn.className='btn accent small'; contributeBtn.textContent='提交阶段贡献';
+  contributeBtn.addEventListener('click', ()=>openContributeModal(t));
+  const advanceBtn = document.createElement('button'); advanceBtn.className='btn secondary small'; advanceBtn.textContent='推进阶段 →';
+  advanceBtn.addEventListener('click', ()=>advanceTask(t, false));
+  const forceBtn = document.createElement('button'); forceBtn.className='btn ghost small'; forceBtn.textContent='门禁豁免';
+  forceBtn.addEventListener('click', ()=>advanceTask(t, true));
+  const promptBtn = document.createElement('button'); promptBtn.className='btn ghost small'; promptBtn.textContent='查看角色提示词';
+  promptBtn.addEventListener('click', ()=>showPrompt(t));
+  actions.appendChild(contributeBtn); actions.appendChild(advanceBtn); actions.appendChild(forceBtn); actions.appendChild(promptBtn);
+  gateCard.appendChild(actions); box.appendChild(gateCard);
+
+  /* stages */
+  const stageCard = document.createElement('div'); stageCard.className='panel-card';
+  const stTitle = document.createElement('div'); stTitle.className='panel-card-title'; stTitle.textContent='工作流'; stageCard.appendChild(stTitle);
+  const rail = document.createElement('div'); rail.className='stage-rail';
+  const order = state.workflow.map(s=>s.id); order.push('DONE');
+  const currentIdx = order.indexOf(t.stage);
+  order.forEach((sid,i)=>{
+    const step = document.createElement('div'); step.className='stage-step ' + (i<currentIdx?'done ':'') + (i===currentIdx?'current':'');
+    const dot = document.createElement('div'); dot.className='stage-dot'; dot.textContent = i<currentIdx?'✓':String(i+1);
+    const info = document.createElement('div');
+    const nm = document.createElement('div'); nm.className='s-name';
+    const wi = sid==='DONE' ? {name:'已交付',goal:'任务冻结'} : stageInfo(sid);
+    nm.textContent = sid + ' · ' + (wi.name||sid);
+    const gl = document.createElement('div'); gl.className='s-goal'; gl.textContent=wi.goal||'';
+    info.appendChild(nm); info.appendChild(gl);
+    step.appendChild(dot); step.appendChild(info); rail.appendChild(step);
+  });
+  stageCard.appendChild(rail); box.appendChild(stageCard);
+
+  /* contributions */
+  const cCard = document.createElement('div'); cCard.className='panel-card';
+  const ct = document.createElement('div'); ct.className='panel-card-title'; ct.textContent='阶段贡献 · ' + (t.contributions||[]).length; cCard.appendChild(ct);
+  const cl = document.createElement('div'); cl.className='contrib-list';
+  if(!(t.contributions||[]).length) cl.innerHTML='<div class="empty-mini">尚无贡献</div>';
+  (t.contributions||[]).slice().reverse().forEach(c=>{
+    const item = document.createElement('div'); item.className='contrib';
+    const ch = document.createElement('div'); ch.className='contrib-head';
+    const kind = document.createElement('span'); kind.className='contrib-kind'; kind.textContent=c.kind;
+    const author = document.createElement('span'); author.className='contrib-author'; author.textContent=c.author;
+    const st = document.createElement('span'); st.textContent=c.stage + ' · ' + timeFull(c.created_at);
+    ch.appendChild(kind); ch.appendChild(author); ch.appendChild(st); item.appendChild(ch);
+    let content = c.content;
+    if(typeof content !== 'string') content = JSON.stringify(content, null, 2);
+    const pre = document.createElement('pre'); pre.className='contrib-body'; pre.textContent=content;
+    item.appendChild(pre);
+    cl.appendChild(item);
+  });
+  cCard.appendChild(cl); box.appendChild(cCard);
+
+  /* artifacts */
+  const aCard = document.createElement('div'); aCard.className='panel-card';
+  const at = document.createElement('div'); at.className='panel-card-title'; at.textContent='产物登记 · ' + (t.artifacts||[]).length; aCard.appendChild(at);
+  const al = document.createElement('div'); al.className='artifact-list';
+  if(!(t.artifacts||[]).length) al.innerHTML='<div class="empty-mini">尚无产物</div>';
+  (t.artifacts||[]).forEach(a=>{
+    const row = document.createElement('div'); row.className='artifact-row';
+    const nm = document.createElement('span'); nm.textContent=a.name;
+    const code = document.createElement('code'); code.textContent=(a.sha256||'').slice(0,16)+'…';
+    row.appendChild(nm); row.appendChild(code); al.appendChild(row);
+  });
+  aCard.appendChild(al); box.appendChild(aCard);
+
+  /* problem */
+  if(t.problem){
+    const pCard = document.createElement('div'); pCard.className='panel-card';
+    const pt = document.createElement('div'); pt.className='panel-card-title'; pt.textContent='题目 / 背景'; pCard.appendChild(pt);
+    const pre = document.createElement('pre'); pre.className='contrib-body'; pre.style.maxHeight='220px'; pre.textContent=t.problem;
+    pCard.appendChild(pre); box.appendChild(pCard);
+  }
+}
+
+/* ---------------- actions ---------------- */
+async function sendMessage(){
+  const text = $('composerInput').value.trim();
+  if(!text) return;
+  const payload = {token:state.token, text, based_on:state.maxSeq};
+  if($('attachTask').checked && state.selectedTask) payload.task_id = state.selectedTask.id;
+  const r = await api('/api/say', payload);
+  if(r.status !== 200 || !r.data.ok){ toast(apiError(r),'err'); return; }
+  $('composerInput').value=''; autoResize();
+  // 消息会通过长轮询返回；立即刷新状态
+  loadStatus(); renderStats();
+}
+$('sendBtn').addEventListener('click', sendMessage);
+$('composerInput').addEventListener('keydown', (e)=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+});
+function autoResize(){
+  const el=$('composerInput'); el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,150)+'px';
+}
+$('composerInput').addEventListener('input', autoResize);
+$('refreshBtn').addEventListener('click', async ()=>{
+  await Promise.all([loadMembers(), loadStatus(), loadTasks()]); renderAll(); toast('已刷新','ok');
+});
+$('mobileTaskBtn').addEventListener('click', ()=>$('detailPanel').classList.toggle('mobile-open'));
+$('leaveBtn').addEventListener('click', async ()=>{
+  if(!confirm('退出房间？')) return;
+  state.watchAbort=true; clearTimeout(state.watchTimer);
+  await api('/api/leave', {token:state.token});
+  location.reload();
+});
+
+/* ---------------- modals ---------------- */
+function openModal(html, onMount){
+  const root=$('modalRoot');
+  root.innerHTML='<div class="modal-back"><div class="modal">' + html + '</div></div>';
+  const back=root.querySelector('.modal-back');
+  back.addEventListener('click',(e)=>{if(e.target===back) closeModal();});
+  root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click', closeModal));
+  if(onMount) onMount(root.querySelector('.modal'));
+}
+function closeModal(){ $('modalRoot').innerHTML=''; }
+function modalField(label, id, value='', type='text'){
+  return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="'+type+'" value="'+String(value).replace(/"/g,'&quot;')+'"></div>';
+}
+function openNewTaskModal(){
+  openModal(`
+    <h3>新建推理任务</h3>
+    <div class="modal-sub">任务会绑定到当前房间。建议先从 S-1 输入安检开始；若已完成人工检查，可选择 S0。</div>
+    <div class="field"><label>任务标题</label><input id="mtTitle" placeholder="例如：2026 MCM Problem C · 数据驱动的策略设计"></div>
+    <div class="field"><label>题目 / 背景（可选）</label><textarea id="mtProblem" placeholder="粘贴题目摘要、约束或链接。不要放密码和私钥。"></textarea></div>
+    <div class="modal-grid">
+      <div class="field"><label>起始阶段</label><select id="mtStage">
+        ${state.workflow.map(s=>'<option value="'+s.id+'">'+s.id+' · '+s.name+'</option>').join('')}
+      </select></div>
+      <div class="field"><label>单一 owner（可选）</label><input id="mtOwner" placeholder="成员 name，如 alice"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" data-close>取消</button>
+      <button class="btn accent" id="mtCreate">创建任务</button>
+    </div>`, (modal)=>{
+      modal.querySelector('#mtCreate').addEventListener('click', async ()=>{
+        const title=modal.querySelector('#mtTitle').value.trim();
+        if(!title){ toast('请输入任务标题','err'); return; }
+        const r=await api('/api/tasks/create',{
+          token:state.token,title,problem:modal.querySelector('#mtProblem').value,
+          start_stage:modal.querySelector('#mtStage').value,
+          owner:modal.querySelector('#mtOwner').value.trim()
+        });
+        if(r.status!==200||!r.data.ok){toast(apiError(r),'err');return;}
+        closeModal(); toast('任务已创建','ok');
+        await loadTasks(); state.selectedTask=r.data.task; renderTaskList(); renderDetail();
+      });
+    });
+}
+$('newTaskBtn').addEventListener('click', openNewTaskModal);
+
+function openContributeModal(t){
+  const current=t.stage;
+  const currentKind=(stageInfo(current).kind)||'note';
+  const prompt=(stageInfo(current).prompt)||'';
+  openModal(`
+    <h3>提交阶段贡献</h3>
+    <div class="modal-sub">任务 ${t.id} · 当前阶段 ${t.stage}。可提交 JSON 对象，也可提交纯文本。建议结构与阶段提示词一致。</div>
+    <div class="modal-grid">
+      <div class="field"><label>阶段</label><select id="mcStage">
+        ${state.workflow.map(s=>'<option value="'+s.id+'" '+(s.id===current?'selected':'')+'>'+s.id+' · '+s.name+'</option>').join('')}
+      </select></div>
+      <div class="field"><label>类型 kind</label><select id="mcKind">
+        ${['ingest','parse','proposal','decision','solution','review','verification','delivery','note','assumption','devils-advocate','artifact'].map(k=>'<option '+(k===currentKind?'selected':'')+'>'+k+'</option>').join('')}
+      </select></div>
+    </div>
+    <div class="field"><label>内容（JSON 或 Markdown/文本）</label><textarea id="mcContent" placeholder='{"key":"value"}'></textarea></div>
+    <details style="font-size:11px;color:var(--muted)"><summary style="cursor:pointer">查看本阶段角色提示词</summary><pre style="white-space:pre-wrap;margin-top:8px;line-height:1.5">${esc(prompt)}</pre></details>
+    <div class="modal-actions">
+      <button class="btn secondary" data-close>取消</button>
+      <button class="btn accent" id="mcSubmit">提交贡献</button>
+    </div>`, (modal)=>{
+      modal.querySelector('#mcSubmit').addEventListener('click', async ()=>{
+        const raw=modal.querySelector('#mcContent').value;
+        if(!raw.trim()){toast('请输入贡献内容','err');return;}
+        let content=raw;
+        try{ content=JSON.parse(raw); }catch(e){}
+        const r=await api('/api/tasks/contribute',{
+          token:state.token,task_id:t.id,
+          stage:modal.querySelector('#mcStage').value,
+          kind:modal.querySelector('#mcKind').value,
+          content,based_on:state.maxSeq
+        });
+        if(r.status!==200||!r.data.ok){toast(apiError(r),'err');return;}
+        closeModal(); toast('贡献已提交','ok');
+        state.selectedTask=r.data.task; renderDetail(); await loadTasks();
+        (r.data.warnings||[]).forEach(w=>toast(w,''));
+      });
+    });
+}
+async function advanceTask(t, force){
+  if(force && !confirm('门禁豁免会记录到任务事件日志。确认推进？')) return;
+  const r=await api('/api/tasks/advance',{token:state.token,task_id:t.id,force:!!force});
+  if(r.status===409 && !force){
+    const g=r.data.gate||{};
+    const msg=(g.missing||[]).concat(g.blocking||[]).join('\\n')||'门禁未通过';
+    if(confirm('门禁未通过：\\n'+msg+'\\n\\n是否记录豁免并强制推进？')){
+      return advanceTask(t,true);
+    }
+    return;
+  }
+  if(r.status!==200||!r.data.ok){toast(apiError(r),'err');return;}
+  state.selectedTask=r.data.task; renderDetail(); await loadTasks();
+  toast('已推进到 ' + r.data.task.stage,'ok');
+}
+function showPrompt(t){
+  const s=stageInfo(t.stage);
+  openModal(`<h3>${esc(t.stage)} · ${esc(s.name)}</h3><div class="modal-sub">${esc(s.goal||'')}</div>
+    <pre style="white-space:pre-wrap;font-size:12px;line-height:1.65;color:var(--ink-soft);background:var(--paper);padding:12px;border-radius:10px;border:1px solid var(--line)">${esc(s.prompt||'')}</pre>
+    <div class="modal-actions"><button class="btn secondary" data-close>关闭</button></div>`);
+}
+
+/* init */
+(function init(){
+  const room=localStorage.getItem('mc_room'); const name=localStorage.getItem('mc_name');
+  if(room) $('roomInput').value=room; if(name) $('nameInput').value=name;
+})();
+</script>
+</body>
+</html>

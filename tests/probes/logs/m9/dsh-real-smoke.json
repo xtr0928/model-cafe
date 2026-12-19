@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "key_present": true,
+  "key_source": "minimax_config",
+  "key_source_label": "MiniMax Code 已配置的 provider 密钥",
+  "status": "completed",
+  "answer": "可用"
+}
